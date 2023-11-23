@@ -1,0 +1,301 @@
+var dbms = {
+    baseUrl: "/dbms/",
+    init: function () {
+        var menuLi = document.getElementById("menuLi");
+        var menData = this.getMenu();
+        for (let index = 0; index < menData.length; index++) {
+            const element = menData[index];
+            const li = document.createElement("li");
+            li.onclick = function (url) { return function () { dbms.jump(url) } }(element.url);
+            li.innerText = element.label;
+            menuLi.append(li);
+        }
+        var me = this;
+        window.onload = function () {
+            //弹出窗口
+            me.maskingEl = document.getElementById("masking");
+            me.popupEl = document.getElementById("popup");
+            me.popup_title = document.getElementById("popup-title");
+            me.popup_body = document.getElementById("popup-body");
+
+            var popup_close = document.getElementById("popup-close");
+            popup_close.onclick = me.maskingEl.onclick = function () {
+                me.popup_body.removeAttribute("src");
+                me.maskingEl.style.display = "none";
+                me.popupEl.style.display = "none";
+            };
+
+            me.popup_title.onmousedown = function (event) {
+                //按下
+                me.popup_div.mousedown = true;
+                me.popup_title.style.cursor = "move";
+                me.popup_div.x = event.clientX - dbms.popupEl.offsetLeft;
+                me.popup_div.y = event.clientY - dbms.popupEl.offsetTop;
+            };
+            document.onmousemove = function (event) {
+                //移动
+                if (me.popup_div.mousedown) {
+                    me.popup_body.style.visibility = "hidden";
+                    me.popupEl.style.left = (event.clientX - me.popup_div.x) + "px";
+                    me.popupEl.style.top = (event.clientY - me.popup_div.y) + "px";
+                }
+            };
+            me.popup_title.onmouseup = function (event) {
+                //释放
+                me.popup_div.mousedown = false;
+                me.popup_title.style.removeProperty("cursor");
+                me.popup_body.style.removeProperty("visibility");
+            };
+        };
+    },
+    ajax: function (args) {
+        args.method = (args.method || "GET").toUpperCase();
+        if (args.async == undefined) args.async = true;
+        /**
+         * 正常：loadstart->progress->load->loadend
+         * 异常：loadstart->[progress->]error->loadend
+         * 终止：loadstart->[progress->]abort->loadend
+         * onabort,onerror,onload,onloadend,onloadstart,onprogress,ontimeout
+         */
+        var xhr = new XMLHttpRequest();
+        if (args.start)
+            xhr.onloadstart = function () { args.start(this) };//开始
+        if (args.progress)
+            xhr.onprogress = function () { args.progress(this) };//传输(0/*)
+        if (args.success)
+            xhr.onload = function () { args.success(this) };//成功(1/2)
+        if (args.error)
+            xhr.onerror = function () { args.error(this) };//失败(1/2)
+        if (args.complete)
+            xhr.onloadend = function () { args.complete(this) };//完成
+        /**
+         * DONE=4,HEADERS_RECEIVED=2,LOADING=3,OPENED=1,UNSENT=0
+         */
+        xhr.onreadystatechange = function () {
+            console.log(args.url + ",readyState:" + xhr.readyState + ",status:" + xhr.status);
+        };
+        xhr.open(args.method, args.url, args.async);
+        //同步时不能设置超时
+        args.async && (xhr.timeout = args.timeout || 3000);//3秒超时
+        if (args.method == "GET") {
+            xhr.send();
+        }
+        else {
+            if (args.data) {
+                //表单传递&BODY传递
+                xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                let dataStr = [];
+                for (const key in args.data) {
+                    if (args.data.hasOwnProperty(key)) {
+                        const element = args.data[key];
+                        dataStr.push(key + "=" + element);
+                    }
+                }
+                xhr.send(dataStr.join("&"));
+            } else {
+                xhr.send();
+            }
+        }
+    },
+    jump: function (url) {
+        //跳转页面
+        location.href = url;
+    },
+    maskingEl: null,
+    popupEl: null,
+    popup_title: null,
+    popup_body: null,
+    popup_div: {
+        mousedown: false,
+        x: 100,
+        y: 100
+    },
+    popup: function (title, url) {
+        this.maskingEl.style.removeProperty("display");
+        this.popupEl.style.removeProperty("display");
+
+        var wh = window.innerHeight;
+        var ww = window.innerWidth;
+
+        this.maskingEl.style.width = ww + "px";
+        this.maskingEl.style.height = wh + "px";
+
+        let offsetX = 120;//边距-上下
+        let offsetY = 240;//边距-左右
+
+        this.popupEl.style.top = offsetX + "px";
+        this.popupEl.style.left = offsetY + "px";
+
+        this.popup_title.innerText = title;
+        this.popup_body.src = url;
+        //减2个左右，3个上下
+        this.popup_body.style.width = (ww - offsetY - offsetY) + "px";
+        this.popup_body.style.height = (wh - offsetX - offsetX - this.popup_title.offsetHeight) + "px";
+    },
+    callback: function (a, fn) {
+        var tr = a.parentElement.parentElement;
+        var argLen = arguments.length;
+        if (fn && argLen > 1) {
+            var s = [a];
+            if (argLen > 2) {
+                for (var i = 2; i < arguments.length; i++) {
+                    var td = tr.getElementsByClassName(arguments[i]);
+                    if (td.length) {
+                        s.push(td[0].innerText);
+                    } else {
+                        s.push("");
+                    }
+                }
+            }
+            fn.apply(this, s);
+        } else {
+            console.log("操作" + a.innerText + "未配置函数。");
+        }
+    },
+    pageIndex: 1,
+    more: function (a, type, qs) {
+        a.innerText = "请稍后……";
+        let me = this;
+        //ajax 请求 下一页
+        me.ajax({
+            url: "/dbms/paging/" + type + "/" + (me.pageIndex + 1) + (qs != null ? ("?" + qs) : ""),
+            success: function (xhr) {
+                let result = JSON.parse(xhr.responseText);
+                if (result) {
+                    let rows = result.data;
+                    if (rows && rows.length > 0) {
+                        console.log("将加载数据行:" + rows.length);
+                        let table_body = document.getElementById('table_body');
+                        let table_body_last_tr = table_body.lastElementChild;
+                        let last_index = parseInt(table_body_last_tr.firstElementChild.innerText) + 1;
+                        let fields = result.field;
+                        for (let index = 0; index < rows.length; index++) {
+                            const row = rows[index];
+                            let copy_tr = table_body_last_tr.cloneNode(true);
+                            copy_tr.firstElementChild.innerText = last_index++;
+                            for (let j = 0; j < fields.length; j++) {
+                                copy_tr.children[j + 1].innerText = row[fields[j]];
+                            }
+                            table_body.append(copy_tr);
+                        }
+                    }
+                    //还有更多数据
+                    if (result.more) {
+                        me.pageIndex++;
+                    } else {
+                        a.parentElement.remove();
+                    }
+                } else {
+                    console.log("请求返回数据异常");
+                }
+            },
+            complete: function () {
+                a.innerText = "加载更多";
+            }
+        });
+    },
+    do_postback: function () {
+        console.log(arguments);
+    },
+};
+//获取菜单
+dbms.getMenu = function () {
+    return [{
+        label: "表空间", url: "/dbms/tablespaces"
+    }, {
+        label: "数据文件", url: "/dbms/data-files"
+    }, {
+        label: "用户", url: "/dbms/users"
+    }, {
+        label: "会话", url: "/dbms/session"
+    }];
+};
+//测试连接
+dbms.test = function (btn) {
+    btn.disabled = true;
+    this.ajax({
+        url: "/dbms/test",
+        success: function (xhr) {
+            alert(xhr.responseText);
+        },
+        error: function (xhr) {
+            alert("连接失败");
+        },
+        complete: function () {
+            btn.removeAttribute("disabled");
+        }
+    });
+};
+//刷新配置
+dbms.refresh_config = function (op) {
+    op.disabled = true;
+    this.ajax({
+        url: "/dbms/refresh-config",
+        success: function (xhr) {
+            location.reload();
+        },
+        complete: function () {
+            op.removeAttribute("disabled");
+        }
+    });
+};
+/*===================表空间=====================*/
+//导出表空间
+dbms.expdp_tablespace = function (a, tablespace) {
+    alert("导出表空间");
+};
+//删除表空间
+dbms.delete_tablespace = function (a, tablespace) {
+    alert("删除表空间");
+};
+//表空间段
+dbms.popup_tablespace_segments = function (a, tablespace) {
+    alert("表空间段");
+};
+/*===================数据文件=====================*/
+//删除数据文件
+dbms.delete_data_file = function (a, fid) {
+    alert("删除数据文件：" + fid);
+};
+/*===================用户=====================*/
+//导出用户
+dbms.expdp_user = function (a, tablespace, user) {
+    if (confirm("导出" + tablespace + "用户" + user + "确认！")) {
+        this.ajax({
+            url: "/dbms/user/expdp",
+            method: "post",
+            data: {
+                tablespace: tablespace,
+                user: user
+            },
+            success: function (xhr) {
+                alert(xhr.responseText);
+            }
+        });
+    }
+};
+//删除用户
+dbms.delete_user = function (a, user) {
+    alert("删除用户：" + user);
+};
+//用户段
+dbms.popup_user_segments = function (a, user) {
+    alert("用户段：" + user);
+};
+//用户表
+dbms.popup_user_tables = function (a, user) {
+    alert("用户表：" + user);
+};
+//用户索引
+dbms.popup_user_indexs = function (a, user) {
+    alert("用户索引：" + user);
+};
+//用户视图
+dbms.popup_user_views = function (a, user) {
+    alert("用户视图：" + user);
+};
+/*===================会话=====================*/
+//终断会话
+dbms.close_session = function (a, sid) {
+    alert("终止会话#" + sid);
+};
