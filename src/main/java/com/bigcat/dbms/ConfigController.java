@@ -1,0 +1,35 @@
+package com.bigcat.dbms;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+@RequestMapping("/")
+public class ConfigController {
+
+    @Value("${spring.datasource.druid.username}")
+    private String username;
+    @Value("${spring.datasource.druid.password}")
+    private String password;
+    @Value("${spring.datasource.druid.url}")
+    private String url;
+    @Value("${spring.datasource.druid.driver-class-name}")
+    private String driver;
+    @Value("${backup.directory}")
+    private String backup;
+
+    @GetMapping({"", "config"})
+    public ModelAndView config() {
+        //首页只是确认数据库连接信息的
+        ModelAndView modelAndView = new ModelAndView("config");
+        modelAndView.addObject("url", url);
+        modelAndView.addObject("driver", driver);
+        modelAndView.addObject("username", username);
+        modelAndView.addObject("password", password);
+        modelAndView.addObject("backup", backup);
+        return modelAndView;
+    }
+}
