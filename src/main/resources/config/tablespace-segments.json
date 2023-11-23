@@ -1,0 +1,22 @@
+{
+  "title": "表空间段",
+  "head": [
+    "用户",
+    "段名",
+    "段类型",
+    "表空间",
+    "段大小",
+    "块大小"
+  ],
+  "field": [
+    "OWNER",
+    "SEGMENT_NAME",
+    "SEGMENT_TYPE",
+    "TABLESPACE_NAME",
+    "BYTES",
+    "BLOCKS"
+  ],
+  "operation": [],
+  "sql": "SELECT * FROM DBA_SEGMENTS WHERE TABLESPACE_NAME='{TABLESPACE}' ORDER BY BYTES DESC",
+  "describe": "表空间段文件（表占用、索引占用、大字段占用） DBA_SEGMENTS"
+}

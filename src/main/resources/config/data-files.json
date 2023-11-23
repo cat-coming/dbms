@@ -1,0 +1,34 @@
+{
+  "title": "数据文件",
+  "head": [
+    "文件编号",
+    "文件物理路径",
+    "表空间",
+    "文件大小",
+    "文件块数",
+    "状态",
+    "使用大小",
+    "使用块数"
+  ],
+  "field": [
+    "FILE_ID",
+    "FILE_NAME",
+    "TABLESPACE_NAME",
+    "BYTES",
+    "BLOCKS",
+    "STATUS",
+    "USER_BYTES",
+    "USER_BLOCKS"
+  ],
+  "operation": [
+    {
+      "title": "删除",
+      "event": "dbms.delete_data_file",
+      "parameters": [
+        "FILE_ID"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_DATA_FILES ORDER BY FILE_ID",
+  "describe": "表空间数据文件 DBA_DATA_FILES"
+}

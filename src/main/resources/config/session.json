@@ -1,0 +1,38 @@
+{
+  "title": "连接会话",
+  "head": [
+    "会话标识",
+    "用户名",
+    "状态",
+    "架构",
+    "进程",
+    "机器",
+    "端口",
+    "程序",
+    "登录时间",
+    "服务名"
+  ],
+  "field": [
+    "SID",
+    "USERNAME",
+    "STATUS",
+    "SCHEMANAME",
+    "PROCESS",
+    "MACHINE",
+    "PORT",
+    "PROGRAM",
+    "LOGON_TIME",
+    "SERVICE_NAME"
+  ],
+  "operation": [
+    {
+      "title": "终止",
+      "event": "dbms.close_session",
+      "parameters": [
+        "SID"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM v$SESSION WHERE USERNAME IS NOT NULL",
+  "describe": "连接到当前服务器的所有会话 v$SESSION"
+}

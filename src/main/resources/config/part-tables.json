@@ -1,0 +1,33 @@
+{
+  "title": "分区表",
+  "head": [
+    "用户编号",
+    "用户名",
+    "默认表空间",
+    "临时表空间",
+    "创建时间",
+    "过期时间",
+    "密码版本"
+  ],
+  "field": [
+    "USER_ID",
+    "USERNAME",
+    "DEFAULT_TABLESPACE",
+    "TEMPORARY_TABLESPACE",
+    "CREATED",
+    "EXPIRY_DATE",
+    "PASSWORD_VERSIONS"
+  ],
+  "operation": [
+    {
+      "title": "删除",
+      "event": "dbms.drop_table",
+      "parameters": [
+        "TABLESPACE_NAME",
+        "USERNAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_PART_TABLES WHERE OWNER='{OWNER}'",
+  "describe": "表分区 DBA_PART_TABLES"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "用户索引列（配置要修改）",
+  "head": [
+    "所属于",
+    "索引名称",
+    "索引类型",
+    "表名称",
+    "唯一性",
+    "数据行"
+  ],
+  "field": [
+    "OWNER",
+    "INDEX_NAME",
+    "INDEX_TYPE",
+    "TABLE_NAME",
+    "UNIQUENESS",
+    "NUM_ROWS"
+  ],
+  "operation": [],
+  "sql": "SELECT * FROM DBA_INDEXES WHERE OWNER='{OWNER}' ORDER BY INDEX_NAME",
+  "describe": "指定用户的索引 DBA_INDEXES"
+}

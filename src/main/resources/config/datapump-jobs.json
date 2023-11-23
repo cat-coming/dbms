@@ -1,0 +1,35 @@
+{
+  "title": "数据泵任务",
+  "help": "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATAPUMP_JOBS.html#GUID-141B1FA2-9DE4-4EAF-8270-630E68431DDA",
+  "head": [
+    "所属于",
+    "作业名称",
+    "操作类型",
+    "作业模式",
+    "状态",
+    "进程数",
+    "附加会话数",
+    "数据泵会话数"
+  ],
+  "field": [
+    "OWNER_NAME",
+    "JOB_NAME",
+    "OPERATION",
+    "JOB_MODE",
+    "STATE",
+    "DEGREE",
+    "ATTACHED_SESSIONS",
+    "DATAPUMP_SESSIONS"
+  ],
+  "operation": [
+    {
+      "title": "终止",
+      "event": "dbms.close_datapump_job",
+      "parameters": [
+        "JOB_NAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_DATAPUMP_JOBS",
+  "describe": "数据泵作业清单 DBA_DATAPUMP_JOBS"
+}

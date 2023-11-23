@@ -1,0 +1,77 @@
+{
+  "title": "用户",
+  "head": [
+    "用户编号",
+    "用户名",
+    "默认表空间",
+    "临时表空间",
+    "创建时间",
+    "密码版本"
+  ],
+  "field": [
+    "USER_ID",
+    "USERNAME",
+    "DEFAULT_TABLESPACE",
+    "TEMPORARY_TABLESPACE",
+    "CREATED",
+    "PASSWORD_VERSIONS"
+  ],
+  "operation": [
+    {
+      "name": "expdp",
+      "title": "导出",
+      "event": "dbms.user_expdp",
+      "parameters": [
+        "DEFAULT_TABLESPACE",
+        "USERNAME"
+      ]
+    },
+    {
+      "name": "delete",
+      "title": "删除",
+      "event": "dbms.execute_ddl",
+      "parameters": [
+        "USERNAME"
+      ],
+      "command": "DROP USER {USERNAME} CASCADE"
+    },
+    {
+      "title": "段",
+      "event": "dbms.popup_table",
+      "args": ["user-segments"],
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "title": "表",
+      "event": "dbms.popup_user_tables",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "title": "索引",
+      "event": "dbms.popup_user_indexs",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "title": "视图",
+      "event": "dbms.popup_user_views",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "title": "回收站",
+      "event": "dbms.popup_user_recyclebin",
+      "parameters": [
+        "USERNAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_USERS U WHERE ACCOUNT_STATUS = 'OPEN' AND USER_ID>99 ORDER BY USERNAME",
+  "describe": "OPEN的用户清单 DBA_USERS,DROP USER [NAME] CASCADE;"
+}

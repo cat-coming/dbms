@@ -1,0 +1,63 @@
+{
+  "title": "用户表",
+  "head": [
+    "所属于",
+    "表名称",
+    "表空间",
+    "数据块",
+    "数据行",
+    "LAST_ANALYZED"
+  ],
+  "field": [
+    "OWNER",
+    "TABLE_NAME",
+    "TABLESPACE_NAME",
+    "BLOCKS",
+    "NUM_ROWS",
+    "LAST_ANALYZED"
+  ],
+  "operation": [
+    {
+      "title": "截断",
+      "event": "dbms.truncate_table",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "删除",
+      "event": "dbms.drop_table",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "列",
+      "event": "dbms.open_table_columns",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "索引",
+      "event": "dbms.open_table_indexs",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "约束",
+      "event": "dbms.open_table_constraints",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_TABLES WHERE OWNER='{OWNER}' ORDER BY TABLE_NAME",
+  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]"
+}

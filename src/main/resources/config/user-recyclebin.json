@@ -1,0 +1,26 @@
+{
+  "title": "用户回收站",
+  "head": [
+    "所属于",
+    "对象名称",
+    "原始名称",
+    "操作",
+    "对象类型",
+    "表空间",
+    "创建时间",
+    "DROP时间"
+  ],
+  "field": [
+    "OWNER",
+    "OBJECT_NAME",
+    "ORIGINAL_NAME",
+    "OPERATION",
+    "TYPE",
+    "TS_NAME",
+    "CREATETIME",
+    "DROPTIME"
+  ],
+  "operation": [],
+  "sql": "SELECT * FROM DBA_RECYCLEBIN WHERE OWNER='{OWNER}' ORDER BY DROPTIME DESC",
+  "describe": "用户回收站（删除的表、索引）DBA_RECYCLEBIN,清除所有用户回收站【purge dba_recyclebin】"
+}

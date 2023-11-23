@@ -1,0 +1,28 @@
+{
+  "title": "DB-Link",
+  "head": [
+    "所属于",
+    "连接名",
+    "用户名(目标)",
+    "远程主机",
+    "创建时间"
+  ],
+  "field": [
+    "OWNER",
+    "DB_LINK",
+    "USERNAME",
+    "HOST",
+    "CREATED"
+  ],
+  "operation": [
+    {
+      "title": "删除",
+      "event": "dbms.drop_db_links",
+      "parameters": [
+        "OWNER",
+        "DB_LINK"
+      ]
+    }],
+  "sql": "SELECT * FROM DBA_DB_LINKS",
+  "describe": "其他服务器的网络连接 DBA_DB_LINKS"
+}

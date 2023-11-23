@@ -1,0 +1,54 @@
+{
+  "title": "表空间",
+  "head": [
+    "空间名",
+    "块大小",
+    "初始块大小",
+    "增量块大小",
+    "最小数据块数",
+    "默认段大小",
+    "增量百分比",
+    "增量大小",
+    "状态",
+    "空间内容",
+    "日志内容"
+  ],
+  "field": [
+    "TABLESPACE_NAME",
+    "BLOCK_SIZE",
+    "INITIAL_EXTENT",
+    "NEXT_EXTENT",
+    "MIN_EXTENTS",
+    "MAX_SIZE",
+    "PCT_INCREASE",
+    "MIN_EXTLEN",
+    "STATUS",
+    "CONTENTS",
+    "LOGGING"
+  ],
+  "operation": [
+    {
+      "title": "导出",
+      "event": "dbms.expdp_tablespace",
+      "parameters": [
+        "TABLESPACE_NAME"
+      ]
+    },
+    {
+      "title": "删除",
+      "event": "dbms.delete_tablespace",
+      "parameters": [
+        "TABLESPACE_NAME"
+      ]
+    },
+    {
+      "title": "段",
+      "event": "dbms.popup_tablespace_segments",
+      "parameters": [
+        "TABLESPACE_NAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_TABLESPACES ORDER BY TABLESPACE_NAME",
+  "describe": "按名称排序的表空间 DBA_TABLESPACES"
+}

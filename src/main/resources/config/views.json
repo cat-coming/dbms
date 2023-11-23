@@ -1,0 +1,25 @@
+{
+  "title": "用户视图",
+  "head": [
+    "所属于",
+    "视图名称",
+    "视图字长"
+  ],
+  "field": [
+    "OWNER",
+    "VIEW_NAME",
+    "TEXT_LENGTH"
+  ],
+  "operation": [
+    {
+      "title": "删除",
+      "event": "dbms.drop_table",
+      "parameters": [
+        "TABLESPACE_NAME",
+        "USERNAME"
+      ]
+    }
+  ],
+  "sql": "SELECT * FROM DBA_VIEWS WHERE OWNER='{OWNER}' ORDER BY VIEW_NAME",
+  "describe": "指定用户的视图清单 DBA_VIEWS"
+}
