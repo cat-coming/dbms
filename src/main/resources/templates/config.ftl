@@ -28,6 +28,10 @@
                 <td>${backup}</td>
             </tr>
             <tr>
+                <th>默认分页行数</th>
+                <td>${paging_row_size}</td>
+            </tr>
+            <tr>
                 <th>&nbsp;</th>
                 <td>
                     <button type="button" onclick="dbms.test(this)">测试连接</button>

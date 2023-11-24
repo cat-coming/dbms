@@ -88,7 +88,7 @@ var dbms = {
                 for (const key in args.data) {
                     if (args.data.hasOwnProperty(key)) {
                         const element = args.data[key];
-                        dataStr.push(key + "=" + element);
+                        dataStr.push(key + "=" + encodeURIComponent(element));
                     }
                 }
                 xhr.send(dataStr.join("&"));

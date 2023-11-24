@@ -20,6 +20,8 @@ public class ConfigController {
     private String driver;
     @Value("${backup.directory}")
     private String backup;
+    @Value("${table-page-row-size:20}")
+    private int PAGING_ROW_SIZE = 20;
 
     @GetMapping({"", "config"})
     public ModelAndView config() {
@@ -30,6 +32,7 @@ public class ConfigController {
         modelAndView.addObject("username", username);
         modelAndView.addObject("password", password);
         modelAndView.addObject("backup", backup);
+        modelAndView.addObject("paging_row_size", PAGING_ROW_SIZE);
         return modelAndView;
     }
 }

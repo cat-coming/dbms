@@ -17,5 +17,6 @@ target/
 
 
 /logs/
+/temp/
 logback*.xml
 /*.log
