@@ -4,10 +4,10 @@
     "空间名",
     "块大小",
     "初始块大小",
-    "增量块大小",
     "最小数据块数",
     "默认段大小",
     "增量百分比",
+    "增量块大小",
     "增量大小",
     "状态",
     "空间内容",
@@ -17,9 +17,9 @@
     "TABLESPACE_NAME",
     "BLOCK_SIZE",
     "INITIAL_EXTENT",
-    "NEXT_EXTENT",
     "MIN_EXTENTS",
     "MAX_SIZE",
+    "NEXT_EXTENT",
     "PCT_INCREASE",
     "MIN_EXTLEN",
     "STATUS",
@@ -49,6 +49,8 @@
       ]
     }
   ],
+  "help": "帮助文档地址",
+  "create": "/tablespace/create",
   "sql": "SELECT * FROM DBA_TABLESPACES WHERE TABLESPACE_NAME NOT IN ('SYSAUX','SYSTEM','TEMP','UNDOTBS1','USERS') ORDER BY TABLESPACE_NAME",
   "describe": "按名称排序的表空间 DBA_TABLESPACES"
 }

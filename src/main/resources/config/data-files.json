@@ -1,5 +1,6 @@
 {
   "title": "数据文件",
+  "help": "https://www.cnblogs.com/sisier/p/4752527.html",
   "head": [
     "文件编号",
     "文件物理路径",
@@ -30,5 +31,5 @@
     }
   ],
   "sql": "SELECT * FROM DBA_DATA_FILES ORDER BY FILE_ID",
-  "describe": "表空间数据文件 DBA_DATA_FILES"
+  "describe": "表空间数据文件 DBA_DATA_FILES，迁移普通表空间文件要先离线，关键表空间要先停库。"
 }

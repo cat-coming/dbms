@@ -4,40 +4,14 @@
 <head>
     <meta charset="utf-8">
     <title>DBMS - com.bigcat</title>
-    <style>
-        body {
-            margin: 0px;
-            padding: 0px;
-            font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, WenQuanYi Micro Hei, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            background: #FFFFFF;
-            color: #121212;
-        }
-
-        table {
-            border-collapse: collapse;
-        }
-
-        #table_head {
-            position: sticky;
-            top: 0px;
-            z-index: 1;
-            background: #EEEEEE;
-        }
-
-        th,
-        td {
-            border: 1px solid #AAAAAA;
-            padding: 5px;
-        }
-    </style>
+    <link rel="stylesheet" href="/default.css">
     <script src="/dbms.js"></script>
     <script src="/dbms-plugin.js"></script>
 </head>
 
 <body>
     <div style="margin: 5px;">
-        <table style="width: 100%;">
+        <table style="width: 100%;" class="list">
             <thead id="table_head">
                 <th>#</th>
                 <#list table_head as head>

@@ -1,0 +1,53 @@
+package com.bigcat.dbms;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.net.URLEncoder;
+
+@Controller
+public class LoginController {
+    @GetMapping("login")
+    public ModelAndView login(@RequestParam(name = "error", required = false) String error,
+                              @RequestParam(name = "logout", required = false) boolean logout,
+                              HttpServletResponse response) {
+        ModelAndView modelAndView = new ModelAndView("login");
+        if (logout) {
+            //注销
+            Cookie cn = new Cookie(AUTH_NAME_TAG, "");
+            cn.setMaxAge(0);
+            response.addCookie(cn);
+        }
+        modelAndView.addObject("error", error);
+        return modelAndView;
+    }
+
+    @Value("${identity-authentication-code:666666}")
+    private String authentication_code;
+
+    public final static String AUTH_NAME_TAG = "auth-name";
+
+    @PostMapping("login")
+    public void doLogin(String authName, String authCode, HttpServletResponse response)
+            throws IOException {
+        if (authName.length() > 1 && authentication_code.equals(authCode)) {
+            Cookie cn = new Cookie(AUTH_NAME_TAG, URLEncoder.encode(authName, "UTF-8"));
+            cn.setPath("/");
+            cn.setHttpOnly(true);
+            //过期时间  -1=会话有效（默认），0=马上过期（删除），大于0=保存多少秒（关闭浏览器也在）
+            cn.setMaxAge(-1);
+            response.addCookie(cn);
+            //跳到配置页
+            response.sendRedirect("/config");
+        } else {
+            response.sendRedirect("/login?error=" + URLEncoder.encode("认证失败！", "utf-8"));
+        }
+    }
+}

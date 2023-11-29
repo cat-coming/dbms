@@ -1,10 +1,26 @@
 {
   "title": "对象锁",
   "head": [
-    "XIDUSN","XIDSLOT","XIDSQN","OBJECT_ID","会话标识","Oracle用户","系统用户","PROCESS","LOCKED_MODE"
+    "XIDUSN",
+    "XIDSLOT",
+    "XIDSQN",
+    "OBJECT_ID",
+    "会话标识",
+    "Oracle用户",
+    "系统用户",
+    "PROCESS",
+    "LOCKED_MODE"
   ],
   "field": [
-    "XIDUSN","XIDSLOT","XIDSQN","OBJECT_ID","SESSION_ID","ORACLE_USERNAME","OS_USER_NAME","PROCESS","LOCKED_MODE"
+    "XIDUSN",
+    "XIDSLOT",
+    "XIDSQN",
+    "OBJECT_ID",
+    "SESSION_ID",
+    "ORACLE_USERNAME",
+    "OS_USER_NAME",
+    "PROCESS",
+    "LOCKED_MODE"
   ],
   "operation": [
     {

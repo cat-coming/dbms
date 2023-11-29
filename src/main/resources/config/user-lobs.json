@@ -1,0 +1,22 @@
+{
+  "title": "大字段",
+  "head": [
+    "所属于",
+    "表名称",
+    "列名称",
+    "段名称",
+    "表空间",
+    "索引名称"
+  ],
+  "field": [
+    "OWNER",
+    "TABLE_NAME",
+    "COLUMN_NAME",
+    "SEGMENT_NAME",
+    "TABLESPACE_NAME",
+    "INDEX_NAME"
+  ],
+  "operation": [],
+  "sql": "SELECT * FROM DBA_LOBS WHERE OWNER='{OWNER}' ORDER BY SEGMENT_NAME",
+  "describe": "指定用户的大文件 DBA_LOBS"
+}

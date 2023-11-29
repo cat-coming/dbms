@@ -6,6 +6,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * 运行配置，映射application文件
+ */
 @Controller
 @RequestMapping("/")
 public class ConfigController {
@@ -24,7 +30,7 @@ public class ConfigController {
     private int PAGING_ROW_SIZE = 20;
 
     @GetMapping({"", "config"})
-    public ModelAndView config() {
+    public ModelAndView config(HttpServletRequest request) {
         //首页只是确认数据库连接信息的
         ModelAndView modelAndView = new ModelAndView("config");
         modelAndView.addObject("url", url);
@@ -33,6 +39,13 @@ public class ConfigController {
         modelAndView.addObject("password", password);
         modelAndView.addObject("backup", backup);
         modelAndView.addObject("paging_row_size", PAGING_ROW_SIZE);
+        Cookie[] cookies = request.getCookies();
+        for (Cookie cookie : cookies) {
+            if (LoginController.AUTH_NAME_TAG.equals(cookie.getName())) {
+                modelAndView.addObject("auth_name", cookie.getValue());
+                break;
+            }
+        }
         return modelAndView;
     }
 }

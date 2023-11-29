@@ -16,7 +16,7 @@ public class DataPumpUtil {
      *
      * @param cmd
      */
-    public static void exec(String cmd) {
+    public static void exec(String cmd, String type) {
         try {
             String os_name = System.getProperty("os.name");
             String suffix;
@@ -31,9 +31,10 @@ public class DataPumpUtil {
             File tempDir = new File(System.getProperty("user.dir") + File.separatorChar + "temp");
             if (!tempDir.exists())
                 tempDir.mkdir();
-            File tempFile = File.createTempFile("expdp", suffix, tempDir);
+            File tempFile = File.createTempFile(type, suffix, tempDir);
             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
             //批处理文件百分号要转义
+            System.out.println(cmd);
             writer.write(cmd.replaceAll("%", "%%"));
             writer.close();
 

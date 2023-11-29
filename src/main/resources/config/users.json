@@ -37,8 +37,10 @@
     },
     {
       "title": "段",
-      "event": "dbms.popup_table",
-      "args": ["user-segments"],
+      "event": "dbms.popup_user_segments",
+      "args": [
+        "/dbms/user-segments"
+      ],
       "parameters": [
         "USERNAME"
       ]
@@ -60,6 +62,13 @@
     {
       "title": "视图",
       "event": "dbms.popup_user_views",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "title": "大字段",
+      "event": "dbms.popup_user_lobs",
       "parameters": [
         "USERNAME"
       ]

@@ -1,0 +1,309 @@
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #FFFFFF;
+    color: #121212;
+}
+
+button {
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.operation {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.operation a:hover {
+    color: #ff00ff;
+}
+
+#table_head {
+    position: sticky;
+    top: 0px;
+    z-index: 2;
+    background: #EEEEEE;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+#table_head {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    background: #EEEEEE;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+.list tr:nth-child(even) {
+    background-color: #FAFAFA;
+}
+
+.list tr:hover {
+    background-color: #EFEFEF;
+}
+
+table th {
+    white-space: nowrap;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}
+
+.top {
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    margin: 0px;
+    padding: 0px;
+    background-color: #EEEEEE;
+}
+
+.menu {
+    list-style: none;
+    margin: 0px;
+    padding: 0px 5px;
+    user-select: none;
+    width: 100%;
+}
+
+.menu tr td {
+    background-color: #BBBBBB;
+    color: #0069c2;
+    margin: 0px 2px;
+    padding: 5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.menu tr td:hover {
+    color: #FFFFFF;
+    background-color: #999999;
+    cursor: pointer;
+}
+
+
+/*主体内容上面的描述div样式*/
+
+.describe {
+    color: #777777;
+    padding: 5px;
+}
+
+#masking {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 1000px;
+    overflow: hidden;
+    background-color: darkgray;
+    opacity: 0.2;
+    z-index: 9;
+}
+
+#popup {
+    position: fixed;
+    z-index: 10;
+}
+
+#popup-title {
+    background-color: #AAAAAA;
+    border-radius: 5px 5px 0px 0px;
+    border: 1px solid #787878;
+    border-bottom: none;
+    padding-left: 10px;
+    user-select: none;
+    line-height: 45px;
+}
+
+#popup-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    cursor: pointer;
+    color: #0069C2;
+    user-select: none;
+}
+
+iframe#popup-body {
+    background-color: #FFFFFF;
+    border: none;
+    display: block;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+table th {
+    white-space: nowrap;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}
+
+td input[type="text"],
+td input[type="number"] {
+    width: 98%;
+    border: none;
+    margin: 0px;
+    padding: 3px;
+    font-size: 1.2em;
+}
+
+input[type="text"]:invalid,
+input[type="number"]:invalid {
+    background-color: lightpink;
+}
+
+td input[type="text"]:focus,
+td input[type="number"]:focus {
+    outline: none;
+    border: none;
+    background-color: #EEEEEE;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #FFFFFF;
+    color: #121212;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+table th {
+    white-space: nowrap;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}
+
+td input[type="text"] {
+    width: 99%;
+    border: none;
+    margin: 0px;
+    padding: 3px;
+    font-size: 1.2em;
+}
+
+input[type="text"]:invalid {
+    background-color: lightpink;
+}
+
+td input[type="text"]:focus {
+    outline: none;
+    border: none;
+    background-color: #EEEEEE;
+}
+
+#add-query {
+    cursor: pointer;
+    color: #0069C2;
+    user-select: none;
+}
+
+input[type="button"] {
+    margin-left: 5px;
+}
+
+.describe {
+    color: #777777;
+    padding: 5px;
+}
+
+.operation {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.operation a:hover {
+    color: #ff00ff;
+}
+
+#table_head {
+    position: sticky;
+    top: 0px;
+    z-index: 2;
+    background: #EEEEEE;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+table th {
+    white-space: nowrap;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}
+
+td input[type="text"] {
+    width: 98%;
+    border: none;
+    margin: 0px;
+    padding: 3px;
+    font-size: 1.2em;
+}
+
+input[type="text"]:invalid {
+    background-color: lightpink;
+}
+
+td input[type="text"]:focus {
+    outline: none;
+    border: none;
+    background-color: #EEEEEE;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+.list tr:nth-child(even) {
+    background-color: #FAFAFA;
+}
+
+.list tr:hover {
+    background-color: #EFEFEF;
+}
+
+#table_head {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    background: #EEEEEE;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}

@@ -38,11 +38,9 @@ public class ExpdpController {
 
     @PostMapping("exec")
     @ResponseBody
-    public String exec(String cmd, String filter) {
-        System.out.println("cmd:" + cmd);
-        System.out.println("f:" + filter);
+    public void exec(String cmd, String filter) {
+        System.out.println("过滤表数据:" + filter);
         //创建参数文件，并加入到CMD中的PARFILE中
-        DataPumpUtil.exec(cmd);
-        return "OK";
+        DataPumpUtil.exec(cmd, "expdp");
     }
 }

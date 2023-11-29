@@ -1,38 +1,14 @@
 <#include "layout.ftl">
-    <@head>
-        <style>
-            .describe {
-                color: #777777;
-                padding: 5px;
-            }
-
-            .operation {
-                text-align: center;
-                white-space: nowrap;
-            }
-
-            .operation a:hover {
-                color: #ff00ff;
-            }
-
-            #table_head {
-                position: sticky;
-                top: 0px;
-                z-index: 2;
-                background: #EEEEEE;
-            }
-        </style>
-    </@head>
-
+<@head></@head>
     <@body>
         <div class="describe">${table_describe}</div>
-        <table style="width: 100%;">
+        <table style="width: 100%;" class="list">
             <thead id="table_head">
                 <th>#</th>
                 <#list table_head as head>
                     <th>${head}</th>
                 </#list>
-                <th>操作</th>
+                <th>操作<a id="a-create"></a></th>
             </thead>
             <tbody id="table_body">
                 <#list table_body as row>
@@ -61,4 +37,19 @@
             <div style="text-align:center"><a href="javascript:;"
                     onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
         </#if>
+
+        <script>
+            //创建的连接
+            var create_address = "${dbms_type_create}";
+            if (create_address && create_address.length > 0) {
+                let ca = document.getElementById("a-create");
+                ca.style.marginLeft = "0.5em";
+                ca.innerText = "创建";
+                ca.href = create_address;
+                ca.onclick = function () {
+                    dbms.popup("创建 ${dbms_type}", this.href);
+                    return false;
+                };
+            }
+        </script>
     </@body>

@@ -22,7 +22,8 @@
         "OWNER",
         "DB_LINK"
       ]
-    }],
+    }
+  ],
   "sql": "SELECT * FROM DBA_DB_LINKS",
   "describe": "其他服务器的网络连接 DBA_DB_LINKS"
 }

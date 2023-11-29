@@ -1,28 +1,35 @@
 package com.bigcat.dbms;
 
+import com.bigcat.dbms.utils.DataPumpUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-//导入导出目录，文件上传，下载
+/**
+ * 导入导出目录，文件上传，下载
+ */
 @Controller
 @RequestMapping("dpdump")
 public class DpdumpController {
 
+    @Value("${spring.datasource.druid.username}")
+    private String username;
+    @Value("${spring.datasource.druid.password}")
+    private String password;
     @Value("${backup.directory}")
     private String backup;
 
-
-    @GetMapping("directory")
+    @GetMapping({"/", "directory"})
     @ResponseBody
-    public ModelAndView user() {
+    public ModelAndView directory() {
         ModelAndView modelAndView = new ModelAndView("dpdump");
         File dir = new File(backup + File.separator);
         File[] files = dir.listFiles(pathname -> pathname.getName().toUpperCase(Locale.ROOT).endsWith(".DMP"));
@@ -41,6 +48,77 @@ public class DpdumpController {
         }
         modelAndView.addObject("fileList", fileList);
         modelAndView.addObject("directory", backup);
+        modelAndView.addObject("username", username);
+        modelAndView.addObject("password", password);
         return modelAndView;
+    }
+
+    //下载
+    @GetMapping("download/{name}")
+    @ResponseBody
+    public void download(@PathVariable("name") String fileName, HttpServletResponse response)
+            throws FileNotFoundException {
+        File file = new File(backup + File.separator + fileName);
+        if (file.exists()) {
+            System.out.println("请求下载文件：" + file.getPath());
+        } else
+            throw new FileNotFoundException(fileName);
+    }
+
+    //删除
+    @GetMapping("delete/{name}")
+    public void delete(@PathVariable("name") String fileName, HttpServletResponse response)
+            throws IOException {
+        File file = new File(backup + File.separator + fileName);
+        if (file.exists()) {
+            System.out.println("请求删除文件：" + file.getPath());
+            response.sendRedirect("/dpdump/directory");
+        } else
+            throw new FileNotFoundException(fileName);
+    }
+
+    //导入
+    @PostMapping("impdp")
+    @ResponseBody
+    public void impdp(@RequestParam("acc") String sysAcc,
+                      @RequestParam("pwd") String sysPwd,
+                      @RequestParam("instance") String instance,
+                      @RequestParam("directory") String directory,
+                      @RequestParam("dumpfile") String dumpfile,
+                      @RequestParam("old_ts") String old_ts,
+                      @RequestParam("old_sc") String old_sc,
+                      @RequestParam("new_ts") String new_ts,
+                      @RequestParam("new_sc") String new_sc,
+                      @RequestParam("query") String query,
+                      HttpServletResponse response)
+            throws IOException {
+        StringBuffer cmd = new StringBuffer();
+        cmd.append("IMPDP ");
+        cmd.append(String.format("%s/%s@%s", sysAcc, sysPwd, instance));
+
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyMMdd");
+        String dv = dateFormat.format(new Date());
+        cmd.append(String.format(" JOB_NAME=%s_IMPDP_%s", new_sc, dv));
+        cmd.append(" DIRECTORY=" + directory);
+        cmd.append(" DUMPFILE=" + dumpfile);
+        cmd.append(" SCHEMAS=" + old_sc);
+        if (!old_ts.equalsIgnoreCase(new_ts))
+            cmd.append(String.format(" REMAP_TABLESPACE=%s:%s", old_ts, new_ts));
+        if (!old_sc.equalsIgnoreCase(new_sc))
+            cmd.append(String.format(" REMAP_SCHEMA=%s:%s", old_sc, new_sc));
+        if (query.length() > 0) {
+            cmd.append(" QUERY='");
+            String[] names = query.toUpperCase(Locale.ROOT).split(",");
+            for (int i = 0; i < names.length; i++) {
+                String name = names[i].trim();
+                if (name.length() == 0) continue;
+                if (i > 0) cmd.append(",");
+                cmd.append(name + ":\\\"WHERE 1=2\\\"");
+            }
+            cmd.append("'");
+        }
+
+        cmd.append(String.format(" LOGFILE=%s-%s-%sI.LOG", new_ts, new_sc, dv));
+        DataPumpUtil.exec(cmd.toString(), "impdp");
     }
 }

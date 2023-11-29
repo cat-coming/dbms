@@ -2,13 +2,15 @@ var dbms = {
     baseUrl: "/dbms/",
     init: function () {
         var menuLi = document.getElementById("menuLi");
-        var menData = this.getMenu();
-        for (let index = 0; index < menData.length; index++) {
-            const element = menData[index];
-            const li = document.createElement("li");
-            li.onclick = function (url) { return function () { dbms.jump(url) } }(element.url);
-            li.innerText = element.label;
-            menuLi.append(li);
+        var menuData = this.getMenu();
+        //添加注销导航
+        menuData.push({ label: "注销", url: "/login?logout=1" });
+        for (let index = 0; index < menuData.length; index++) {
+            const element = menuData[index];
+            const item = document.createElement("td");
+            item.onclick = function (url) { return function () { dbms.jump(url) } }(element.url);
+            item.innerText = element.label;
+            menuLi.append(item);
         }
         var me = this;
         window.onload = function () {
@@ -164,7 +166,7 @@ var dbms = {
                 if (result) {
                     let rows = result.data;
                     if (rows && rows.length > 0) {
-                        console.log("将加载数据行:" + rows.length);
+                        console.log("将渲染数据行:" + rows.length);
                         let table_body = document.getElementById('table_body');
                         let table_body_last_tr = table_body.lastElementChild;
                         let last_index = parseInt(table_body_last_tr.firstElementChild.innerText) + 1;

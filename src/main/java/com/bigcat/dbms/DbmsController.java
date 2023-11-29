@@ -3,8 +3,6 @@ package com.bigcat.dbms;
 import com.bigcat.dbms.model.Config;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -14,16 +12,17 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.sql.DataSource;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 
 
 @Controller
 @RequestMapping("dbms")
 public class DbmsController {
-    protected Logger logger = LoggerFactory.getLogger(DbmsController.class);
 
     //数据源
     @Resource
@@ -75,8 +74,6 @@ public class DbmsController {
                              HttpServletRequest request)
             throws SQLException, IOException {
         Config config = getConfig(type);
-        String qs = request.getQueryString();
-        logger.info("{}->{}:{}{}", request.getRemoteHost(), request.getMethod(), request.getRequestURI(), qs == null ? "" : "?" + qs);
         ModelAndView modelAndView = new ModelAndView(display);
         modelAndView.addObject("table_describe", config.getDescribe());
         modelAndView.addObject("table_head", config.getHead());
@@ -88,8 +85,9 @@ public class DbmsController {
         modelAndView.addObject("table_body", more_data ? data.subList(0, PAGING_ROW_SIZE) : data);
         modelAndView.addObject("table_body_operation", config.getOperation());
         modelAndView.addObject("table_body_more", more_data);
-        modelAndView.addObject("dbms_type", type);
+        modelAndView.addObject("dbms_type", type.toUpperCase(Locale.ROOT));
         modelAndView.addObject("dbms_type_qs", request.getQueryString());
+        modelAndView.addObject("dbms_type_create", config.getCreate());
         return modelAndView;
     }
 
@@ -115,7 +113,7 @@ public class DbmsController {
             if (resourceAsStream == null) {
                 throw new RuntimeException("请求异常，找不到配置文件：" + type);
             } else {
-                JsonReader jsonReader = gson.newJsonReader(new InputStreamReader(resourceAsStream, "utf-8"));
+                JsonReader jsonReader = gson.newJsonReader(new InputStreamReader(resourceAsStream, StandardCharsets.UTF_8));
                 Config config = gson.fromJson(jsonReader, Config.class);
                 //读完释放流
                 resourceAsStream.close();
