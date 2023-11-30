@@ -16,11 +16,13 @@
                 document.getElementById('impdp-old-sc').value = ns[1];
                 document.getElementById('impdp-new-ts').value = ns[0];
                 document.getElementById('impdp-new-sc').value = ns[1];
+
+                document.getElementById('impdp-query').value = '';
             }
             //开始导入
-            function exec_impdp(a) {
+            function exec_impdp(b) {
                 if (confirm("禁止同时导入，会导致统计表死锁。确认继续？")) {
-                    a.disabled = true;
+                    b.disabled = true;
                     dbms.ajax({
                         url: "/dpdump/impdp?dumpfile=" + encodeURI(document.getElementById('impdp-dumpfile').value),
                         method: "POST",
@@ -44,6 +46,9 @@
                                 document.getElementById('impdp-dialog').close();
                             }
                         },
+                        complete:function(){
+                            b.removeAttribute("disabled");
+                        }
                     });
                 }
             }

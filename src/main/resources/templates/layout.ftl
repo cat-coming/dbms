@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html>
 <#macro head>
-
     <head>
         <meta charset="utf-8">
         <title>DBMS - com.bigcat</title>

@@ -243,9 +243,7 @@
                         <th style="color:red;">日志/LOGFILE</th>
                         <td colspan="3"><input type="text" id="V_LOGFILE"></td>
                     </tr>
-                </tbody>
-                <!--https://www.cnblogs.com/farmer-y/p/6531357.html-->
-                <tbody style="display: none;">
+                    <!--https://www.cnblogs.com/farmer-y/p/6531357.html-->
                     <tr>
                         <th>排除/EXCLUDE</th>
                         <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION"></td>
@@ -263,74 +261,11 @@
                         <td colspan="3"><input type="text" id="V_QUERY" placeholder='TAB1:\"WHERE 1=2\",TAB2:\"WHERE 1=2\"'></td>
                     </tr>
                 </tbody>
-                <!--这里不要插标签，否则下面的高级设置会出问题-->
-                <tfoot>
-                    <tr>
-                        <td colspan="4" style="text-align: center;"><a href="#高级设置" onclick="var x=this.parentElement.parentElement.parentElement;x.previousElementSibling.style.removeProperty('display');x.remove();">高级设置</a>
-                        </td>
-                    </tr>
-                </tfoot>
             </table>
         </div>
         <div style="text-align: center;">
             <button type="button" onclick="preview_expdp(this)" id="do-exec">预览导出</button></div>
     </div>
-    <div style="margin: 5px; display: none;">
-        <div style="padding: 15px 5px 5px 5px; font-weight: bold; border-bottom: skyblue 1px double;">数据过滤</div>
-        <div style="padding: 5px;">
-            <table style="width: 100%;">
-                <thead>
-                    <tr>
-                        <th style="width: 30%;">表名称(<a href="#" onclick="impdp_table(this)">导入</a>)</th>
-                        <th>过滤条件</th>
-                        <th style="width: 30px;"><a href="javascript:;" onclick="add_table_where(this)" id="add-query">添加</a></th>
-                    </tr>
-                </thead>
-                <tbody id="table_where">
-                    <tr>
-                        <td><input type="text"></td>
-                        <td><input type="text" value="1<>1"></td>
-                        <td><a href="#" onclick="del_table_where(this)">移除</a></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text"></td>
-                        <td><input type="text" value="1<>1"></td>
-                        <td><a href="#" onclick="del_table_where(this)">移除</a></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text"></td>
-                        <td><input type="text" value="1<>1"></td>
-                        <td><a href="#" onclick="del_table_where(this)">移除</a></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text"></td>
-                        <td><input type="text" value="1<>1"></td>
-                        <td><a href="#" onclick="del_table_where(this)">移除</a></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text"></td>
-                        <td><input type="text" value="1<>1"></td>
-                        <td><a href="#" onclick="del_table_where(this)">移除</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <dialog id="input_table_dialog">
-        <div>输入或粘贴表名</div>
-        <div><textarea id="input_table_textarea" style="width: 300px; height: 150px;resize:none;" onblur="impdp_text_format(this)" placeholder="每行一个/一行逗号分隔"></textarea></div>
-        <div style="text-align: right;"><input type="button" value="确定" onclick="impdp_table_ok(this)">&nbsp;<input type="button" value="取消" onclick="document.getElementById('input_table_dialog').close()"></div>
-    </dialog>
-    <dialog id="preview_expdp_dialog">
-        <div>导出命令</div>
-        <div><textarea id="preview_expdp_cmd" style="width: 500px; height: 100px;resize:none;"></textarea></div>
-        <div>过滤表</div>
-        <div><textarea id="preview_expdp_filter" style="width: 500px; height: 150px;resize:none;"></textarea></div>
-        <div style="text-align: right;">
-            <input type="button" value="确定" onclick="exec_expdp(this)">
-            <input type="button" value="取消" onclick="document.getElementById('preview_expdp_dialog').close()">
-        </div>
-    </dialog>
 </body>
 
 </html>

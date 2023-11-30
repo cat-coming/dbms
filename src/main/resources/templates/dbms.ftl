@@ -1,5 +1,6 @@
 <#include "layout.ftl">
-<@head></@head>
+    <@head>
+    </@head>
     <@body>
         <div class="describe">${table_describe}</div>
         <table style="width: 100%;" class="list">
@@ -8,7 +9,9 @@
                 <#list table_head as head>
                     <th>${head}</th>
                 </#list>
-                <th>操作<a id="a-create"></a></th>
+                <th>操作
+                    <a id="a-create"></a>
+                </th>
             </thead>
             <tbody id="table_body">
                 <#list table_body as row>
@@ -19,8 +22,7 @@
                         </#list>
                         <td class="operation">
                             <#list table_body_operation as op>
-                                <a href="#${op.title}"
-                                    onclick="dbms.callback(this,${op.event}<#list op.parameters as field>,'${field}'</#list>)">${op.title}</a>
+                                <a href="#${op.title}" onclick="dbms.callback(this,${op.event},'${op.args}'<#list op.parameters as dp>,'${dp}'</#list>)">${op.title}</a>
                                 <#else>
                                     -
                             </#list>
@@ -34,8 +36,7 @@
             </tbody>
         </table>
         <#if table_body_more>
-            <div style="text-align:center"><a href="javascript:;"
-                    onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
+            <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
         </#if>
 
         <script>
@@ -46,7 +47,7 @@
                 ca.style.marginLeft = "0.5em";
                 ca.innerText = "创建";
                 ca.href = create_address;
-                ca.onclick = function () {
+                ca.onclick = function() {
                     dbms.popup("创建 ${dbms_type}", this.href);
                     return false;
                 };
