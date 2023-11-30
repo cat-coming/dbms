@@ -1,19 +1,20 @@
 var dbms = {
     baseUrl: "/dbms/",
-    init: function () {
+    init: function() {
         var menuLi = document.getElementById("menuLi");
         var menuData = this.getMenu();
         //添加注销导航
         menuData.push({ label: "注销", url: "/login?logout=1" });
+        //todo:超过10个，要使用[更多]
         for (let index = 0; index < menuData.length; index++) {
             const element = menuData[index];
             const item = document.createElement("td");
-            item.onclick = function (url) { return function () { dbms.jump(url) } }(element.url);
+            item.onclick = function(url) { return function() { dbms.jump(url) } }(element.url);
             item.innerText = element.label;
             menuLi.append(item);
         }
         var me = this;
-        window.onload = function () {
+        window.onload = function() {
             //弹出窗口
             me.maskingEl = document.getElementById("masking");
             me.popupEl = document.getElementById("popup");
@@ -21,20 +22,20 @@ var dbms = {
             me.popup_body = document.getElementById("popup-body");
 
             var popup_close = document.getElementById("popup-close");
-            popup_close.onclick = me.maskingEl.onclick = function () {
+            popup_close.onclick = me.maskingEl.onclick = function() {
                 me.popup_body.removeAttribute("src");
                 me.maskingEl.style.display = "none";
                 me.popupEl.style.display = "none";
             };
 
-            me.popup_title.onmousedown = function (event) {
+            me.popup_title.onmousedown = function(event) {
                 //按下
                 me.popup_div.mousedown = true;
                 me.popup_title.style.cursor = "move";
                 me.popup_div.x = event.clientX - dbms.popupEl.offsetLeft;
                 me.popup_div.y = event.clientY - dbms.popupEl.offsetTop;
             };
-            document.onmousemove = function (event) {
+            document.onmousemove = function(event) {
                 //移动
                 if (me.popup_div.mousedown) {
                     me.popup_body.style.visibility = "hidden";
@@ -42,7 +43,7 @@ var dbms = {
                     me.popupEl.style.top = (event.clientY - me.popup_div.y) + "px";
                 }
             };
-            me.popup_title.onmouseup = function (event) {
+            me.popup_title.onmouseup = function(event) {
                 //释放
                 me.popup_div.mousedown = false;
                 me.popup_title.style.removeProperty("cursor");
@@ -50,7 +51,7 @@ var dbms = {
             };
         };
     },
-    ajax: function (args) {
+    ajax: function(args) {
         args.method = (args.method || "GET").toUpperCase();
         if (args.async == undefined) args.async = true;
         /**
@@ -61,28 +62,27 @@ var dbms = {
          */
         var xhr = new XMLHttpRequest();
         if (args.start)
-            xhr.onloadstart = function () { args.start(this) };//开始
+            xhr.onloadstart = function() { args.start(this) }; //开始
         if (args.progress)
-            xhr.onprogress = function () { args.progress(this) };//传输(0/*)
+            xhr.onprogress = function() { args.progress(this) }; //传输(0/*)
         if (args.success)
-            xhr.onload = function () { args.success(this) };//成功(1/2)
+            xhr.onload = function() { args.success(this) }; //成功(1/2)
         if (args.error)
-            xhr.onerror = function () { args.error(this) };//失败(1/2)
+            xhr.onerror = function() { args.error(this) }; //失败(1/2)
         if (args.complete)
-            xhr.onloadend = function () { args.complete(this) };//完成
+            xhr.onloadend = function() { args.complete(this) }; //完成
         /**
          * DONE=4,HEADERS_RECEIVED=2,LOADING=3,OPENED=1,UNSENT=0
          */
-        xhr.onreadystatechange = function () {
+        xhr.onreadystatechange = function() {
             console.log(args.url + ",readyState:" + xhr.readyState + ",status:" + xhr.status);
         };
         xhr.open(args.method, args.url, args.async);
         //同步时不能设置超时
-        args.async && (xhr.timeout = args.timeout || 3000);//3秒超时
+        args.async && (xhr.timeout = args.timeout || 3000); //3秒超时
         if (args.method == "GET") {
             xhr.send();
-        }
-        else {
+        } else {
             if (args.data) {
                 //表单传递&BODY传递
                 xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
@@ -99,7 +99,7 @@ var dbms = {
             }
         }
     },
-    jump: function (url) {
+    jump: function(url) {
         //跳转页面
         location.href = url;
     },
@@ -112,7 +112,7 @@ var dbms = {
         x: 100,
         y: 100
     },
-    popup: function (title, url) {
+    popup: function(title, url) {
         this.maskingEl.style.removeProperty("display");
         this.popupEl.style.removeProperty("display");
 
@@ -122,8 +122,8 @@ var dbms = {
         this.maskingEl.style.width = ww + "px";
         this.maskingEl.style.height = wh + "px";
 
-        let offsetX = 120;//边距-上下
-        let offsetY = 240;//边距-左右
+        let offsetX = 120; //边距-上下
+        let offsetY = 240; //边距-左右
 
         this.popupEl.style.top = offsetX + "px";
         this.popupEl.style.left = offsetY + "px";
@@ -134,18 +134,21 @@ var dbms = {
         this.popup_body.style.width = (ww - offsetY - offsetY) + "px";
         this.popup_body.style.height = (wh - offsetX - offsetX - this.popup_title.offsetHeight) + "px";
     },
-    callback: function (a, fn) {
+    //a=按钮，fn=函数，sp=静态参数，arguments[3...]=动参（动参要替换静参中的占位符）
+    callback: function(a, fn, sp) {
         var tr = a.parentElement.parentElement;
         var argLen = arguments.length;
         if (fn && argLen > 1) {
-            var s = [a];
-            if (argLen > 2) {
-                for (var i = 2; i < arguments.length; i++) {
-                    var td = tr.getElementsByClassName(arguments[i]);
+            var dp = {};
+            var s = [a, sp, dp];
+            if (argLen > 3) {
+                for (var i = 3; i < arguments.length; i++) {
+                    var k = arguments[i];
+                    var td = tr.getElementsByClassName(k);
                     if (td.length) {
-                        s.push(td[0].innerText);
+                        dp[k] = td[0].innerText;
                     } else {
-                        s.push("");
+                        dp[k] = null;
                     }
                 }
             }
@@ -155,13 +158,13 @@ var dbms = {
         }
     },
     pageIndex: 1,
-    more: function (a, type, qs) {
+    more: function(a, type, qs) {
         a.innerText = "请稍后……";
         let me = this;
         //ajax 请求 下一页
         me.ajax({
             url: "/dbms/paging/" + type + "/" + (me.pageIndex + 1) + (qs != null ? ("?" + qs) : ""),
-            success: function (xhr) {
+            success: function(xhr) {
                 let result = JSON.parse(xhr.responseText);
                 if (result) {
                     let rows = result.data;
@@ -191,113 +194,99 @@ var dbms = {
                     console.log("请求返回数据异常");
                 }
             },
-            complete: function () {
+            complete: function() {
                 a.innerText = "加载更多";
             }
         });
     },
-    do_postback: function () {
-        console.log(arguments);
+    //回发页面
+    post_postback: function(url, data, success) {
+        this.ajax({
+            url: url,
+            method: "post",
+            data: data,
+            success: success
+        });
     },
+    //执行DDL
+    execute_ddl: function(a, ddl, args) {
+        for (const key in args) {
+            ddl = ddl.replaceAll("\{" + key + "\}", args[key]);
+        }
+        ddl = window.prompt('确定执行以下DDL?', ddl);
+        if (ddl != null) {
+            this.post_postback('/dbms/exec/ddl', { cmd: ddl }, function() {
+                location.reload();
+            });
+        }
+    },
+    //显示命令，在CMD窗口
+    show_command: function(a, cmd, args) {
+        for (const key in args) {
+            cmd = cmd.replaceAll("\{" + key + "\}", args[key]);
+        }
+        window.prompt("批处理脚本", cmd);
+    },
+    //弹出url（边距120/240）
+    popup_url: function(a, url, args) {
+        let title = a.innerText;
+        for (const key in args) {
+            let value = args[key];
+            url = url.replaceAll("\{" + key + "\}", value);
+            title += " / " + value;
+        }
+        this.popup(title, url);
+    },
+    //跳转url（带页头菜单）
+    jump_url: function(a, url, args) {
+        for (const key in args) {
+            url = url.replaceAll("\{" + key + "\}", args[key]);
+        }
+        this.jump(url);
+    }
 };
 //获取菜单
-dbms.getMenu = function () {
+dbms.getMenu = function() {
     return [{
-        label: "表空间", url: "/dbms/tablespaces"
+        label: "表空间",
+        url: "/dbms/tablespaces"
     }, {
-        label: "数据文件", url: "/dbms/data-files"
+        label: "数据文件",
+        url: "/dbms/data-files"
     }, {
-        label: "用户", url: "/dbms/users"
+        label: "用户",
+        url: "/dbms/users"
     }, {
-        label: "会话", url: "/dbms/session"
+        label: "会话",
+        url: "/dbms/session"
     }];
 };
 //测试连接
-dbms.test = function (btn) {
+dbms.test = function(btn) {
     btn.disabled = true;
     this.ajax({
         url: "/dbms/test",
-        success: function (xhr) {
+        success: function(xhr) {
             alert(xhr.responseText);
         },
-        error: function (xhr) {
+        error: function(xhr) {
             alert("连接失败");
         },
-        complete: function () {
+        complete: function() {
             btn.removeAttribute("disabled");
         }
     });
 };
 //刷新配置
-dbms.refresh_config = function (op) {
+dbms.refresh_config = function(op) {
     op.disabled = true;
     this.ajax({
         url: "/dbms/refresh-config",
-        success: function (xhr) {
+        success: function(xhr) {
             location.reload();
         },
-        complete: function () {
+        complete: function() {
             op.removeAttribute("disabled");
         }
     });
-};
-/*===================表空间=====================*/
-//导出表空间
-dbms.expdp_tablespace = function (a, tablespace) {
-    alert("导出表空间");
-};
-//删除表空间
-dbms.delete_tablespace = function (a, tablespace) {
-    alert("删除表空间");
-};
-//表空间段
-dbms.popup_tablespace_segments = function (a, tablespace) {
-    alert("表空间段");
-};
-/*===================数据文件=====================*/
-//删除数据文件
-dbms.delete_data_file = function (a, fid) {
-    alert("删除数据文件：" + fid);
-};
-/*===================用户=====================*/
-//导出用户
-dbms.expdp_user = function (a, tablespace, user) {
-    if (confirm("导出" + tablespace + "用户" + user + "确认！")) {
-        this.ajax({
-            url: "/dbms/user/expdp",
-            method: "post",
-            data: {
-                tablespace: tablespace,
-                user: user
-            },
-            success: function (xhr) {
-                alert(xhr.responseText);
-            }
-        });
-    }
-};
-//删除用户
-dbms.delete_user = function (a, user) {
-    alert("删除用户：" + user);
-};
-//用户段
-dbms.popup_user_segments = function (a, user) {
-    alert("用户段：" + user);
-};
-//用户表
-dbms.popup_user_tables = function (a, user) {
-    alert("用户表：" + user);
-};
-//用户索引
-dbms.popup_user_indexs = function (a, user) {
-    alert("用户索引：" + user);
-};
-//用户视图
-dbms.popup_user_views = function (a, user) {
-    alert("用户视图：" + user);
-};
-/*===================会话=====================*/
-//终断会话
-dbms.close_session = function (a, sid) {
-    alert("终止会话#" + sid);
 };

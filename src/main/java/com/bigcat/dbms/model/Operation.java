@@ -4,7 +4,8 @@ public class Operation {
     String name;
     String title;
     String event;
-    String[] parameters;//绑定字段
+    String args;//静态参数=字符串
+    String[] parameters;//动态参数=绑定字段
 
     public String getName() {
         return name;
@@ -16,6 +17,10 @@ public class Operation {
 
     public String getEvent() {
         return event;
+    }
+
+    public String getArgs() {
+        return args;
     }
 
     public String[] getParameters() {
