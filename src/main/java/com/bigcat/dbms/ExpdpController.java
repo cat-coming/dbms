@@ -6,6 +6,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
  * 导出
  */
@@ -38,9 +40,11 @@ public class ExpdpController {
 
     @PostMapping("exec")
     @ResponseBody
-    public void exec(String cmd, String filter) {
+    public void exec(String cmd, String filter,
+                     HttpServletRequest request) {
         System.out.println("过滤表数据:" + filter);
         //创建参数文件，并加入到CMD中的PARFILE中
-        DataPumpUtil.exec(cmd, "expdp");
+        String user = LoginController.getAuthName(request);
+        DataPumpUtil.exec(user, cmd, "expdp");
     }
 }

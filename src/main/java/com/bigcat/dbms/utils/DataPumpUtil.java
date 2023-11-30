@@ -16,7 +16,7 @@ public class DataPumpUtil {
      *
      * @param cmd
      */
-    public static void exec(String cmd, String type) {
+    public static void exec(String user, String cmd, String type) {
         try {
             String os_name = System.getProperty("os.name");
             String suffix;
@@ -35,6 +35,9 @@ public class DataPumpUtil {
             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
             //批处理文件百分号要转义
             System.out.println(cmd);
+            writer.write(":" + user);
+            String NEW_LINE = System.getProperty("line.separator");
+            writer.write(NEW_LINE);
             writer.write(cmd.replaceAll("%", "%%"));
             writer.close();
 

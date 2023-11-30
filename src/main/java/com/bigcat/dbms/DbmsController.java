@@ -3,6 +3,8 @@ package com.bigcat.dbms;
 import com.bigcat.dbms.model.Config;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -19,10 +21,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-
+/**
+ * DBMS 公共类，专门展示列表的，加载Config目录中的配置文件
+ */
 @Controller
 @RequestMapping("dbms")
 public class DbmsController {
+    protected Logger logger = LoggerFactory.getLogger(DbmsController.class);
 
     //数据源
     @Resource
@@ -96,6 +101,7 @@ public class DbmsController {
         if (sql.contains("{") && sql.contains("}")) {
             sql = sql.replaceAll("\\{OWNER\\}", request.getParameter("OWNER"));
             sql = sql.replaceAll("\\{TABLESPACE\\}", request.getParameter("TABLESPACE"));
+            sql = sql.replaceAll("\\{TABLE_NAME\\}", request.getParameter("TABLE_NAME"));
         }
         return sql;
     }
@@ -202,11 +208,34 @@ public class DbmsController {
      * @param type    类型
      * @param control 控制
      * @return 执行结果
+     * @deprecated 暂时不用
      */
     @ResponseBody
     @PostMapping("{type}/{control}")
+    @Deprecated
     public String control(@PathVariable("type") String type,
                           @PathVariable("control") String control) {
         return "对" + type + "执行" + control;
+    }
+
+    /**
+     * 执行DDL
+     *
+     * @param cmd 指令内容
+     * @return
+     */
+    @ResponseBody
+    @PostMapping("exec/ddl")
+    public void exec_ddl(String cmd, HttpServletRequest request)
+            throws SQLException {
+        Connection connection = dataSource.getConnection();
+        try {
+            Statement statement = connection.createStatement();
+            //如果没有返回受影响的行数，则返回0，比如执行DDL。插入、修改和删除才会返回行数。
+            logger.info("{} exec:{}", request.getRemoteHost(), cmd);
+            statement.executeUpdate(cmd);
+        } finally {
+            connection.close();
+        }
     }
 }

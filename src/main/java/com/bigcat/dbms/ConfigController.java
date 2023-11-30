@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 /**
@@ -39,13 +38,7 @@ public class ConfigController {
         modelAndView.addObject("password", password);
         modelAndView.addObject("backup", backup);
         modelAndView.addObject("paging_row_size", PAGING_ROW_SIZE);
-        Cookie[] cookies = request.getCookies();
-        for (Cookie cookie : cookies) {
-            if (LoginController.AUTH_NAME_TAG.equals(cookie.getName())) {
-                modelAndView.addObject("auth_name", cookie.getValue());
-                break;
-            }
-        }
+        modelAndView.addObject("auth_name", LoginController.getAuthName(request));
         return modelAndView;
     }
 }

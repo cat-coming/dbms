@@ -13,8 +13,8 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/*
-身份认证
+/**
+ * 身份校验
  */
 @Component
 public class DbmsWebMvcConfigurer implements WebMvcConfigurer {
@@ -27,10 +27,8 @@ public class DbmsWebMvcConfigurer implements WebMvcConfigurer {
             public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
                     throws Exception {
                 if (handler instanceof HandlerMethod) {
-
                     String qs = request.getQueryString();
                     logger.info("{}->{}:{}{}", request.getRemoteHost(), request.getMethod(), request.getRequestURI(), qs == null ? "" : "?" + qs);
-
                     Cookie[] cookies = request.getCookies();
                     if (cookies != null) {
                         for (Cookie cookie : cookies) {
