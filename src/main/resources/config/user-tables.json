@@ -19,7 +19,8 @@
   "operation": [
     {
       "title": "截断",
-      "event": "dbms.truncate_table",
+      "event": "dbms.execute_ddl",
+      "args": "TRUNCATE TABLE {OWNER}.{TABLE_NAME}",
       "parameters": [
         "OWNER",
         "TABLE_NAME"
@@ -27,7 +28,8 @@
     },
     {
       "title": "删除",
-      "event": "dbms.drop_table",
+      "event": "dbms.execute_ddl",
+      "args": "DROP TABLE {OWNER}.{TABLE_NAME}",
       "parameters": [
         "OWNER",
         "TABLE_NAME"
@@ -35,7 +37,8 @@
     },
     {
       "title": "列",
-      "event": "dbms.open_table_columns",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-columns?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
       "parameters": [
         "OWNER",
         "TABLE_NAME"
@@ -43,7 +46,8 @@
     },
     {
       "title": "索引",
-      "event": "dbms.open_table_indexs",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-indexs?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
       "parameters": [
         "OWNER",
         "TABLE_NAME"
@@ -51,7 +55,8 @@
     },
     {
       "title": "约束",
-      "event": "dbms.open_table_constraints",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-constraints?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
       "parameters": [
         "OWNER",
         "TABLE_NAME"

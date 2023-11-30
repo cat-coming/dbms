@@ -1,36 +1,57 @@
 {
-  "title": "连接会话",
-  "head": [
-    "会话标识",
-    "用户名",
-    "状态",
-    "进程",
-    "机器",
-    "端口",
-    "程序",
-    "登录时间",
-    "服务名"
-  ],
-  "field": [
-    "SID",
-    "USERNAME",
-    "STATUS",
-    "PROCESS",
-    "MACHINE",
-    "PORT",
-    "PROGRAM",
-    "LOGON_TIME",
-    "SERVICE_NAME"
-  ],
-  "operation": [
-    {
-      "title": "终止",
-      "event": "dbms.close_session",
-      "parameters": [
-        "SID"
-      ]
-    }
-  ],
-  "sql": "SELECT * FROM v$SESSION WHERE USERNAME IS NOT NULL",
-  "describe": "连接到当前服务器的所有会话 v$SESSION"
+    "title": "连接会话",
+    "head": [
+        "会话标识",
+        "用户名",
+        "状态",
+        "进程",
+        "机器",
+        "端口",
+        "程序",
+        "登录时间",
+        "服务名"
+    ],
+    "field": [
+        "SID",
+        "USERNAME",
+        "STATUS",
+        "PROCESS",
+        "MACHINE",
+        "PORT",
+        "PROGRAM",
+        "LOGON_TIME",
+        "SERVICE_NAME"
+    ],
+    "help": "https://www.cnblogs.com/kerrycode/p/4034231.html",
+    "operation": [{
+        "title": "标记终止",
+        "event": "dbms.show_command",
+        "args": "ALTER SYSTEM KILL SESSION \\'{SID}\\'",
+        "parameters": [
+            "SID"
+        ]
+    }, {
+        "title": "POST_TRANSACTION",
+        "event": "dbms.show_command",
+        "args": "ALTER SYSTEM DISCONNECT SESSION \\'{SID}\\' POST_TRANSACTION",
+        "parameters": [
+            "SID"
+        ]
+    }, {
+        "title": "IMMEDIATE",
+        "event": "dbms.show_command",
+        "args": "ALTER SYSTEM DISCONNECT SESSION \\'{SID}\\' IMMEDIATE",
+        "parameters": [
+            "SID"
+        ]
+    }, {
+        "title": "结束进程",
+        "event": "dbms.show_command",
+        "args": "KILL -9 {PROCESS}",
+        "parameters": [
+            "PROCESS"
+        ]
+    }],
+    "sql": "SELECT * FROM v$SESSION WHERE USERNAME IS NOT NULL",
+    "describe": "连接到当前服务器的所有会话 v$SESSION，关闭会话3种方式，<br />1=终止：ALTER SYSTEM KILL SESSION [SID]；<br />2=等价杀进程ALTER SYSTEM DISCONNECT SESSION [SID] [POST_TRANSACTION=等待事务完成|IMMEDIATE=中断回滚]；<br />3=操作系统结束进程 KILL -9 SPID；"
 }

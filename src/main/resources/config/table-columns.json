@@ -1,0 +1,26 @@
+{
+  "title": "用户表的列",
+  "head": [
+    "列序号",
+    "表名称",
+    "列名称",
+    "数据类型",
+    "列长度",
+    "允许空",
+    "数值有效位",
+    "数值小数位"
+  ],
+  "field": [
+    "COLUMN_ID",
+    "TABLE_NAME",
+    "COLUMN_NAME",
+    "DATA_TYPE",
+    "DATA_LENGTH",
+    "NULLABLE",
+    "DATA_PRECISION",
+    "DATA_SCALE"
+  ],
+  "operation": [],
+  "sql": "SELECT *  FROM DBA_TAB_COLUMNS WHERE OWNER='{OWNER}' AND TABLE_NAME = '{TABLE_NAME}' ORDER BY COLUMN_ID",
+  "describe": "指定用户表的列 DBA_TAB_COLUMNS"
+}

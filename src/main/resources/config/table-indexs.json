@@ -1,0 +1,24 @@
+{
+  "title": "用户表的索引",
+  "head": [
+    "所属于",
+    "索引名称",
+    "表属于",
+    "表名称",
+    "唯一性",
+    "表空间",
+    "索引行"
+  ],
+  "field": [
+    "OWNER",
+    "INDEX_NAME",
+    "TABLE_OWNER",
+    "TABLE_NAME",
+    "UNIQUENESS",
+    "TABLESPACE_NAME",
+    "NUM_ROWS"
+  ],
+  "operation": [],
+  "sql": "SELECT * FROM DBA_INDEXES WHERE OWNER='{OWNER}' AND TABLE_NAME = '{TABLE_NAME}' ORDER BY INDEX_NAME",
+  "describe": "指定用户表的索引 DBA_INDEXES,按INDEX_NAME排序"
+}

@@ -28,22 +28,37 @@
   ],
   "operation": [
     {
-      "title": "导出",
-      "event": "dbms.expdp_tablespace",
+      "name": "online",
+      "title": "连线",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER TABLESPACE {TABLESPACE_NAME} ONLINE",
       "parameters": [
         "TABLESPACE_NAME"
       ]
     },
     {
+      "name": "offline",
+      "title": "离线",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER TABLESPACE {TABLESPACE_NAME} OFFLINE",
+      "parameters": [
+        "TABLESPACE_NAME"
+      ]
+    },
+    {
+      "name": "delete",
       "title": "删除",
-      "event": "dbms.delete_tablespace",
+      "event": "dbms.execute_ddl",
+      "args": "DROP TABLESPACE {TABLESPACE_NAME} INCLUDING CONTENTS AND DATAFILES",
       "parameters": [
         "TABLESPACE_NAME"
       ]
     },
     {
+      "name": "segment",
       "title": "段",
-      "event": "dbms.popup_tablespace_segments",
+      "event": "dbms.popup_url",
+      "args": "/dbms/tablespace-segments?display=table&TABLESPACE={TABLESPACE_NAME}",
       "parameters": [
         "TABLESPACE_NAME"
       ]
