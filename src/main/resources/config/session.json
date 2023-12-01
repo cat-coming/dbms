@@ -22,7 +22,7 @@
         "LOGON_TIME",
         "SERVICE_NAME"
     ],
-    "help": "https://www.cnblogs.com/kerrycode/p/4034231.html",
+    "help": ["https://www.cnblogs.com/kerrycode/p/4034231.html#关闭会话"],
     "operation": [{
         "title": "标记终止",
         "event": "dbms.show_command",

@@ -93,6 +93,7 @@ public class DbmsController {
         modelAndView.addObject("dbms_type", type.toUpperCase(Locale.ROOT));
         modelAndView.addObject("dbms_type_qs", request.getQueryString());
         modelAndView.addObject("dbms_type_create", config.getCreate());
+        modelAndView.addObject("dbms_type_help", config.getHelp());
         return modelAndView;
     }
 

@@ -63,6 +63,7 @@
       ]
     }
   ],
+  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"],
   "sql": "SELECT * FROM DBA_TABLES WHERE OWNER='{OWNER}' ORDER BY TABLE_NAME",
   "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]"
 }

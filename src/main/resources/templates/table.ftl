@@ -10,6 +10,9 @@
 </head>
 
 <body>
+    <div class="describe">${table_describe}
+        <#list dbms_type_help as help><a href='${help?split("#")[0]}' target="_blank">${help?split("#")[1]}</a></#list>
+    </div>
     <div style="margin: 5px;">
         <table style="width: 100%;" class="list">
             <thead id="table_head">
@@ -34,8 +37,7 @@
             </tbody>
         </table>
         <#if table_body_more>
-            <div style="text-align:center"><a href="javascript:;"
-                    onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
+            <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
         </#if>
     </div>
 </body>

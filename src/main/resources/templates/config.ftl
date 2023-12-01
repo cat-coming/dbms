@@ -50,6 +50,8 @@
                 <li>目录授权给用户：grant read,write on [directory] dumpdir to [user];</li>
                 <li>删除directory目录：drop directory [name];</li>
                 <li>添加日志文件：ALTER DATABASE ADD LOGFILE GROUP 4 ('C:\Oracle\app\oradata\ORCL\REDO04.LOG') SIZE 200M;</li>
+                <li>客户端允许连接的服务端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_SERVER=8|9|10|11|12</li>
+                <li>服务端允许连接的客户端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_CLIENT=8|9|10|11|12</li>
             </ol>
         </div>
     </@body>

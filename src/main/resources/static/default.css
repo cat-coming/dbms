@@ -140,6 +140,7 @@ body {
     -webkit-font-smoothing: antialiased;
     background: #FFFFFF;
     color: #121212;
+    font-size: 12px;
 }
 
 button,
@@ -169,7 +170,6 @@ input[type="number"] {
     border: none;
     margin: 0px;
     padding: 3px;
-    font-size: 1.2em;
 }
 
 input[type="text"]:invalid,

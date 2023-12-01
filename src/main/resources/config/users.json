@@ -84,6 +84,7 @@
             ]
         }
     ],
+    "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_USERS.html#用户字典"],
     "sql": "SELECT * FROM DBA_USERS U WHERE ACCOUNT_STATUS = 'OPEN' AND USER_ID>99 ORDER BY USERNAME",
-    "describe": "OPEN的用户清单 DBA_USERS,DROP USER [NAME] CASCADE;"
+    "describe": "OPEN的用户清单 DBA_USERS,DROP USER [USER_NAME] CASCADE;ALTER USER [USER_NAME] IDENTIFIED BY ******;"
 }

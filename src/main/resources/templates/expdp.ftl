@@ -13,34 +13,55 @@
         //导出要用的账号密码
         var expdp_account = "${expdp_account}";
         var expdp_password = "${expdp_password}";
-        var expdp_setting_form, table_where;
-        //预览导出
-        function preview_expdp(a) {
+        //预览导出 estimate_only=true 仅评估
+        function preview_expdp(estimate_only) {
             //收集参数
             let cmd = ["EXPDP", expdp_account + "/" + expdp_password + "@ORCL"];
             get_text_value("JOB_NAME", cmd, false);
+            //线程数
             get_int_value("PARALLEL", cmd, 1, false);
-            //导架构
-            if (!get_text_value("SCHEMAS", cmd, true)) return;
-            get_radio_value("CONTENT", cmd);
-            get_text_value("VERSION", cmd, false);
-            get_radio_value("ESTIMATE", cmd);
-            if (document.getElementById("V_ESTIMATE_ONLY").checked) {
-                cmd.push("ESTIMATE_ONLY=Y");
-            } else {
-                //仅用于评估的作业不支持转储文件
-                get_int_value("FILESIZE", cmd, 1, false, "MB");
-                let add_u_dmp = cmd[cmd.length - 1].indexOf("FILESIZE") > -1 ? "%U.DMP" : ".DMP";
-                if (!get_text_value("DIRECTORY", cmd, true)) return;
-                if (!get_text_value("DUMPFILE", cmd, true, add_u_dmp)) return;
-                if (!get_text_value("LOGFILE", cmd, true, "E.LOG")) return;
+            //导出模式
+            let em = document.getElementsByName("ExportModes");
+            for (let index = 0; index < em.length; index++) {
+                const element = em[index];
+                if (element.checked) {
+                    switch (element.value) {
+                        case "TABLE":
+                        case "SCHEMA":
+                        case "TABLESPACE":
+                            {
+                                if (!get_text_value(element.value + "S", cmd, true)) return;
+                                if (estimate_only) {
+                                    cmd.push("ESTIMATE_ONLY=Y");
+                                } else {
+                                    get_int_value("FILESIZE", cmd, 1, false, "MB");
+                                    let add_u_dmp = cmd[cmd.length - 1].indexOf("FILESIZE") > -1 ? "%U.DMP" : ".DMP";
+                                    if (!get_text_value("DIRECTORY", cmd, true)) return;
+                                    if (!get_text_value("DUMPFILE", cmd, true, add_u_dmp)) return;
+                                    if (!get_text_value("LOGFILE", cmd, true, "E.LOG")) return;
+                                    //排除
+                                    get_text_value("EXCLUDE", cmd, false);
+                                    //包含
+                                    get_text_value("INCLUDE", cmd, false);
+                                    //过滤
+                                    get_text_value("QUERY", cmd, false);
+                                }
+                                break
+                            }
+                        default:
+                            {
+                                alert("暂不支持的导出模式：" + element.value);
+                                return;
+                            }
+                    }
+                }
             }
-            //高级
-            get_text_value("EXCLUDE", cmd, false);
-            get_text_value("INCLUDE", cmd, false);
-            get_text_value("QUERY", cmd, false);
-            get_text_value("TABLES", cmd, false);
-
+            //内容（全部/数据行/元数据）
+            get_radio_value("CONTENT", cmd);
+            //评估方式（块，统计）
+            get_radio_value("ESTIMATE", cmd);
+            //版本
+            get_text_value("VERSION", cmd, false);
             //覆盖同名文件（不允许）
             cmd.push("REUSE_DUMPFILES=N");
 
@@ -75,20 +96,19 @@
         }
         //获取选项值
         function get_radio_value(name, cmd) {
-            let contentList = document.getElementsByName("CONTENT");
+            let contentList = document.getElementsByName(name);
+            //如果选中的是第一个，则忽略（默认值）
             for (let index = 1; index < contentList.length; index++) {
                 const element = contentList[index];
                 if (element.checked) {
-                    cmd.push("CONTENT=" + element.value);
+                    cmd.push(name + "=" + element.value);
                     break;
                 }
             }
         }
-
         //执行导出
         function exec_expdp(a) {
             let cmdArea = document.getElementById("preview_expdp_cmd");
-            let filterArea = document.getElementById("preview_expdp_filter");
             if (cmdArea.value.length == 0)
                 cmdArea.focus();
             a.disabled = true;
@@ -96,8 +116,7 @@
                 url: "/expdp/exec",
                 method: "post",
                 data: {
-                    cmd: cmdArea.value,
-                    filter: filterArea.value
+                    cmd: cmdArea.value
                 },
                 success: function() {
                     //任务创建成功，跳转到数据泵界面
@@ -113,52 +132,6 @@
                 }
             });
         }
-
-        //新增表过滤
-        function add_table_where(a) {
-            //a-th-tr-thead-tbody
-            let _tbody = a.parentElement.parentElement.parentElement.nextElementSibling;
-            let _tr = document.createElement("tr");
-            let _td_t = document.createElement("td");
-            let _td_w = document.createElement("td");
-            let _td_r = document.createElement("td");
-
-            let _td_t_i = document.createElement("input");
-            let _td_w_i = document.createElement("input");
-            let _td_r_a = document.createElement("a");
-            _td_t_i.type = "text";
-            _td_w_i.type = "text";
-            _td_w_i.value = "1<>1";
-            _td_r_a.innerText = "移除";
-            _td_r_a.href = "#";
-            _td_r_a.onclick = function() {
-                del_table_where(this)
-            };
-
-            _td_t.append(_td_t_i);
-            _td_w.append(_td_w_i);
-            _td_r.append(_td_r_a);
-
-            _tr.append(_td_t);
-            _tr.append(_td_w);
-            _tr.append(_td_r);
-
-            _tbody.append(_tr);
-
-            _td_t_i.focus();
-        }
-        //删除表过滤
-        function del_table_where(a) {
-            var r = a.parentElement.parentElement;
-            var cs = r.parentElement.children.length;
-            if (cs == 1) {
-                r.children[0].children[0].value = "";
-                r.children[1].children[0].value = "1<>1";
-                r.children[0].children[0].focus();
-            } else {
-                r.remove();
-            }
-        }
         //初始化
         function body_load() {
             let dt = new Date().toISOString().substr(2, 8).replaceAll('-', '');
@@ -169,54 +142,64 @@
             document.getElementById("V_DUMPFILE").value = dmp_name;
             document.getElementById("V_LOGFILE").value = dmp_name;
         }
-        //弹出导入表输入框
-        function impdp_table() {
-            //展示一个富文本框
-            document.getElementById("input_table_dialog").showModal();
-        }
-        //格式化，将都好分隔的 换行
-        function impdp_text_format(ta) {
-            let text = ta.value;
-            if (text.indexOf(",")) {
-                ta.value = text.split(",").join("\n");
+        //导入表名转query
+        function impdp_copy_query() {
+            let query_table = window.prompt("导出过滤表名称，逗号分隔", "SYSTEM_LOG");
+            if (query_table != null) {
+                let qts = query_table.split(",");
+                let query_value_array = [];
+                let schemas_text = document.getElementById("V_SCHEMAS").value;
+                for (let index = 0; index < qts.length; index++) {
+                    const name = qts[index];
+                    if (name.length > 0) {
+                        query_value_array.push(schemas_text + "." + name + ":\\\"WHERE 1=2\\\"")
+                    }
+                }
+                if (query_value_array.length > 0)
+                    document.getElementById("V_QUERY").value = query_value_array.join(",");
             }
-        }
-        //填充下面的列表，关闭弹窗
-        function impdp_table_ok(ta) {
-            document.getElementById("input_table_dialog").close();
         }
     </script>
 </head>
 
 <body onload="body_load()">
     <div style="margin: 5px;">
-        <div style="padding: 5px; font-weight: bold; border-bottom: skyblue 1px double;">基本设置(<label style="color: red;">各项值切勿包含空格或特殊字符</label>)
-            <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html" target="_blank">help</a></div>
+        <div style="padding: 5px;">官方文档：
+            <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html" target="_blank">https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html</a></div>
         <div style="padding: 5px;">
             <table style="width: 100%;" id="expdp-setting-form">
                 <tbody>
                     <tr>
                         <th style="width: 20%;">任务名称/JOB_NAME</th>
-                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME"></td>
+                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30"></td>
                         <th style="width: 20%;">多线程/PARALLEL</th>
-                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d*$"></td>
-                    </tr>
-                    <!--导出全部（工具不提供），表空间或架构只能选其一-->
-                    <tr>
-                        <th style="color:red;">表空间/TABLESPACES</th>
-                        <td><input type="text" id="V_TABLESPACES" readonly></td>
-                        <th style="color:red;">架构/SCHEMAS</th>
-                        <td><input type="text" id="V_SCHEMAS" readonly></td>
+                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$"></td>
                     </tr>
                     <tr>
+                        <th>转储模式/ExportModes</th>
+                        <td colspan="3">
+                            <input type="radio" id="ExportModes1" name="ExportModes" value="FULL"><label for="ExportModes1">Full(全库)
+                                <input type="hidden" id="V_FULL" value="Y"/></label>
+                            <input type="radio" id="ExportModes2" name="ExportModes" value="TABLE"><label for="ExportModes2">Table(表)</label>
+                            <input type="radio" id="ExportModes3" name="ExportModes" value="SCHEMA" checked><label for="ExportModes3">Schema(架构)</label>
+                            <input type="radio" id="ExportModes4" name="ExportModes" value="TABLESPACE"><label for="ExportModes4">Tablespace (表空间)</label>
+                            <input type="radio" id="ExportModes5" name="ExportModes" value="TRANSPORTABLE" disabled><label for="ExportModes5">Transportable(转储)</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>表空间/TABLESPACES</th>
+                        <td><input type="text" id="V_TABLESPACES" maxlength="30"></td>
+                        <th>架构/SCHEMAS</th>
+                        <td><input type="text" id="V_SCHEMAS" maxlength="30"></td>
+                    </tr>
+                    <tr>
+                        <th>表名/TABLES</th>
+                        <td><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG" maxlength="512"></td>
                         <th>内容/CONTENT</th>
                         <td>
                             <input type="radio" id="V_CONTENT_ALL" name="CONTENT" checked value="ALL">ALL
                             <input type="radio" id="V_CONTENT_DATA" name="CONTENT" value="DATA">DATA(数据行)
                             <input type="radio" id="V_CONTENT_METADATA" name="CONTENT" value="METADATA">METADATA(元数据)
-                        </td>
-                        <th>版本/VERSION</th>
-                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$">
                         </td>
                     </tr>
                     <tr>
@@ -225,47 +208,63 @@
                             <input type="radio" id="V_ESTIMATE_BLOCKS" name="ESTIMATE" checked value="BLOCKS">BLOCKS(块)
                             <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS">STATISTICS(统计)
                         </td>
-                        <th>仅评估/ESTIMATE_ONLY</th>
-                        <td><input type="checkbox" id="V_ESTIMATE_ONLY">不导出</td>
+                        <th>版本/VERSION</th>
+                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$">
+                        </td>
                     </tr>
                     <tr>
-                        <th style="color:red;">目录/DIRECTORY</th>
-                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir"></td>
+                        <th>目录/DIRECTORY</th>
+                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30"></td>
                         <th>文件大小/FILESIZE(MB)</th>
                         <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$">
                         </td>
                     </tr>
                     <tr>
-                        <th style="color:red;">文件/DUMPFILE</th>
-                        <td colspan="3"><input type="text" id="V_DUMPFILE"></td>
-                    </tr>
-                    <tr>
-                        <th style="color:red;">日志/LOGFILE</th>
-                        <td colspan="3"><input type="text" id="V_LOGFILE"></td>
+                        <th>文件/DUMPFILE</th>
+                        <td><input type="text" id="V_DUMPFILE" maxlength="30"></td>
+                        <th>日志/LOGFILE</th>
+                        <td><input type="text" id="V_LOGFILE" maxlength="30"></td>
                     </tr>
                     <!--https://www.cnblogs.com/farmer-y/p/6531357.html-->
                     <tr>
                         <th>排除/EXCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION"></td>
+                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION,TABLE:\&quot;LIKE '%_R'\&quot;,INDEX:\&quot;IN ('IX1','IX2')\&quot;" maxlength="512"></td>
                     </tr>
                     <tr>
                         <th>包含/INCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="TABLES,VIEWS"></td>
+                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="INDEX,VIEW,TABLE,LOB,FUNCTION,PROCEDURE,SEQUENCE,TRIGGER" maxlength="512"></td>
                     </tr>
                     <tr>
-                        <th>表名/TABLES</th>
-                        <td colspan="3"><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG"></td>
-                    </tr>
-                    <tr>
-                        <th>过滤/QUERY</th>
-                        <td colspan="3"><input type="text" id="V_QUERY" placeholder='TAB1:\"WHERE 1=2\",TAB2:\"WHERE 1=2\"'></td>
+                        <th>过滤/QUERY <a href="javascript:impdp_copy_query();">导入</a></th>
+                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TAB1:\&quot;WHERE 1=2\&quot;,TAB2:\&quot;WHERE 1=2\&quot;" maxlength="1024"></td>
                     </tr>
                 </tbody>
             </table>
         </div>
         <div style="text-align: center;">
-            <button type="button" onclick="preview_expdp(this)" id="do-exec">预览导出</button></div>
+            <button type="button" onclick="preview_expdp(true)" id="do-estimate">任务评估</button>
+            <button type="button" onclick="preview_expdp(false)" id="do-exec">预览导出</button>
+        </div>
     </div>
+    <div style="color:#AAAAAA;font-style: italic;">
+        <ol>
+            <li>所有项的值不能包含空格，多线程和文件大小只能需规范数值。</li>
+            <li>文件和日志只需要输入名称，会自动添加后缀.dbf和.log。</li>
+            <li>导出时会使用UNDO表空间，导出的数据较大时需关注。切勿同时执行多个导出任务。</li>
+            <li>转储模式为ESTIMATE_ONLY(仅评估)时不收集转储文件参数（互斥）。</li>
+            <li>该功能只支持架构导出，其他模式仅供参考。了解更多请查阅官方文档。</li>
+            <li>特殊的标识符需要使用双引号包含，双引号和小于号前需要加转义符反斜杠(与命令行区分)。</li>
+            <li>排除/EXCLUDE 和 包含/INCLUDE 的参数内容请勿冲突。</li>
+        </ol>
+    </div>
+    <dialog id="preview_expdp_dialog">
+        <div>导出命令</div>
+        <div><textarea id="preview_expdp_cmd" style="width: 500px; height: 200px;resize:none;"></textarea></div>
+        <div style="text-align: right;">
+            <input type="button" value="确定" onclick="exec_expdp(this)">
+            <input type="button" value="取消" onclick="document.getElementById('preview_expdp_dialog').close()">
+        </div>
+    </dialog>
 </body>
 
 </html>

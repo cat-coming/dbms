@@ -40,10 +40,8 @@ public class ExpdpController {
 
     @PostMapping("exec")
     @ResponseBody
-    public void exec(String cmd, String filter,
+    public void exec(@RequestParam("cmd") String cmd,
                      HttpServletRequest request) {
-        System.out.println("过滤表数据:" + filter);
-        //创建参数文件，并加入到CMD中的PARFILE中
         String user = LoginController.getAuthName(request);
         DataPumpUtil.exec(user, cmd, "expdp");
     }

@@ -1,6 +1,6 @@
 {
     "title": "数据泵任务",
-    "help": "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATAPUMP_JOBS.html#GUID-141B1FA2-9DE4-4EAF-8270-630E68431DDA",
+    "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATAPUMP_JOBS.html#转储任务"],
     "head": [
         "所属于",
         "作业名称",

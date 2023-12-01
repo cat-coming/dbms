@@ -2,7 +2,9 @@
     <@head>
     </@head>
     <@body>
-        <div class="describe">${table_describe}</div>
+        <div class="describe">${table_describe}
+            <#list dbms_type_help as help><a href='${help?split("#")[0]}' target="_blank">${help?split("#")[1]}</a></#list>
+        </div>
         <table style="width: 100%;" class="list">
             <thead id="table_head">
                 <th>#</th>
@@ -38,10 +40,9 @@
         <#if table_body_more>
             <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
         </#if>
-
         <script>
-            //创建的连接
-            var create_address = "${dbms_type_create}";
+            //配置了创建地址的，在操作后面添加创建的按钮
+            let create_address = "${dbms_type_create}";
             if (create_address && create_address.length > 0) {
                 let ca = document.getElementById("a-create");
                 ca.style.marginLeft = "0.5em";

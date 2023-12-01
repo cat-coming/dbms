@@ -7,11 +7,16 @@ public class Config {
     //标题
     String title;
     //帮助文档
-    String help;
+    String[] help;
+    //表头
     String[] head;
+    //字段，与表头保持一致
     String[] field;
+    //操作
     Operation[] operation;
+    //查询SQL
     String sql;
+    //描述，显示在表上面的
     String describe;
     //创建地址
     String create;
@@ -20,7 +25,7 @@ public class Config {
         return title;
     }
 
-    public String getHelp() {
+    public String[] getHelp() {
         return help;
     }
 
