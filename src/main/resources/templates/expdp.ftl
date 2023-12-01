@@ -178,12 +178,16 @@
                     <tr>
                         <th>转储模式/ExportModes</th>
                         <td colspan="3">
-                            <input type="radio" id="ExportModes1" name="ExportModes" value="FULL"><label for="ExportModes1">Full(全库)
-                                <input type="hidden" id="V_FULL" value="Y"/></label>
-                            <input type="radio" id="ExportModes2" name="ExportModes" value="TABLE"><label for="ExportModes2">Table(表)</label>
-                            <input type="radio" id="ExportModes3" name="ExportModes" value="SCHEMA" checked><label for="ExportModes3">Schema(架构)</label>
-                            <input type="radio" id="ExportModes4" name="ExportModes" value="TABLESPACE"><label for="ExportModes4">Tablespace (表空间)</label>
-                            <input type="radio" id="ExportModes5" name="ExportModes" value="TRANSPORTABLE" disabled><label for="ExportModes5">Transportable(转储)</label>
+                            <input type="hidden" id="V_FULL" value="Y" /></label>
+                            <input type="radio" id="ExportModes_FULL" name="ExportModes" value="FULL"><label for="ExportModes_FULL">Full(全库)
+                            <input type="radio" id="ExportModes_TABLESPACE" name="ExportModes" value="TABLESPACE">
+                            <label for="ExportModes_TABLESPACE">Tablespace (表空间)</label>
+                            <input type="radio" id="ExportModes_SCHEMA" name="ExportModes" value="SCHEMA" checked>
+                            <label for="ExportModes_SCHEMA">Schema(架构)</label>
+                            <input type="radio" id="ExportModes_TABLE" name="ExportModes" value="TABLE">
+                            <label for="ExportModes_TABLE">Table(表)</label>
+                            <input type="radio" id="ExportModes_TRANSPORTABLE" name="ExportModes" value="TRANSPORTABLE" disabled>
+                            <label for="ExportModes_TRANSPORTABLE">Transportable(转储)</label>
                         </td>
                     </tr>
                     <tr>
@@ -236,7 +240,7 @@
                     </tr>
                     <tr>
                         <th>过滤/QUERY <a href="javascript:impdp_copy_query();">导入</a></th>
-                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TAB1:\&quot;WHERE 1=2\&quot;,TAB2:\&quot;WHERE 1=2\&quot;" maxlength="1024"></td>
+                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TN1:\&quot;WHERE 1=2\&quot;,TN2:\&quot;WHERE 1=2\&quot;" maxlength="1024"></td>
                     </tr>
                 </tbody>
             </table>
@@ -258,7 +262,7 @@
         </ol>
     </div>
     <dialog id="preview_expdp_dialog">
-        <div>导出命令</div>
+        <div style="padding: 3px;">预览命令</div>
         <div><textarea id="preview_expdp_cmd" style="width: 500px; height: 200px;resize:none;"></textarea></div>
         <div style="text-align: right;">
             <input type="button" value="确定" onclick="exec_expdp(this)">

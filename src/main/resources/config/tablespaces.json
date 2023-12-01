@@ -64,7 +64,7 @@
       ]
     }
   ],
-  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TABLESPACES.html#表空间"],
+  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TABLESPACES.html#表空间字典"],
   "create": "/tablespace/create",
   "sql": "SELECT * FROM DBA_TABLESPACES WHERE TABLESPACE_NAME NOT IN ('SYSAUX','SYSTEM','TEMP','UNDOTBS1','USERS') ORDER BY TABLESPACE_NAME",
   "describe": "按名称排序的表空间 DBA_TABLESPACES"

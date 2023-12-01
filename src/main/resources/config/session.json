@@ -53,5 +53,5 @@
         ]
     }],
     "sql": "SELECT * FROM v$SESSION WHERE USERNAME IS NOT NULL",
-    "describe": "连接到当前服务器的所有会话 v$SESSION，关闭会话3种方式，<br />1=终止：ALTER SYSTEM KILL SESSION [SID]；<br />2=等价杀进程ALTER SYSTEM DISCONNECT SESSION [SID] [POST_TRANSACTION=等待事务完成|IMMEDIATE=中断回滚]；<br />3=操作系统结束进程 KILL -9 SPID；"
+    "describe": "连接到当前服务器的所有会话 v$SESSION，关闭会话3种方式：<br />1=终止：ALTER SYSTEM KILL SESSION [SID]；<br />2=等价杀进程ALTER SYSTEM DISCONNECT SESSION [SID] [POST_TRANSACTION=等待事务完成|IMMEDIATE=中断回滚]；<br />3=操作系统结束进程 KILL -9 SPID；"
 }

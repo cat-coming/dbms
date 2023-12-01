@@ -1,6 +1,7 @@
 {
   "title": "数据文件",
-  "help": ["https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"],
+  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATA_FILES.html#数据文件字典",
+    "https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"],
   "head": [
     "文件编号",
     "文件物理路径",
@@ -33,6 +34,6 @@
       ]
     }
   ],
-  "sql": "SELECT * FROM DBA_DATA_FILES ORDER BY FILE_ID",
+  "sql": "SELECT * FROM DBA_DATA_FILES WHERE TABLESPACE_NAME NOT IN ('SYSAUX','SYSTEM','TEMP','UNDOTBS1','USERS') ORDER BY FILE_ID",
   "describe": "表空间数据文件 DBA_DATA_FILES，迁移普通表空间文件要先离线，关键表空间要先停库。归档模式和非归档模式有区别"
 }
