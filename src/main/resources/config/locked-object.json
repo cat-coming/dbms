@@ -33,6 +33,8 @@
     }
   ],
   "sql": "SELECT * FROM V$LOCKED_OBJECT ORDER BY SESSION_ID",
-  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-LOCKED_OBJECT.html#锁定模式"],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-LOCKED_OBJECT.html#锁定模式"
+  ],
   "describe": "对象锁 V$LOCKED_OBJECT,锁定模式：0 - NONE,1 - NULL,2 - ROWS_S (SS),3 - ROW_X (SX),4 - SHARE (S),5 - S/ROW-X (SSX),6 - Exclusive (X);"
 }

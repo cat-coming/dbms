@@ -36,6 +36,15 @@
       ]
     },
     {
+      "title": "穿越",
+      "event": "dbms.execute_ddl",
+      "args": " FLASHBACK TABLE {OWNER}.{TABLE_NAME} OF TIMESTAMP TO_TIMESTAMP(\\'yyyy-MM-dd HH:mm:ss\\',\\'YYYY-MM-DD hh24:mi:ss\\')",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
       "title": "列",
       "event": "dbms.popup_url",
       "args": "/dbms/table-columns?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
@@ -63,7 +72,9 @@
       ]
     }
   ],
-  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"
+  ],
   "sql": "SELECT * FROM DBA_TABLES WHERE OWNER='{OWNER}' ORDER BY TABLE_NAME",
-  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]"
+  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]；回滚表数据 TO TIMESTAMP；<br />SELECT * FROM TABLE_NAME AS OF TIMESTAMP TO_TIMESTAMP('yyyy-MM-dd HH:mm:ss','YYYY-MM-DD hh24:mi:ss');"
 }

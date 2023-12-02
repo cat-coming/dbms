@@ -20,7 +20,9 @@
       ]
     }
   ],
-  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_VIEWS.html#视图字典"],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_VIEWS.html#视图字典"
+  ],
   "sql": "SELECT * FROM DBA_VIEWS WHERE OWNER='{OWNER}' ORDER BY VIEW_NAME",
   "describe": "指定用户的视图清单 DBA_VIEWS"
 }

@@ -1,7 +1,9 @@
 {
   "title": "数据文件",
-  "help": ["https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATA_FILES.html#数据文件字典",
-    "https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATA_FILES.html#数据文件字典",
+    "https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"
+  ],
   "head": [
     "文件编号",
     "文件物理路径",

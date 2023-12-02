@@ -22,5 +22,5 @@
   ],
   "operation": [],
   "sql": "SELECT * FROM DBA_RECYCLEBIN WHERE OWNER='{OWNER}' ORDER BY DROPTIME DESC",
-  "describe": "用户回收站（删除的表、索引）DBA_RECYCLEBIN,清除所有用户回收站【purge dba_recyclebin】"
+  "describe": "用户回收站（删除的表、索引）DBA_RECYCLEBIN,清除所有用户回收站【purge dba_recyclebin】;<br />恢复表：FLASHBACK TABLE 回收站名称 TO BEFORE DROP;<br />恢复表为指定名称：FLASHBACK TABLE 回收站名称 TO BEFORE DROP RENAME TO 要恢复的名称;\n"
 }

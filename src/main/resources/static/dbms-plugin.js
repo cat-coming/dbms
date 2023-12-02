@@ -10,13 +10,13 @@ dbms.getMenu = function() {
         label: "转储任务",
         url: "/dbms/datapump-jobs"
     });
-    //    a.push({
-    //        label: "远程DB连接", url: "/dbms/db-links"
-    //    });
     a.push({
         label: "转储文件",
         url: "/dpdump/directory"
     });
+//    a.push({
+//        label: "DB连接", url: "/dbms/db-links"
+//    });
     return a;
 };
 //查看任务(命令行执行，需要在服务器上执行)

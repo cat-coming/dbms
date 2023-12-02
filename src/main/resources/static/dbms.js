@@ -3,13 +3,28 @@ var dbms = {
     init: function() {
         var menuLi = document.getElementById("menuLi");
         var menuData = this.getMenu();
-        //添加注销导航
-        menuData.push({ label: "注销", url: "/login?logout=1" });
+        //添加帮助
+        menuData.push({ label: "帮助", url: "https://hvcvhgc1n0.feishu.cn/docs/doccnpgLAhwqAgZxvzNirlHehOf", popup: true });
+        //添加注销
+        menuData.push({ label: "注销", url: "/login?logout=1", confirm: "确认退出？" });
         //todo:超过10个，要使用[更多]
         for (let index = 0; index < menuData.length; index++) {
             const element = menuData[index];
             const item = document.createElement("td");
-            item.onclick = function(url) { return function() { dbms.jump(url) } }(element.url);
+            item.onclick = function(element) {
+                return function() {
+                    if (element.confirm) {
+                        if (!window.confirm(element.confirm)) {
+                            return false;
+                        }
+                    }
+                    if (element.popup) {
+                        window.open(element.url)
+                    } else {
+                        dbms.jump(element.url)
+                    }
+                }
+            }(element);
             item.innerText = element.label;
             menuLi.append(item);
         }
@@ -213,11 +228,13 @@ var dbms = {
         for (const key in args) {
             ddl = ddl.replaceAll("\{" + key + "\}", args[key]);
         }
-        ddl = window.prompt('确定执行以下DDL?', ddl);
+        ddl = window.prompt('确定已知晓执行以下脚本造成的后果?', ddl);
         if (ddl != null) {
-            this.post_postback('/dbms/exec/ddl', { cmd: ddl }, function() {
-                location.reload();
-            });
+            if (window.confirm("再想想你确定要执行下面的脚本吗？\n" + ddl)) {
+                this.post_postback('/dbms/exec/ddl', { cmd: ddl }, function() {
+                    location.reload();
+                });
+            }
         }
     },
     //显示命令，在CMD窗口

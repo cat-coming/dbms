@@ -233,7 +233,7 @@ public class DbmsController {
         try {
             Statement statement = connection.createStatement();
             //如果没有返回受影响的行数，则返回0，比如执行DDL。插入、修改和删除才会返回行数。
-            logger.info("{} exec:{}", request.getRemoteHost(), cmd);
+            logger.info("{} exec ddl:{}", request.getRemoteHost(), cmd);
             statement.executeUpdate(cmd);
         } finally {
             connection.close();

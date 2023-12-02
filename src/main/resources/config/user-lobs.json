@@ -18,5 +18,5 @@
   ],
   "operation": [],
   "sql": "SELECT * FROM DBA_LOBS WHERE OWNER='{OWNER}' ORDER BY SEGMENT_NAME",
-  "describe": "指定用户的大文件 DBA_LOBS"
+  "describe": "指定用户的大字段 DBA_LOBS"
 }

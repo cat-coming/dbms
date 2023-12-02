@@ -17,13 +17,18 @@
   "operation": [
     {
       "title": "删除",
-      "event": "dbms.drop_db_links",
+      "event": "dbms.execute_ddl",
+      "args": "DROP PUBLIC DATABASE LINK {DB_LINK}",
       "parameters": [
-        "OWNER",
         "DB_LINK"
       ]
     }
   ],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_DB_LINKS.html#数据字典",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-DATABASE-LINK.html#创建语法",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ALTER-DATABASE-LINK.html#修改语法"
+  ],
   "sql": "SELECT * FROM DBA_DB_LINKS",
-  "describe": "其他服务器的网络连接 DBA_DB_LINKS"
+  "describe": "连接到其他数据库实例的的连接 DBA_DB_LINKS、USER_DB_LINKS-&gt;ALL_DB_LINKS；<br />CREATE PUBLIC DATABASE LINK [LINK_NAME] CONNECT TO [REMOTE_USER] IDENTIFIED BY [REMOTE_USER_PWD] USING '127.0.0.1:1521/orcl';<br />注意使用连接查询无法访问lob字段。"
 }
