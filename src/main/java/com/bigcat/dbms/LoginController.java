@@ -49,7 +49,7 @@ public class LoginController {
         return modelAndView;
     }
 
-    @Value("${identity-authentication-code:666666}")
+    @Value("${spring.datasource.druid.password:}")
     private String authentication_code;
 
     public final static String AUTH_NAME_TAG = "auth-name";

@@ -1,7 +1,11 @@
 package com.bigcat.dbms;
 
+import org.apache.catalina.connector.Connector;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -12,6 +16,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 身份校验
@@ -46,5 +52,40 @@ public class DbmsWebMvcConfigurer implements WebMvcConfigurer {
             }
         });
         interceptorRegistration.excludePathPatterns("/static/**", "/login", "/**.js", "/**.css");
+    }
+
+    @Value("${server.additionalPorts}")
+    private String additionalPorts;
+
+    /**
+     * 监听多个端口
+     *
+     * @return
+     */
+    @Bean
+    public TomcatServletWebServerFactory servletContainer() {
+        TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
+        Connector[] additionalConnectors = this.additionalConnector();
+        if (additionalConnectors != null && additionalConnectors.length > 0) {
+            tomcat.addAdditionalTomcatConnectors(additionalConnectors);
+        }
+        return tomcat;
+    }
+
+    private Connector[] additionalConnector() {
+        if (this.additionalPorts == null && this.additionalPorts.length() > 0) {
+            return null;
+        }
+        // port pressed, split
+        String[] ports = this.additionalPorts.split(",");
+        List<Connector> result = new ArrayList<>();
+        for (String port : ports) {
+            Connector connector = new Connector("org.apache.coyote.http11.Http11NioProtocol");
+            connector.setScheme("http");
+            connector.setPort(Integer.parseInt(port));
+            result.add(connector);
+            logger.info("添加Web监听端口[http://localhost:{}]", port);
+        }
+        return result.toArray(new Connector[]{});
     }
 }
