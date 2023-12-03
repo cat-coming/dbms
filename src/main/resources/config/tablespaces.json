@@ -1,32 +1,56 @@
 {
   "title": "表空间",
-  "head": [
-    "空间名",
-    "块大小",
-    "初始块大小",
-    "最小数据块数",
-    "默认段大小",
-    "增量百分比",
-    "增量块大小",
-    "增量大小",
-    "状态",
-    "空间内容",
-    "日志内容"
+  "columns": [
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "空间名"
+    },
+    {
+      "field": "BLOCK_SIZE",
+      "title": "块大小"
+    },
+    {
+      "field": "INITIAL_EXTENT",
+      "title": "初始大小"
+    },
+    {
+      "field": "NEXT_EXTENT",
+      "title": "增量大小"
+    },
+    {
+      "field": "MIN_EXTENTS",
+      "title": "最小盘区"
+    },
+    {
+      "field": "MAX_EXTENTS",
+      "title": "最大盘区"
+    },
+    {
+      "field": "MAX_SIZE",
+      "title": "默认段大小"
+    },
+    {
+      "field": "PCT_INCREASE",
+      "title": "增量百分比"
+    },
+    {
+      "field": "MIN_EXTLEN",
+      "title": "最小扩展块大小"
+    },
+    {
+      "field": "STATUS",
+      "title": "状态"
+    },
+    {
+      "field": "CONTENTS",
+      "title": "内容"
+    },
+    {
+      "field": "LOGGING",
+      "title": "日志记录属性"
+    }
   ],
-  "field": [
-    "TABLESPACE_NAME",
-    "BLOCK_SIZE",
-    "INITIAL_EXTENT",
-    "MIN_EXTENTS",
-    "MAX_SIZE",
-    "NEXT_EXTENT",
-    "PCT_INCREASE",
-    "MIN_EXTLEN",
-    "STATUS",
-    "CONTENTS",
-    "LOGGING"
-  ],
-  "operation": [
+  "operations": [
     {
       "name": "online",
       "title": "连线",
@@ -64,10 +88,13 @@
       ]
     }
   ],
+  "create": "/tablespace/create",
+  "query": {
+    "from": "DBA_TABLESPACES",
+    "order": "TABLESPACE_NAME"
+  },
+  "describe": "按名称排序的表空间 DBA_TABLESPACES",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TABLESPACES.html#表空间字典"
-  ],
-  "create": "/tablespace/create",
-  "sql": "SELECT * FROM DBA_TABLESPACES WHERE TABLESPACE_NAME NOT IN ('SYSAUX','SYSTEM','TEMP','UNDOTBS1','USERS') ORDER BY TABLESPACE_NAME",
-  "describe": "按名称排序的表空间 DBA_TABLESPACES"
+  ]
 }

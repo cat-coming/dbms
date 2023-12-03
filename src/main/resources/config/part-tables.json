@@ -18,7 +18,7 @@
     "EXPIRY_DATE",
     "PASSWORD_VERSIONS"
   ],
-  "operation": [
+  "operations": [
     {
       "title": "删除",
       "event": "dbms.drop_table",
@@ -28,6 +28,37 @@
       ]
     }
   ],
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "",
+      "title": ""
+    },
+    {
+      "field": "",
+      "title": ""
+    },
+    {
+      "field": "",
+      "title": ""
+    },
+    {
+      "field": "",
+      "title": ""
+    },
+    {
+      "field": "",
+      "title": ""
+    }
+  ],
   "sql": "SELECT * FROM DBA_PART_TABLES WHERE OWNER='{OWNER}'",
+  "query": {
+    "from": "DBA_USERS",
+    "where": "ACCOUNT_STATUS = 'OPEN' AND USER_ID>99",
+    "order": "USERNAME"
+  },
   "describe": "表分区 DBA_PART_TABLES"
 }

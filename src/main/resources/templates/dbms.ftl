@@ -1,5 +1,8 @@
 <#include "layout.ftl">
     <@head>
+        <script>
+            var table_title="${table_title}";
+        </script>
     </@head>
     <@body>
         <div class="describe">${table_describe}
@@ -8,8 +11,8 @@
         <table style="width: 100%;" class="list">
             <thead id="table_head">
                 <th>#</th>
-                <#list table_head as head>
-                    <th>${head}</th>
+                <#list table_columns as column>
+                    <th>${column["title"]}</th>
                 </#list>
                 <th>操作
                     <a id="a-create"></a>
@@ -19,8 +22,8 @@
                 <#list table_body as row>
                     <tr>
                         <td class="ln">${row?index+1}</td>
-                        <#list table_head_field as field>
-                            <td class="${field}">${row[field]}</td>
+                        <#list table_columns as column>
+                            <td class="${column.field}">${row[column.field]}</td>
                         </#list>
                         <td class="operation">
                             <#list table_body_operation as op>
@@ -32,7 +35,7 @@
                     </tr>
                     <#else>
                         <tr>
-                            <td colspan="${table_head_size+2}" style="text-align: center;">空</td>
+                            <td colspan="${table_columns_size+2}" style="text-align: center;">空</td>
                         </tr>
                 </#list>
             </tbody>

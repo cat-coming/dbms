@@ -1,22 +1,38 @@
 {
   "title": "大字段",
-  "head": [
-    "所属于",
-    "表名称",
-    "列名称",
-    "段名称",
-    "表空间",
-    "索引名称"
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "COLUMN_NAME",
+      "title": "列名称"
+    },
+    {
+      "field": "SEGMENT_NAME",
+      "title": "段名称"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "INDEX_NAME",
+      "title": "索引名称"
+    }
   ],
-  "field": [
-    "OWNER",
-    "TABLE_NAME",
-    "COLUMN_NAME",
-    "SEGMENT_NAME",
-    "TABLESPACE_NAME",
-    "INDEX_NAME"
-  ],
-  "operation": [],
-  "sql": "SELECT * FROM DBA_LOBS WHERE OWNER='{OWNER}' ORDER BY SEGMENT_NAME",
-  "describe": "指定用户的大字段 DBA_LOBS"
+  "query": {
+    "from": "DBA_LOBS",
+    "where": "OWNER='{OWNER}'",
+    "order": "SEGMENT_NAME"
+  },
+  "describe": "指定用户的大字段 DBA_LOBS",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_LOBS.html#大字段字典"
+  ]
 }

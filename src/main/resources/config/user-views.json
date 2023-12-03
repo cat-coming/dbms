@@ -1,28 +1,41 @@
 {
   "title": "用户视图",
-  "head": [
-    "所属于",
-    "视图名称",
-    "视图字长"
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "VIEW_NAME",
+      "title": "视图名称"
+    },
+    {
+      "field": "TEXT_LENGTH",
+      "title": "长度"
+    },
+    {
+      "field": "READ_ONLY",
+      "title": "只读"
+    }
   ],
-  "field": [
-    "OWNER",
-    "VIEW_NAME",
-    "TEXT_LENGTH"
-  ],
-  "operation": [
+  "operations": [
     {
       "title": "删除",
-      "event": "dbms.drop_table",
+      "event": "dbms.execute_ddl",
+      "args": "DROP VIEW {OWNER}.{VIEW_NAME}",
       "parameters": [
-        "TABLESPACE_NAME",
-        "USERNAME"
+        "OWNER",
+        "VIEW_NAME"
       ]
     }
   ],
+  "query": {
+    "from": "DBA_VIEWS",
+    "where": "OWNER='{OWNER}'",
+    "order": "VIEW_NAME"
+  },
+  "describe": "指定用户的视图清单 DBA_VIEWS",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_VIEWS.html#视图字典"
-  ],
-  "sql": "SELECT * FROM DBA_VIEWS WHERE OWNER='{OWNER}' ORDER BY VIEW_NAME",
-  "describe": "指定用户的视图清单 DBA_VIEWS"
+  ]
 }

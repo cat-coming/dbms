@@ -1,22 +1,32 @@
 {
   "title": "用户表",
-  "head": [
-    "所属于",
-    "表名称",
-    "表空间",
-    "数据块",
-    "数据行",
-    "LAST_ANALYZED"
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "块"
+    },
+    {
+      "field": "NUM_ROWS",
+      "title": "统计行"
+    },
+    {
+      "field": "LAST_ANALYZED",
+      "title": "上次分析"
+    }
   ],
-  "field": [
-    "OWNER",
-    "TABLE_NAME",
-    "TABLESPACE_NAME",
-    "BLOCKS",
-    "NUM_ROWS",
-    "LAST_ANALYZED"
-  ],
-  "operation": [
+  "operations": [
     {
       "title": "截断",
       "event": "dbms.execute_ddl",
@@ -72,9 +82,13 @@
       ]
     }
   ],
+  "query": {
+    "from": "DBA_TABLES",
+    "where": "OWNER='{OWNER}'",
+    "order": "TABLE_NAME"
+  },
+  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]；回滚表数据 TO TIMESTAMP；SELECT * FROM TABLE_NAME AS OF TIMESTAMP TO_TIMESTAMP('yyyy-MM-dd HH:mm:ss','YYYY-MM-DD hh24:mi:ss');<br />如果没有表空间属性，则可能是分区表；",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"
-  ],
-  "sql": "SELECT * FROM DBA_TABLES WHERE OWNER='{OWNER}' ORDER BY TABLE_NAME",
-  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]；回滚表数据 TO TIMESTAMP；<br />SELECT * FROM TABLE_NAME AS OF TIMESTAMP TO_TIMESTAMP('yyyy-MM-dd HH:mm:ss','YYYY-MM-DD hh24:mi:ss');"
+  ]
 }

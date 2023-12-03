@@ -1,5 +1,6 @@
 package com.bigcat.dbms;
 
+import com.bigcat.dbms.model.Column;
 import com.bigcat.dbms.model.Config;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
@@ -16,10 +17,7 @@ import javax.sql.DataSource;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 /**
  * DBMS 公共类，专门展示列表的，加载Config目录中的配置文件
@@ -80,15 +78,18 @@ public class DbmsController {
             throws SQLException, IOException {
         Config config = getConfig(type);
         ModelAndView modelAndView = new ModelAndView(display);
+        modelAndView.addObject("table_title", config.getTitle());
         modelAndView.addObject("table_describe", config.getDescribe());
-        modelAndView.addObject("table_head", config.getHead());
-        modelAndView.addObject("table_head_size", config.getHead().length);
-        modelAndView.addObject("table_head_field", config.getField());
-        String sql = replaceParameter(config.getSql(), request);
-        List<HashMap<String, Object>> data = getData(sql, 1, config.getField());
+        Column[] columns = config.getColumns();
+        if (columns == null)
+            throw new RuntimeException("配置" + type + "缺少列信息");
+        modelAndView.addObject("table_columns", columns);
+        modelAndView.addObject("table_columns_size", columns.length);
+        String sql = replaceParameter(config.getQuery().getSql(), request);
+        List<HashMap<String, Object>> data = getData(sql, 1, columns);
         boolean more_data = data.size() > PAGING_ROW_SIZE;
         modelAndView.addObject("table_body", more_data ? data.subList(0, PAGING_ROW_SIZE) : data);
-        modelAndView.addObject("table_body_operation", config.getOperation());
+        modelAndView.addObject("table_body_operation", config.getOperations());
         modelAndView.addObject("table_body_more", more_data);
         modelAndView.addObject("dbms_type", type.toUpperCase(Locale.ROOT));
         modelAndView.addObject("dbms_type_qs", request.getQueryString());
@@ -109,8 +110,7 @@ public class DbmsController {
 
     private Config getConfig(String type)
             throws IOException {
-
-        if (configMap.containsKey(type)) {
+        if (configMap.containsKey(type) && false) {
             return configMap.get(type);
         } else {
             File file = new File("config/" + type + ".json");
@@ -135,12 +135,12 @@ public class DbmsController {
     /**
      * 获取查询结果
      *
-     * @param sql    查询语句
-     * @param fields 返回字段
+     * @param sql     查询语句
+     * @param columns 要查询的列模型，和query中的select对应
      * @return map list
      * @throws SQLException
      */
-    private List<HashMap<String, Object>> getData(String sql, int pageIndex, String[] fields)
+    private List<HashMap<String, Object>> getData(String sql, int pageIndex, Column[] columns)
             throws SQLException {
         Connection connection = dataSource.getConnection();
         try {
@@ -151,8 +151,8 @@ public class DbmsController {
             List<HashMap<String, Object>> list = new ArrayList<>();
             while (resultSet.next()) {
                 HashMap<String, Object> row = new HashMap<>();
-                for (String name : fields) {
-                    row.put(name, resultSet.getObject(name));
+                for (Column column : columns) {
+                    row.put(column.getField(), resultSet.getObject(column.getField()));
                 }
                 list.add(row);
             }
@@ -192,13 +192,13 @@ public class DbmsController {
                                 HttpServletRequest request)
             throws IOException, SQLException {
         Config config = getConfig(type);
-        String sql = replaceParameter(config.getSql(), request);
-        List<HashMap<String, Object>> data = getData(sql, pageIndex, config.getField());
+        String sql = replaceParameter(config.getQuery().getSql(), request);
+        List<HashMap<String, Object>> data = getData(sql, pageIndex, config.getColumns());
 
         HashMap<String, Object> result = new HashMap<>();
         boolean more = data.size() > PAGING_ROW_SIZE;
         result.put("more", more);
-        result.put("field", config.getField());
+        result.put("fields", Arrays.stream(config.getColumns()).map(i -> i.getField()).toArray());
         result.put("data", more ? data.subList(0, PAGING_ROW_SIZE) : data);
         return gson.toJson(result);
     }

@@ -1,26 +1,46 @@
 {
   "title": "用户表的列",
-  "head": [
-    "列序号",
-    "表名称",
-    "列名称",
-    "数据类型",
-    "列长度",
-    "允许空",
-    "数值有效位",
-    "数值小数位"
+  "columns": [
+    {
+      "field": "COLUMN_ID",
+      "title": "所属于"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "COLUMN_NAME",
+      "title": "列名称"
+    },
+    {
+      "field": "DATA_TYPE",
+      "title": "数据类型"
+    },
+    {
+      "field": "DATA_LENGTH",
+      "title": "列长度"
+    },
+    {
+      "field": "NULLABLE",
+      "title": "允许空"
+    },
+    {
+      "field": "DATA_PRECISION",
+      "title": "数值有效位"
+    },
+    {
+      "field": "DATA_SCALE",
+      "title": "数值小数位"
+    }
   ],
-  "field": [
-    "COLUMN_ID",
-    "TABLE_NAME",
-    "COLUMN_NAME",
-    "DATA_TYPE",
-    "DATA_LENGTH",
-    "NULLABLE",
-    "DATA_PRECISION",
-    "DATA_SCALE"
-  ],
-  "operation": [],
-  "sql": "SELECT *  FROM DBA_TAB_COLUMNS WHERE OWNER='{OWNER}' AND TABLE_NAME = '{TABLE_NAME}' ORDER BY COLUMN_ID",
-  "describe": "指定用户表的列 DBA_TAB_COLUMNS"
+  "query": {
+    "from": "DBA_TAB_COLUMNS",
+    "where": "OWNER='{OWNER}' AND TABLE_NAME = '{TABLE_NAME}'",
+    "order": "COLUMN_ID"
+  },
+  "describe": "指定用户表的列 DBA_TAB_COLUMNS",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TAB_COLUMNS.html#表列字典"
+  ]
 }

@@ -188,13 +188,13 @@ var dbms = {
                         let table_body = document.getElementById('table_body');
                         let table_body_last_tr = table_body.lastElementChild;
                         let last_index = parseInt(table_body_last_tr.firstElementChild.innerText) + 1;
-                        let fields = result.field;
+                        let fields = result.fields;
                         for (let index = 0; index < rows.length; index++) {
                             const row = rows[index];
                             let copy_tr = table_body_last_tr.cloneNode(true);
                             copy_tr.firstElementChild.innerText = last_index++;
                             for (let j = 0; j < fields.length; j++) {
-                                copy_tr.children[j + 1].innerText = row[fields[j]];
+                                copy_tr.children[j + 1].innerText = row[fields[j]] || "";
                             }
                             table_body.append(copy_tr);
                         }
@@ -260,7 +260,14 @@ var dbms = {
             url = url.replaceAll("\{" + key + "\}", args[key]);
         }
         this.jump(url);
-    }
+    },
+    //新窗口打开url
+    open_url: function(a, url, args) {
+        for (const key in args) {
+            url = url.replaceAll("\{" + key + "\}", args[key]);
+        }
+        window.open(url);
+    },
 };
 //获取菜单
 dbms.getMenu = function() {

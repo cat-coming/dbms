@@ -1,22 +1,38 @@
 {
   "title": "表空间段",
-  "head": [
-    "用户",
-    "段名",
-    "段类型",
-    "表空间",
-    "段大小",
-    "块大小"
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "SEGMENT_NAME",
+      "title": "段名称"
+    },
+    {
+      "field": "SEGMENT_TYPE",
+      "title": "段类型"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "BYTES",
+      "title": "段大小"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "块大小"
+    }
   ],
-  "field": [
-    "OWNER",
-    "SEGMENT_NAME",
-    "SEGMENT_TYPE",
-    "TABLESPACE_NAME",
-    "BYTES",
-    "BLOCKS"
-  ],
-  "operation": [],
-  "sql": "SELECT * FROM DBA_SEGMENTS WHERE TABLESPACE_NAME='{TABLESPACE}' ORDER BY BYTES DESC",
-  "describe": "表空间段文件（表占用、索引占用、大字段占用） DBA_SEGMENTS"
+  "query": {
+    "from": "DBA_SEGMENTS",
+    "where": "TABLESPACE_NAME='{TABLESPACE}'",
+    "order": "BYTES DESC"
+  },
+  "describe": "表空间段文件（表占用、索引占用、大字段占用） DBA_SEGMENTS",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_SEGMENTS.html#空间段字典"
+  ]
 }

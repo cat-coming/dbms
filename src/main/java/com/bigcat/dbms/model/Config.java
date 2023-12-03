@@ -5,21 +5,19 @@ package com.bigcat.dbms.model;
  */
 public class Config {
     //标题
-    String title;
+    private String title;
     //帮助文档
-    String[] help;
-    //表头
-    String[] head;
-    //字段，与表头保持一致
-    String[] field;
+    private String[] help;
+    //列配置
+    private Column[] columns;
     //操作
-    Operation[] operation;
-    //查询SQL
-    String sql;
+    private Operation[] operations;
+    //查询
+    private Query query;
     //描述，显示在表上面的
-    String describe;
+    private String describe;
     //创建地址
-    String create;
+    private String create;
 
     public String getTitle() {
         return title;
@@ -29,20 +27,18 @@ public class Config {
         return help;
     }
 
-    public String[] getHead() {
-        return head;
+    public Query getQuery() {
+        if (query == null)
+            throw new NullPointerException(title + "查询配置为空。");
+        return query;
     }
 
-    public String[] getField() {
-        return field;
+    public Column[] getColumns() {
+        return columns;
     }
 
-    public Operation[] getOperation() {
-        return operation;
-    }
-
-    public String getSql() {
-        return sql;
+    public Operation[] getOperations() {
+        return operations;
     }
 
     public String getDescribe() {

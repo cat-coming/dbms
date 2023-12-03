@@ -1,22 +1,32 @@
 {
   "title": "用户",
-  "head": [
-    "用户编号",
-    "用户名",
-    "默认表空间",
-    "临时表空间",
-    "创建时间",
-    "密码版本"
+  "columns": [
+    {
+      "field": "USER_ID",
+      "title": "用户编号"
+    },
+    {
+      "field": "USERNAME",
+      "title": "用户名"
+    },
+    {
+      "field": "DEFAULT_TABLESPACE",
+      "title": "默认表空间"
+    },
+    {
+      "field": "TEMPORARY_TABLESPACE",
+      "title": "临时表空间"
+    },
+    {
+      "field": "CREATED",
+      "title": "创建时间"
+    },
+    {
+      "field": "PASSWORD_VERSIONS",
+      "title": "密码版本"
+    }
   ],
-  "field": [
-    "USER_ID",
-    "USERNAME",
-    "DEFAULT_TABLESPACE",
-    "TEMPORARY_TABLESPACE",
-    "CREATED",
-    "PASSWORD_VERSIONS"
-  ],
-  "operation": [
+  "operations": [
     {
       "name": "expdp",
       "title": "导出",
@@ -61,6 +71,14 @@
       ]
     },
     {
+      "title": "约束",
+      "event": "dbms.popup_url",
+      "args": "/dbms/user-constraints?display=table&OWNER={USERNAME}",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
       "title": "视图",
       "event": "dbms.popup_url",
       "args": "/dbms/user-views?display=table&OWNER={USERNAME}",
@@ -77,6 +95,14 @@
       ]
     },
     {
+      "title": "分区表",
+      "event": "dbms.popup_url",
+      "args": "/dbms/user-partitions?display=table&OWNER={USERNAME}",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
       "title": "回收站",
       "event": "dbms.popup_url",
       "args": "/dbms/user-recyclebin?display=table&OWNER={USERNAME}",
@@ -85,9 +111,13 @@
       ]
     }
   ],
+  "query": {
+    "from": "DBA_USERS",
+    "where": "ACCOUNT_STATUS = 'OPEN' AND USER_ID>99",
+    "order": "USERNAME"
+  },
+  "describe": "OPEN的用户清单 DBA_USERS,DROP USER [USER_NAME] CASCADE;ALTER USER [USER_NAME] IDENTIFIED BY ******;",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_USERS.html#用户字典"
-  ],
-  "sql": "SELECT * FROM DBA_USERS U WHERE ACCOUNT_STATUS = 'OPEN' AND USER_ID>99 ORDER BY USERNAME",
-  "describe": "OPEN的用户清单 DBA_USERS,DROP USER [USER_NAME] CASCADE;ALTER USER [USER_NAME] IDENTIFIED BY ******;"
+  ]
 }

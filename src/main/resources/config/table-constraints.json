@@ -1,24 +1,39 @@
 {
-  "title": "用户表的约束",
-  "head": [
-    "所属于",
-    "约束名称",
-    "约束类型",
-    "索引属于",
-    "索引名称",
-    "表名称",
-    "最后修改"
+  "title": "指定表的约束",
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "CONSTRAINT_NAME",
+      "title": "约束名称"
+    },
+    {
+      "field": "CONSTRAINT_TYPE",
+      "title": "约束类型"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名"
+    },
+    {
+      "field": "INDEX_OWNER",
+      "title": "索引所属"
+    },
+    {
+      "field": "INDEX_NAME",
+      "title": "索引名称"
+    }
   ],
-  "field": [
-    "OWNER",
-    "CONSTRAINT_NAME",
-    "CONSTRAINT_TYPE",
-    "INDEX_OWNER",
-    "INDEX_NAME",
-    "TABLE_NAME",
-    "LAST_CHANGE"
-  ],
-  "operation": [],
-  "sql": "SELECT * FROM DBA_CONSTRAINTS WHERE OWNER='{OWNER}' AND TABLE_NAME = '{TABLE_NAME}' ORDER BY CONSTRAINT_NAME",
-  "describe": "指定用户表的约束 DBA_CONSTRAINTS，按CONSTRAINT_NAME排序"
+  "operations": [],
+  "query": {
+    "from": "DBA_CONSTRAINTS",
+    "where": "OWNER='{OWNER}' AND TABLE_NAME='{TABLE_NAME}'",
+    "order": "CONSTRAINT_NAME"
+  },
+  "describe": "指定用户表的约束 DBA_CONSTRAINTS",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_CONSTRAINTS.html#约束字典"
+  ]
 }

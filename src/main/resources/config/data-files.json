@@ -1,30 +1,40 @@
 {
   "title": "数据文件",
-  "help": [
-    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATA_FILES.html#数据文件字典",
-    "https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"
+  "columns": [
+    {
+      "field": "FILE_ID",
+      "title": "文件编号"
+    },
+    {
+      "field": "FILE_NAME",
+      "title": "文件路径"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "BYTES",
+      "title": "文件大小"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "文件块数"
+    },
+    {
+      "field": "STATUS",
+      "title": "状态"
+    },
+    {
+      "field": "USER_BYTES",
+      "title": "使用大小"
+    },
+    {
+      "field": "USER_BLOCKS",
+      "title": "使用块数"
+    }
   ],
-  "head": [
-    "文件编号",
-    "文件物理路径",
-    "表空间",
-    "文件大小",
-    "文件块数",
-    "状态",
-    "使用大小",
-    "使用块数"
-  ],
-  "field": [
-    "FILE_ID",
-    "FILE_NAME",
-    "TABLESPACE_NAME",
-    "BYTES",
-    "BLOCKS",
-    "STATUS",
-    "USER_BYTES",
-    "USER_BLOCKS"
-  ],
-  "operation": [
+  "operations": [
     {
       "name": "rename",
       "title": "重命名(先离线表空间)",
@@ -36,6 +46,13 @@
       ]
     }
   ],
-  "sql": "SELECT * FROM DBA_DATA_FILES WHERE TABLESPACE_NAME NOT IN ('SYSAUX','SYSTEM','TEMP','UNDOTBS1','USERS') ORDER BY FILE_ID",
-  "describe": "表空间数据文件 DBA_DATA_FILES，迁移普通表空间文件要先离线，关键表空间要先停库。归档模式和非归档模式有区别"
+  "query": {
+    "from": "DBA_DATA_FILES",
+    "order": "FILE_ID"
+  },
+  "describe": "表空间数据文件 DBA_DATA_FILES，迁移普通表空间文件要先离线，关键表空间要先停库。归档模式和非归档模式有区别",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_DATA_FILES.html#数据文件字典",
+    "https://www.cnblogs.com/sisier/p/4752527.html#oracle迁移表空间数据文件"
+  ]
 }
