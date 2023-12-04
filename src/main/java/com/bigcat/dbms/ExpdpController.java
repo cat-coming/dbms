@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.naming.AuthenticationException;
 import javax.servlet.http.HttpServletRequest;
 
 /**
@@ -41,8 +42,9 @@ public class ExpdpController {
     @PostMapping("exec")
     @ResponseBody
     public void exec(@RequestParam("cmd") String cmd,
-                     HttpServletRequest request) {
-        String user = LoginController.getAuthName(request);
+                     HttpServletRequest request)
+            throws AuthenticationException {
+        String user = LoginController.getAuthName(request, true);
         DataPumpUtil.exec(user, cmd, "expdp");
     }
 }

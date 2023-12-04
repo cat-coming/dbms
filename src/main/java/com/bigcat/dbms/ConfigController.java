@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.naming.AuthenticationException;
 import javax.servlet.http.HttpServletRequest;
 
 /**
@@ -29,7 +30,9 @@ public class ConfigController {
     private int PAGING_ROW_SIZE = 20;
 
     @GetMapping({"", "config"})
-    public ModelAndView config(HttpServletRequest request) {
+    public ModelAndView config(HttpServletRequest request)
+            throws AuthenticationException {
+        String authName = LoginController.getAuthName(request, true);
         //首页只是确认数据库连接信息的
         ModelAndView modelAndView = new ModelAndView("config");
         modelAndView.addObject("url", url);
@@ -38,7 +41,7 @@ public class ConfigController {
         modelAndView.addObject("password", password);
         modelAndView.addObject("backup", backup);
         modelAndView.addObject("paging_row_size", PAGING_ROW_SIZE);
-        modelAndView.addObject("auth_name", LoginController.getAuthName(request));
+        modelAndView.addObject("auth_name", authName);
         return modelAndView;
     }
 }

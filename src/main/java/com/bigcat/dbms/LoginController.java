@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.naming.AuthenticationException;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -21,17 +22,25 @@ public class LoginController {
     /**
      * 获取认证用户名
      *
-     * @param request
-     * @return
+     * @param request      请求
+     * @param nullThrowing 为空就抛异常
+     * @return 有可能为空
      */
-    public static String getAuthName(HttpServletRequest request) {
+    public static String getAuthName(HttpServletRequest request, boolean nullThrowing)
+            throws AuthenticationException {
         Cookie[] cookies = request.getCookies();
-        for (Cookie cookie : cookies) {
-            if (LoginController.AUTH_NAME_TAG.equals(cookie.getName())) {
-                return cookie.getValue();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (LoginController.AUTH_NAME_TAG.equals(cookie.getName())) {
+                    return cookie.getValue();
+                }
             }
         }
-        return null;
+        if (nullThrowing) {
+            throw new AuthenticationException("身份认证异常");
+        } else {
+            return null;
+        }
     }
 
     @GetMapping("login")
@@ -39,7 +48,7 @@ public class LoginController {
                               @RequestParam(name = "logout", required = false) boolean logout,
                               HttpServletRequest request,
                               HttpServletResponse response)
-            throws IOException {
+            throws IOException, AuthenticationException {
         ModelAndView modelAndView = new ModelAndView("login");
         if (logout) {
             //注销
@@ -48,7 +57,7 @@ public class LoginController {
             response.addCookie(cn);
         } else {
             //检测是否已登录，如果已登录，则跳转到/目录
-            String authName = getAuthName(request);
+            String authName = getAuthName(request, false);
             if (authName != null) {
                 response.sendRedirect("/config");
             }

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.naming.AuthenticationException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.File;
@@ -91,7 +92,9 @@ public class DpdumpController {
                       @RequestParam("new_ts") String new_ts,
                       @RequestParam("new_sc") String new_sc,
                       @RequestParam("query") String query,
-                      HttpServletRequest request) {
+                      HttpServletRequest request)
+            throws AuthenticationException {
+        String user = LoginController.getAuthName(request, true);
         StringBuffer cmd = new StringBuffer();
         cmd.append("IMPDP ");
         cmd.append(String.format("%s/%s@%s", sysAcc, sysPwd, instance));
@@ -118,7 +121,6 @@ public class DpdumpController {
         }
 
         cmd.append(String.format(" LOGFILE=%s-%s-%sI.LOG", new_ts, new_sc, dv));
-        String user = LoginController.getAuthName(request);
         DataPumpUtil.exec(user, cmd.toString(), "impdp");
     }
 }

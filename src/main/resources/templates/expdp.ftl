@@ -171,9 +171,9 @@
                 <tbody>
                     <tr>
                         <th style="width: 20%;">任务名称/JOB_NAME</th>
-                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30"/></td>
+                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30" /></td>
                         <th style="width: 20%;">多线程/PARALLEL</th>
-                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$"/></td>
+                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$" /></td>
                     </tr>
                     <tr>
                         <th>转储模式/ExportModes</th>
@@ -193,55 +193,55 @@
                     </tr>
                     <tr>
                         <th>表空间/TABLESPACES</th>
-                        <td><input type="text" id="V_TABLESPACES" maxlength="30"/></td>
+                        <td><input type="text" id="V_TABLESPACES" maxlength="30" /></td>
                         <th>架构/SCHEMAS</th>
-                        <td><input type="text" id="V_SCHEMAS" maxlength="30"/></td>
+                        <td><input type="text" id="V_SCHEMAS" maxlength="30" /></td>
                     </tr>
                     <tr>
                         <th>表名/TABLES</th>
-                        <td><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG" maxlength="512"/></td>
+                        <td><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG" maxlength="512" /></td>
                         <th>内容/CONTENT</th>
                         <td>
-                            <input type="radio" id="V_CONTENT_ALL" name="CONTENT" checked value="ALL"/>ALL
-                            <input type="radio" id="V_CONTENT_DATA" name="CONTENT" value="DATA"/>DATA(数据行)
-                            <input type="radio" id="V_CONTENT_METADATA" name="CONTENT" value="METADATA"/>METADATA(元数据)
+                            <input type="radio" id="V_CONTENT_ALL" name="CONTENT" checked value="ALL" />ALL
+                            <input type="radio" id="V_CONTENT_DATA" name="CONTENT" value="DATA" />DATA(数据行)
+                            <input type="radio" id="V_CONTENT_METADATA" name="CONTENT" value="METADATA" />METADATA(元数据)
                         </td>
                     </tr>
                     <tr>
                         <th>计算估值/ESTIMATE</th>
                         <td>
-                            <input type="radio" id="V_ESTIMATE_BLOCKS" name="ESTIMATE" checked value="BLOCKS"/>BLOCKS(块)
-                            <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS"/>STATISTICS(统计)
+                            <input type="radio" id="V_ESTIMATE_BLOCKS" name="ESTIMATE" checked value="BLOCKS" />BLOCKS(块)
+                            <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS" />STATISTICS(统计)
                         </td>
                         <th>版本/VERSION</th>
-                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$"/>
+                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$" />
                         </td>
                     </tr>
                     <tr>
                         <th>目录/DIRECTORY</th>
-                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30"/></td>
+                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30" /></td>
                         <th>文件大小/FILESIZE(MB)</th>
-                        <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$"/>
+                        <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$" />
                         </td>
                     </tr>
                     <tr>
                         <th>文件/DUMPFILE</th>
-                        <td><input type="text" id="V_DUMPFILE" maxlength="30"/></td>
+                        <td><input type="text" id="V_DUMPFILE" maxlength="30" /></td>
                         <th>日志/LOGFILE</th>
-                        <td><input type="text" id="V_LOGFILE" maxlength="30"/></td>
+                        <td><input type="text" id="V_LOGFILE" maxlength="30" /></td>
                     </tr>
                     <!--https://www.cnblogs.com/farmer-y/p/6531357.html-->
                     <tr>
                         <th>排除/EXCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION,TABLE:\&quot;LIKE '%_R'\&quot;,INDEX:\&quot;IN ('IX1','IX2')\&quot;" maxlength="512"/></td>
+                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION,TABLE:\&quot;LIKE '%_R'\&quot;,INDEX:\&quot;IN ('IX1','IX2')\&quot;" maxlength="512" /></td>
                     </tr>
                     <tr>
                         <th>包含/INCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="INDEX,VIEW,TABLE,LOB,FUNCTION,PROCEDURE,SEQUENCE,TRIGGER" maxlength="512"/></td>
+                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="INDEX,VIEW,TABLE,LOB,FUNCTION,PROCEDURE,SEQUENCE,TRIGGER" maxlength="512" /></td>
                     </tr>
                     <tr>
                         <th>过滤/QUERY <a href="javascript:impdp_copy_query();">导入</a></th>
-                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TN1:\&quot;WHERE 1=2\&quot;,TN2:\&quot;WHERE 1=2\&quot;" maxlength="1024"/></td>
+                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TN1:\&quot;WHERE 1=2\&quot;,TN2:\&quot;WHERE 1=2\&quot;" maxlength="512" /></td>
                     </tr>
                 </tbody>
             </table>
@@ -258,8 +258,11 @@
             <li>导出时会使用UNDO表空间，导出的数据较大时需关注。切勿同时执行多个导出任务。</li>
             <li>转储模式为ESTIMATE_ONLY(仅评估)时不收集转储文件参数（互斥）。</li>
             <li>该功能只支持架构导出，其他模式仅供参考。了解更多请查阅官方文档。</li>
-            <li>特殊的标识符需要使用双引号包含，双引号和小于号前需要加转义符反斜杠(与命令行区分)。</li>
+            <li>特殊的标识符需要使用双引号包含，双引号和小于号前需要加转义符反斜杠(与命令行区分)，可在预览界面手动添加。</li>
             <li>排除/EXCLUDE 和 包含/INCLUDE 的参数内容请勿冲突。</li>
+            <li>命令长度不能过长（受限于操作系统8191个字符），因此过滤规则不能配置太多。超过时请使用参数文件PARFILE。</li>
+            <li>db_link有版本限制，一般只在2个版本内可用，比如10G无法连19C，中间隔了12、18。</li>
+            <li>不同版本迁移会有数据丢失，11g中限制表名长度了，高版本的长表就无法导入。</li>
         </ol>
     </div>
     <dialog id="preview_expdp_dialog">
