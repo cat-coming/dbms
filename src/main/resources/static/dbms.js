@@ -44,7 +44,8 @@ var dbms = {
             };
 
             me.popup_title.onmousedown = function(event) {
-                //按下
+                //按下(左键，右键忽略)
+                console.log(event);
                 me.popup_div.mousedown = true;
                 me.popup_title.style.cursor = "move";
                 me.popup_div.x = event.clientX - dbms.popupEl.offsetLeft;
@@ -80,9 +81,9 @@ var dbms = {
             xhr.onloadstart = function() { args.start(this) }; //开始
         if (args.progress)
             xhr.onprogress = function() { args.progress(this) }; //传输(0/*)
-        if (args.success)
-            xhr.onload = function() { args.success(this) }; //成功(1/2)
-        if (args.error)
+        if (args.success || args.error)
+            xhr.onload = function() { if (this.status == 200) { args.success(this) } else { args.error(this) } }; //成功(1/2)，有点奇怪
+        if (args.error) //好像不会执行
             xhr.onerror = function() { args.error(this) }; //失败(1/2)
         if (args.complete)
             xhr.onloadend = function() { args.complete(this) }; //完成
@@ -92,12 +93,17 @@ var dbms = {
         xhr.onreadystatechange = function() {
             console.log(args.url + ",readyState:" + xhr.readyState + ",status:" + xhr.status);
         };
-        xhr.open(args.method, args.url, args.async);
         //同步时不能设置超时
-        args.async && (xhr.timeout = args.timeout || 3000); //3秒超时
+        args.async && (xhr.timeout = args.timeout || 5000); //5秒超时
         if (args.method == "GET") {
+            if (args.data) {
+                throw new Error('get 参数还没有设置!');
+            } else {
+                xhr.open(args.method, args.url, args.async);
+            }
             xhr.send();
         } else {
+            xhr.open(args.method, args.url, args.async);
             if (args.data) {
                 //表单传递&BODY传递
                 xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
@@ -151,19 +157,35 @@ var dbms = {
     },
     //a=按钮，fn=函数，sp=静态参数，arguments[3...]=动参（动参要替换静参中的占位符）
     callback: function(a, fn, sp) {
-        var tr = a.parentElement.parentElement;
         var argLen = arguments.length;
         if (fn && argLen > 1) {
             var dp = {};
             var s = [a, sp, dp];
             if (argLen > 3) {
-                for (var i = 3; i < arguments.length; i++) {
-                    var k = arguments[i];
-                    var td = tr.getElementsByClassName(k);
-                    if (td.length) {
-                        dp[k] = td[0].innerText;
-                    } else {
-                        dp[k] = null;
+                var tr = a.parentElement.parentElement;
+                if (tr && tr.tagName == 'TR') {
+                    for (var i = 3; i < arguments.length; i++) {
+                        var k = arguments[i];
+                        var td = tr.getElementsByClassName(k);
+                        if (td.length) {
+                            dp[k] = td[0].innerText;
+                        } else {
+                            dp[k] = null;
+                        }
+                    }
+                } else {
+                    var qs = location.search;
+                    if (qs && qs.length > 1) {
+                        var qs_kv = new URLSearchParams (qs);
+                        //从queryString获取
+                        for (var i = 3; i < arguments.length; i++) {
+                            var k = arguments[i];
+                            if (qs_kv.has(k)) {
+                                dp[k] = qs_kv.get(k);
+                            } else {
+                                dp[k] = null;
+                            }
+                        }
                     }
                 }
             }
@@ -173,12 +195,12 @@ var dbms = {
         }
     },
     pageIndex: 1,
-    more: function(a, type, qs) {
+    more: function(a, type) {
         a.innerText = "请稍后……";
         let me = this;
         //ajax 请求 下一页
         me.ajax({
-            url: "/dbms/paging/" + type + "/" + (me.pageIndex + 1) + (qs != null ? ("?" + qs) : ""),
+            url: "/dbms/paging/" + type + "/" + (me.pageIndex + 1) + location.search, //要将页面参数传递回去获取过滤值
             success: function(xhr) {
                 let result = JSON.parse(xhr.responseText);
                 if (result) {
@@ -214,26 +236,36 @@ var dbms = {
             }
         });
     },
-    //回发页面
-    post_postback: function(url, data, success) {
+    //执行DDL
+    do_execute_ddl: function(ddl, complete) {
         this.ajax({
-            url: url,
-            method: "post",
-            data: data,
-            success: success
+            url: "/dbms/exec/ddl",
+            method: "POST",
+            data: { cmd: ddl },
+            success: function(xhr) {
+                //TODO 功能保证提交DDL之后都会刷新顶层页面
+                top.location.reload();
+            },
+            error: function(xhr) {
+                let rt = xhr.responseText;
+                //执行异常(返回的数据默认是Json格式)
+                if (rt) {
+                    let error = JSON.parse(rt);
+                    alert(error.message);
+                }
+            },
+            complete: complete
         });
     },
-    //执行DDL
+    //执行DDL(2次确认)
     execute_ddl: function(a, ddl, args) {
         for (const key in args) {
             ddl = ddl.replaceAll("\{" + key + "\}", args[key]);
         }
         ddl = window.prompt('确定已知晓执行以下脚本造成的后果?', ddl);
         if (ddl != null) {
-            if (window.confirm("再想想你确定要执行下面的脚本吗？\n" + ddl)) {
-                this.post_postback('/dbms/exec/ddl', { cmd: ddl }, function() {
-                    location.reload();
-                });
+            if (window.confirm("确定要执行下面的脚本吗？\n" + ddl)) {
+                this.do_execute_ddl(ddl);
             }
         }
     },
@@ -242,13 +274,13 @@ var dbms = {
         for (const key in args) {
             cmd = cmd.replaceAll("\{" + key + "\}", args[key]);
         }
-        window.prompt("批处理脚本", cmd);
+        window.prompt("复制到命令行执行:", cmd);
     },
     //弹出url（边距120/240）
     popup_url: function(a, url, args) {
-        let title = a.innerText;
+        let title = a.innerText + table_title;
         for (const key in args) {
-            let value = args[key];
+            let value = args[key] || "";
             url = url.replaceAll("\{" + key + "\}", value);
             title += " / " + value;
         }
@@ -257,14 +289,16 @@ var dbms = {
     //跳转url（带页头菜单）
     jump_url: function(a, url, args) {
         for (const key in args) {
-            url = url.replaceAll("\{" + key + "\}", args[key]);
+            let value = args[key] || "";
+            url = url.replaceAll("\{" + key + "\}", value);
         }
         this.jump(url);
     },
     //新窗口打开url
     open_url: function(a, url, args) {
         for (const key in args) {
-            url = url.replaceAll("\{" + key + "\}", args[key]);
+            let value = args[key] || "";
+            url = url.replaceAll("\{" + key + "\}", value);
         }
         window.open(url);
     },

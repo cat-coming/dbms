@@ -12,6 +12,11 @@
 <body>
     <div class="describe">${table_describe}
         <#list dbms_type_help as help><a href='${help?split("#")[0]}' target="_blank">${help?split("#")[1]}</a></#list>
+        <!--页面操作-->
+        <div class="function">
+            <#list dbms_type_function as op>
+                <a href="#${op.title}" onclick="dbms.callback(this,${op.event},'${op.args}'<#list op.parameters as dp>,'${dp}'</#list>)">${op.title}</a></#list>
+        </div>
     </div>
     <div style="margin: 5px;">
         <table style="width: 100%;" class="list">
@@ -37,7 +42,7 @@
             </tbody>
         </table>
         <#if table_body_more>
-            <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}','${dbms_type_qs}')">加载更多</a></div>
+            <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}')">加载更多</a></div>
         </#if>
     </div>
 </body>

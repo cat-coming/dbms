@@ -77,6 +77,11 @@
     white-space: nowrap;
 }
 
+.describe .function {
+    float: right;
+    display: block;
+}
+
 
 /*列表隔行变色，鼠标高亮*/
 
@@ -170,10 +175,11 @@ td {
 
 input[type="text"],
 input[type="number"] {
-    width: 98%;
+    width: 100%;
     border: none;
     margin: 0px;
     padding: 3px;
+    box-sizing: border-box;
 }
 
 input[type="text"]:invalid,

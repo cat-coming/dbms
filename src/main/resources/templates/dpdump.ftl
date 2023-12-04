@@ -92,41 +92,41 @@
                 <table style="width: 100%;">
                     <tr>
                         <th style="width: 15%;">系统账户</th>
-                        <td style="width: 35%;"><input type="text" id="impdp-sys-acc" value="${username}"></td>
+                        <td style="width: 35%;"><input type="text" id="impdp-sys-acc" value="${username}"/></td>
                         <th style="width: 15%;">系统密码</th>
-                        <td style="width: 35%;"><input type="text" id="impdp-sys-pwd" value="${password}"></td>
+                        <td style="width: 35%;"><input type="text" id="impdp-sys-pwd" value="${password}"/></td>
                     </tr>
                     <tr>
                         <th>服务实例</th>
-                        <td><input type="text" id="impdp-instance" value="orcl"></td>
+                        <td><input type="text" id="impdp-instance" value="orcl"/></td>
                         <th>转储目录</th>
-                        <td><input type="text" id="impdp-directory" value="data_pump_dir"></td>
+                        <td><input type="text" id="impdp-directory" value="data_pump_dir"/></td>
                     </tr>
                     <tr>
                         <th>数据文件</th>
-                        <td colspan="3"><input type="text" id="impdp-dumpfile"></td>
+                        <td colspan="3"><input type="text" id="impdp-dumpfile"/></td>
                     </tr>
                     <tr>
                         <th>原表空间</th>
-                        <td><input type="text" id="impdp-old-ts"></td>
+                        <td><input type="text" id="impdp-old-ts"/></td>
                         <th>原架构名</th>
-                        <td><input type="text" id="impdp-old-sc"></td>
+                        <td><input type="text" id="impdp-old-sc"/></td>
                     </tr>
                     <tr>
                         <th>新表空间</th>
-                        <td><input type="text" id="impdp-new-ts"></td>
+                        <td><input type="text" id="impdp-new-ts"/></td>
                         <th>新架构名</th>
-                        <td><input type="text" id="impdp-new-sc"></td>
+                        <td><input type="text" id="impdp-new-sc"/></td>
                     </tr>
                     <tr>
                         <th>数据过滤</th>
-                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤"></td>
+                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤"/></td>
                     </tr>
                 </table>
             </div>
             <div style="text-align: right; padding: 5px;">
-                <input type="button" value="确定" onclick="exec_impdp(this)">
-                <input type="button" value="取消" onclick="document.getElementById('impdp-dialog').close()">
+                <button type="button" onclick="exec_impdp(this)">确定</button>
+                <button type="button" onclick="document.getElementById('impdp-dialog').close()">取消</button>
             </div>
         </dialog>
     </@body>

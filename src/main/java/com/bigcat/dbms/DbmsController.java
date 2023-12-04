@@ -89,11 +89,10 @@ public class DbmsController {
         List<HashMap<String, Object>> data = getData(sql, 1, columns);
         boolean more_data = data.size() > PAGING_ROW_SIZE;
         modelAndView.addObject("table_body", more_data ? data.subList(0, PAGING_ROW_SIZE) : data);
+        modelAndView.addObject("dbms_type_function", config.getFunctions());
         modelAndView.addObject("table_body_operation", config.getOperations());
         modelAndView.addObject("table_body_more", more_data);
         modelAndView.addObject("dbms_type", type.toUpperCase(Locale.ROOT));
-        modelAndView.addObject("dbms_type_qs", request.getQueryString());
-        modelAndView.addObject("dbms_type_create", config.getCreate());
         modelAndView.addObject("dbms_type_help", config.getHelp());
         return modelAndView;
     }
@@ -101,6 +100,7 @@ public class DbmsController {
     private String replaceParameter(String sql, HttpServletRequest request) {
         //参数替换
         if (sql.contains("{") && sql.contains("}")) {
+            //TODO 使用正则替换
             sql = sql.replaceAll("\\{OWNER\\}", request.getParameter("OWNER"));
             sql = sql.replaceAll("\\{TABLESPACE\\}", request.getParameter("TABLESPACE"));
             sql = sql.replaceAll("\\{TABLE_NAME\\}", request.getParameter("TABLE_NAME"));
@@ -110,7 +110,7 @@ public class DbmsController {
 
     private Config getConfig(String type)
             throws IOException {
-        if (configMap.containsKey(type) && false) {
+        if (configMap.containsKey(type)) {
             return configMap.get(type);
         } else {
             File file = new File("config/" + type + ".json");
@@ -204,22 +204,6 @@ public class DbmsController {
     }
 
     /**
-     * 执行控制
-     *
-     * @param type    类型
-     * @param control 控制
-     * @return 执行结果
-     * @deprecated 暂时不用
-     */
-    @ResponseBody
-    @PostMapping("{type}/{control}")
-    @Deprecated
-    public String control(@PathVariable("type") String type,
-                          @PathVariable("control") String control) {
-        return "对" + type + "执行" + control;
-    }
-
-    /**
      * 执行DDL
      *
      * @param cmd 指令内容
@@ -227,8 +211,10 @@ public class DbmsController {
      */
     @ResponseBody
     @PostMapping("exec/ddl")
-    public void exec_ddl(String cmd, HttpServletRequest request)
+    public void exec_ddl(@RequestParam("cmd") String cmd, HttpServletRequest request)
             throws SQLException {
+        if (cmd.trim().length() == 0)
+            throw new NullPointerException("命令为空");
         Connection connection = dataSource.getConnection();
         try {
             Statement statement = connection.createStatement();

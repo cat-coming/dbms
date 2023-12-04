@@ -1,100 +1,113 @@
 {
-  "title": "表空间",
-  "columns": [
-    {
-      "field": "TABLESPACE_NAME",
-      "title": "空间名"
+    "title": "表空间",
+    "columns": [{
+            "field": "TABLESPACE_NAME",
+            "title": "空间名"
+        },
+        {
+            "field": "BLOCK_SIZE",
+            "title": "块大小"
+        },
+        {
+            "field": "INITIAL_EXTENT",
+            "title": "初始大小"
+        },
+        {
+            "field": "NEXT_EXTENT",
+            "title": "增量大小"
+        },
+        {
+            "field": "MIN_EXTENTS",
+            "title": "最小盘区"
+        },
+        {
+            "field": "MAX_EXTENTS",
+            "title": "最大盘区"
+        },
+        {
+            "field": "MAX_SIZE",
+            "title": "默认段大小"
+        },
+        {
+            "field": "PCT_INCREASE",
+            "title": "增量百分比"
+        },
+        {
+            "field": "MIN_EXTLEN",
+            "title": "最小扩展块大小"
+        },
+        {
+            "field": "STATUS",
+            "title": "状态"
+        },
+        {
+            "field": "CONTENTS",
+            "title": "内容"
+        },
+        {
+            "field": "LOGGING",
+            "title": "日志记录属性"
+        }
+    ],
+    "operations": [{
+            "name": "online",
+            "title": "连线",
+            "event": "dbms.execute_ddl",
+            "args": "ALTER TABLESPACE {TABLESPACE_NAME} ONLINE",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        },
+        {
+            "name": "offline",
+            "title": "离线",
+            "event": "dbms.execute_ddl",
+            "args": "ALTER TABLESPACE {TABLESPACE_NAME} OFFLINE",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        },
+        {
+            "name": "delete",
+            "title": "删除",
+            "event": "dbms.execute_ddl",
+            "args": "DROP TABLESPACE {TABLESPACE_NAME} INCLUDING CONTENTS AND DATAFILES",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        },
+        {
+            "name": "segment",
+            "title": "段",
+            "event": "dbms.popup_url",
+            "args": "/dbms/tablespace-segments?display=table&TABLESPACE={TABLESPACE_NAME}",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        },
+        {
+            "name": "create_user",
+            "title": "创建用户",
+            "event": "dbms.execute_ddl",
+            "args": "CREATE USER 用户名 IDENTIFIED BY 密码 DEFAULT TABLESPACE {TABLESPACE_NAME}",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        }
+    ],
+    "create": "/tablespace/create",
+    "query": {
+        "from": "DBA_TABLESPACES",
+        "order": "TABLESPACE_NAME"
     },
-    {
-      "field": "BLOCK_SIZE",
-      "title": "块大小"
-    },
-    {
-      "field": "INITIAL_EXTENT",
-      "title": "初始大小"
-    },
-    {
-      "field": "NEXT_EXTENT",
-      "title": "增量大小"
-    },
-    {
-      "field": "MIN_EXTENTS",
-      "title": "最小盘区"
-    },
-    {
-      "field": "MAX_EXTENTS",
-      "title": "最大盘区"
-    },
-    {
-      "field": "MAX_SIZE",
-      "title": "默认段大小"
-    },
-    {
-      "field": "PCT_INCREASE",
-      "title": "增量百分比"
-    },
-    {
-      "field": "MIN_EXTLEN",
-      "title": "最小扩展块大小"
-    },
-    {
-      "field": "STATUS",
-      "title": "状态"
-    },
-    {
-      "field": "CONTENTS",
-      "title": "内容"
-    },
-    {
-      "field": "LOGGING",
-      "title": "日志记录属性"
-    }
-  ],
-  "operations": [
-    {
-      "name": "online",
-      "title": "连线",
-      "event": "dbms.execute_ddl",
-      "args": "ALTER TABLESPACE {TABLESPACE_NAME} ONLINE",
-      "parameters": [
-        "TABLESPACE_NAME"
-      ]
-    },
-    {
-      "name": "offline",
-      "title": "离线",
-      "event": "dbms.execute_ddl",
-      "args": "ALTER TABLESPACE {TABLESPACE_NAME} OFFLINE",
-      "parameters": [
-        "TABLESPACE_NAME"
-      ]
-    },
-    {
-      "name": "delete",
-      "title": "删除",
-      "event": "dbms.execute_ddl",
-      "args": "DROP TABLESPACE {TABLESPACE_NAME} INCLUDING CONTENTS AND DATAFILES",
-      "parameters": [
-        "TABLESPACE_NAME"
-      ]
-    },
-    {
-      "name": "segment",
-      "title": "段",
-      "event": "dbms.popup_url",
-      "args": "/dbms/tablespace-segments?display=table&TABLESPACE={TABLESPACE_NAME}",
-      "parameters": [
-        "TABLESPACE_NAME"
-      ]
-    }
-  ],
-  "create": "/tablespace/create",
-  "query": {
-    "from": "DBA_TABLESPACES",
-    "order": "TABLESPACE_NAME"
-  },
-  "describe": "按名称排序的表空间 DBA_TABLESPACES",
-  "help": [
-    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TABLESPACES.html#表空间字典"
-  ]
+    "describe": "按名称排序的表空间 DBA_TABLESPACES",
+    "help": [
+        "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_TABLESPACES.html#表空间字典"
+    ],
+    "functions": [{
+        "name": "create",
+        "title": "创建",
+        "event": "dbms.popup_url",
+        "args": "/dbms/tablespace/create"
+    }]
 }

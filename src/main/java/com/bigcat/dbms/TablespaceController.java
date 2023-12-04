@@ -9,7 +9,7 @@ import org.springframework.web.servlet.ModelAndView;
  * 表空间
  */
 @Controller
-@RequestMapping("tablespace")
+@RequestMapping("dbms/tablespace")
 public class TablespaceController {
 
     /**

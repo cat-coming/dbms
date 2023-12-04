@@ -37,13 +37,21 @@ public class LoginController {
     @GetMapping("login")
     public ModelAndView login(@RequestParam(name = "error", required = false) String error,
                               @RequestParam(name = "logout", required = false) boolean logout,
-                              HttpServletResponse response) {
+                              HttpServletRequest request,
+                              HttpServletResponse response)
+            throws IOException {
         ModelAndView modelAndView = new ModelAndView("login");
         if (logout) {
             //注销
             Cookie cn = new Cookie(AUTH_NAME_TAG, "");
             cn.setMaxAge(0);
             response.addCookie(cn);
+        } else {
+            //检测是否已登录，如果已登录，则跳转到/目录
+            String authName = getAuthName(request);
+            if (authName != null) {
+                response.sendRedirect("/config");
+            }
         }
         modelAndView.addObject("error", error);
         return modelAndView;

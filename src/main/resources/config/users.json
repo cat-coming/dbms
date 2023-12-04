@@ -10,6 +10,10 @@
       "title": "用户名"
     },
     {
+      "field": "ACCOUNT_STATUS",
+      "title": "状态"
+    },
+    {
       "field": "DEFAULT_TABLESPACE",
       "title": "默认表空间"
     },
@@ -42,6 +46,33 @@
       "title": "删除",
       "event": "dbms.execute_ddl",
       "args": "DROP USER {USERNAME} CASCADE",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "name": "alter",
+      "title": "改密",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER USER {USERNAME} IDENTIFIED BY 123456",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "name": "alter",
+      "title": "锁定",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER USER {USERNAME} ACCOUNT LOCK",
+      "parameters": [
+        "USERNAME"
+      ]
+    },
+    {
+      "name": "alter",
+      "title": "解锁",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER USER {USERNAME} ACCOUNT UNLOCK",
       "parameters": [
         "USERNAME"
       ]
@@ -105,19 +136,21 @@
     {
       "title": "回收站",
       "event": "dbms.popup_url",
-      "args": "/dbms/user-recyclebin?display=table&OWNER={USERNAME}",
+      "args": "/dbms/user-recyclebin?display=table&OWNER={USERNAME}&TABLESPACE={DEFAULT_TABLESPACE}",
       "parameters": [
+        "DEFAULT_TABLESPACE",
         "USERNAME"
       ]
     }
   ],
   "query": {
     "from": "DBA_USERS",
-    "where": "ACCOUNT_STATUS = 'OPEN' AND USER_ID>99",
+    "where": "USER_ID BETWEEN 99 AND 9999",
     "order": "USERNAME"
   },
-  "describe": "OPEN的用户清单 DBA_USERS,DROP USER [USER_NAME] CASCADE;ALTER USER [USER_NAME] IDENTIFIED BY ******;",
+  "describe": "OPEN的用户清单 DBA_USERS,设置用户密码永不过期：ALTER PROFILE DEFAULT LIMIT PASSWORD_LIFE_TIME UNLIMITED;（默认180天）",
   "help": [
-    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_USERS.html#用户字典"
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_USERS.html#用户字典",
+    "https://www.cnblogs.com/yclh/p/14794807.html#密码管理"
   ]
 }

@@ -144,8 +144,8 @@
         }
         //导入表名转query
         function impdp_copy_query() {
-            let query_table = window.prompt("导出过滤表名称，逗号分隔", "SYSTEM_LOG");
-            if (query_table != null) {
+            let query_table = window.prompt("导出过滤表名称，逗号分隔", "");
+            if (query_table != null && query_table.length > 0) {
                 let qts = query_table.split(",");
                 let query_value_array = [];
                 let schemas_text = document.getElementById("V_SCHEMAS").value;
@@ -171,76 +171,77 @@
                 <tbody>
                     <tr>
                         <th style="width: 20%;">任务名称/JOB_NAME</th>
-                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30"></td>
+                        <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30"/></td>
                         <th style="width: 20%;">多线程/PARALLEL</th>
-                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$"></td>
+                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$"/></td>
                     </tr>
                     <tr>
                         <th>转储模式/ExportModes</th>
                         <td colspan="3">
                             <input type="hidden" id="V_FULL" value="Y" /></label>
-                            <input type="radio" id="ExportModes_FULL" name="ExportModes" value="FULL"><label for="ExportModes_FULL">Full(全库)
-                            <input type="radio" id="ExportModes_TABLESPACE" name="ExportModes" value="TABLESPACE">
+                            <input type="radio" id="ExportModes_FULL" name="ExportModes" value="FULL" disabled/>
+                            <label for="ExportModes_FULL">Full(全库)
+                            <input type="radio" id="ExportModes_TABLESPACE" name="ExportModes" value="TABLESPACE" disabled/>
                             <label for="ExportModes_TABLESPACE">Tablespace (表空间)</label>
-                            <input type="radio" id="ExportModes_SCHEMA" name="ExportModes" value="SCHEMA" checked>
+                            <input type="radio" id="ExportModes_SCHEMA" name="ExportModes" value="SCHEMA" checked/>
                             <label for="ExportModes_SCHEMA">Schema(架构)</label>
-                            <input type="radio" id="ExportModes_TABLE" name="ExportModes" value="TABLE">
+                            <input type="radio" id="ExportModes_TABLE" name="ExportModes" value="TABLE" disabled/>
                             <label for="ExportModes_TABLE">Table(表)</label>
-                            <input type="radio" id="ExportModes_TRANSPORTABLE" name="ExportModes" value="TRANSPORTABLE" disabled>
+                            <input type="radio" id="ExportModes_TRANSPORTABLE" name="ExportModes" value="TRANSPORTABLE" disabled/>
                             <label for="ExportModes_TRANSPORTABLE">Transportable(转储)</label>
                         </td>
                     </tr>
                     <tr>
                         <th>表空间/TABLESPACES</th>
-                        <td><input type="text" id="V_TABLESPACES" maxlength="30"></td>
+                        <td><input type="text" id="V_TABLESPACES" maxlength="30"/></td>
                         <th>架构/SCHEMAS</th>
-                        <td><input type="text" id="V_SCHEMAS" maxlength="30"></td>
+                        <td><input type="text" id="V_SCHEMAS" maxlength="30"/></td>
                     </tr>
                     <tr>
                         <th>表名/TABLES</th>
-                        <td><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG" maxlength="512"></td>
+                        <td><input type="text" id="V_TABLES" placeholder="USER_ID,SYSTEM_LOG" maxlength="512"/></td>
                         <th>内容/CONTENT</th>
                         <td>
-                            <input type="radio" id="V_CONTENT_ALL" name="CONTENT" checked value="ALL">ALL
-                            <input type="radio" id="V_CONTENT_DATA" name="CONTENT" value="DATA">DATA(数据行)
-                            <input type="radio" id="V_CONTENT_METADATA" name="CONTENT" value="METADATA">METADATA(元数据)
+                            <input type="radio" id="V_CONTENT_ALL" name="CONTENT" checked value="ALL"/>ALL
+                            <input type="radio" id="V_CONTENT_DATA" name="CONTENT" value="DATA"/>DATA(数据行)
+                            <input type="radio" id="V_CONTENT_METADATA" name="CONTENT" value="METADATA"/>METADATA(元数据)
                         </td>
                     </tr>
                     <tr>
                         <th>计算估值/ESTIMATE</th>
                         <td>
-                            <input type="radio" id="V_ESTIMATE_BLOCKS" name="ESTIMATE" checked value="BLOCKS">BLOCKS(块)
-                            <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS">STATISTICS(统计)
+                            <input type="radio" id="V_ESTIMATE_BLOCKS" name="ESTIMATE" checked value="BLOCKS"/>BLOCKS(块)
+                            <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS"/>STATISTICS(统计)
                         </td>
                         <th>版本/VERSION</th>
-                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$">
+                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$"/>
                         </td>
                     </tr>
                     <tr>
                         <th>目录/DIRECTORY</th>
-                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30"></td>
+                        <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30"/></td>
                         <th>文件大小/FILESIZE(MB)</th>
-                        <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$">
+                        <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$"/>
                         </td>
                     </tr>
                     <tr>
                         <th>文件/DUMPFILE</th>
-                        <td><input type="text" id="V_DUMPFILE" maxlength="30"></td>
+                        <td><input type="text" id="V_DUMPFILE" maxlength="30"/></td>
                         <th>日志/LOGFILE</th>
-                        <td><input type="text" id="V_LOGFILE" maxlength="30"></td>
+                        <td><input type="text" id="V_LOGFILE" maxlength="30"/></td>
                     </tr>
                     <!--https://www.cnblogs.com/farmer-y/p/6531357.html-->
                     <tr>
                         <th>排除/EXCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION,TABLE:\&quot;LIKE '%_R'\&quot;,INDEX:\&quot;IN ('IX1','IX2')\&quot;" maxlength="512"></td>
+                        <td colspan="3"><input type="text" id="V_EXCLUDE" placeholder="[object_type]:[name_clause],SEQUENCE,PACKAGE,FUNCTION,TABLE:\&quot;LIKE '%_R'\&quot;,INDEX:\&quot;IN ('IX1','IX2')\&quot;" maxlength="512"/></td>
                     </tr>
                     <tr>
                         <th>包含/INCLUDE</th>
-                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="INDEX,VIEW,TABLE,LOB,FUNCTION,PROCEDURE,SEQUENCE,TRIGGER" maxlength="512"></td>
+                        <td colspan="3"><input type="text" id="V_INCLUDE" placeholder="INDEX,VIEW,TABLE,LOB,FUNCTION,PROCEDURE,SEQUENCE,TRIGGER" maxlength="512"/></td>
                     </tr>
                     <tr>
                         <th>过滤/QUERY <a href="javascript:impdp_copy_query();">导入</a></th>
-                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TN1:\&quot;WHERE 1=2\&quot;,TN2:\&quot;WHERE 1=2\&quot;" maxlength="1024"></td>
+                        <td colspan="3"><input type="text" id="V_QUERY" placeholder="TN1:\&quot;WHERE 1=2\&quot;,TN2:\&quot;WHERE 1=2\&quot;" maxlength="1024"/></td>
                     </tr>
                 </tbody>
             </table>
@@ -265,8 +266,8 @@
         <div style="padding: 3px;">预览命令</div>
         <div><textarea id="preview_expdp_cmd" style="width: 500px; height: 200px;resize:none;"></textarea></div>
         <div style="text-align: right;">
-            <input type="button" value="确定" onclick="exec_expdp(this)">
-            <input type="button" value="取消" onclick="document.getElementById('preview_expdp_dialog').close()">
+            <button type="button" onclick="exec_expdp(this)">确定</button>
+            <button type="button" onclick="document.getElementById('preview_expdp_dialog').close()">取消</button>
         </div>
     </dialog>
 </body>

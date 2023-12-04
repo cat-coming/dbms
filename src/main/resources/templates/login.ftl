@@ -64,10 +64,10 @@
             </div>
             <div>&nbsp;</div>
             <div style="margin: 0px;padding: 20px;">
-                <input type="text" required="true" placeholder="尊姓大名" name="authName" style="width: 300px; height: 30px; font-size: 1.5em;" pattern="^\w{3,30}$" maxlength="30" minlength="3" required>
+                <input type="text" required placeholder="系统用户" name="authName" style="width: 300px; height: 30px; font-size: 1.5em;" pattern="^\w{3,30}$" maxlength="30" minlength="3" value="system"/>
             </div>
             <div style="margin: 0px;padding: 20px;">
-                <input type="password" required="true" placeholder="认证密钥" name="authCode" style="width: 300px; height: 30px; font-size: 1.5em;" pattern="^\w{3,30}$" maxlength="30" minlength="3" required>
+                <input type="password" required placeholder="用户密码" name="authCode" style="width: 300px; height: 30px; font-size: 1.5em;" pattern="^\w{3,30}$" maxlength="30" minlength="3" />
             </div>
             <div style="margin: 0px;padding: 0px 20px; color: #Cfd468;">${error}</div>
             <div style="text-align: center; padding-bottom: 1em;">

@@ -42,5 +42,12 @@
   "describe": "用户回收站（删除的表、索引）DBA_RECYCLEBIN,清除所有用户回收站【purge dba_recyclebin】;<br />恢复表：FLASHBACK TABLE 回收站名称 TO BEFORE DROP;<br />恢复表为指定名称：FLASHBACK TABLE 回收站名称 TO BEFORE DROP RENAME TO 要恢复的名称;",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_RECYCLEBIN.html#回收站字典"
-  ]
+  ],
+  "functions": [{
+    "name": "purge",
+    "title": "清空",
+    "event": "dbms.execute_ddl",
+    "args": "PURGE TABLESPACE {TABLESPACE} USER {OWNER}",
+    "parameters": ["TABLESPACE","OWNER"]
+  }]
 }

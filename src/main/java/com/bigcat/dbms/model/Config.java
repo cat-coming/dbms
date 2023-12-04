@@ -10,14 +10,14 @@ public class Config {
     private String[] help;
     //列配置
     private Column[] columns;
-    //操作
+    //功能(不需要选中，参数从url中获取的)
+    private Operation[] functions;
+    //操作（行内操作）
     private Operation[] operations;
     //查询
     private Query query;
     //描述，显示在表上面的
     private String describe;
-    //创建地址
-    private String create;
 
     public String getTitle() {
         return title;
@@ -33,6 +33,10 @@ public class Config {
         return query;
     }
 
+    public Operation[] getFunctions() {
+        return functions;
+    }
+
     public Column[] getColumns() {
         return columns;
     }
@@ -43,9 +47,5 @@ public class Config {
 
     public String getDescribe() {
         return describe;
-    }
-
-    public String getCreate() {
-        return create;
     }
 }

@@ -23,5 +23,5 @@ dbms.getMenu = function() {
 dbms.view_datapump_job = function(a, args, dp) {
     let kv = { "EXPORT": "EXPDP", "IMPORT": "IMPDP" };
     let v = kv[dp.OPERATION] || "未知";
-    window.prompt("请将以下命令复制到SQLPLUS中执行", v + " system/****** ATTACH=" + dp["JOB_NAME"]);
+    window.prompt("请将以下命令复制到命令行中执行", v + " system/****** ATTACH=" + dp["JOB_NAME"]);
 };
