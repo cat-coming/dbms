@@ -55,7 +55,11 @@ public class DpdumpController {
         return modelAndView;
     }
 
-    //下载
+    /**
+     * 下载转储文件下载
+     *
+     * @throws FileNotFoundException
+     */
     @GetMapping("download/{name}")
     @ResponseBody
     public void download(@PathVariable("name") String fileName, HttpServletResponse response)
@@ -67,14 +71,20 @@ public class DpdumpController {
             throw new FileNotFoundException(fileName);
     }
 
-    //删除
+    /**
+     * 删除转储文件
+     *
+     * @throws IOException
+     */
     @GetMapping("delete/{name}")
     public void delete(@PathVariable("name") String fileName, HttpServletResponse response)
             throws IOException {
         File file = new File(backup + File.separator + fileName);
         if (file.exists()) {
-            System.out.println("请求删除文件：" + file.getPath());
-            response.sendRedirect("/dpdump/directory");
+            if (file.delete())
+                response.sendRedirect("/dpdump/directory");
+            else
+                throw new RuntimeException("文件删除失败，请检查文件是否正在使用。");
         } else
             throw new FileNotFoundException(fileName);
     }

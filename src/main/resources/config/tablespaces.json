@@ -41,10 +41,6 @@
             "title": "状态"
         },
         {
-            "field": "CONTENTS",
-            "title": "内容"
-        },
-        {
             "field": "LOGGING",
             "title": "日志记录属性"
         }
@@ -98,6 +94,7 @@
     "create": "/tablespace/create",
     "query": {
         "from": "DBA_TABLESPACES",
+        "where": "CONTENTS='PERMANENT'",
         "order": "TABLESPACE_NAME"
     },
     "describe": "按名称排序的表空间 DBA_TABLESPACES",
