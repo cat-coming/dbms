@@ -81,10 +81,10 @@
     </div>
     <div style="margin: 5px; font-weight: bold;">预览命令</div>
     <div style="padding: 5px;">
-        <textarea style="border: 1px solid #CCCCCC; margin: 0px; padding: 10px; resize: none; box-sizing: border-box; width: 100%;" id="ddl_textarea" rows="10" placeholder="输入参数后自动生成" autocomplete="off" maxlength="1024" required></textarea>
+        <textarea id="ddl_textarea" rows="10" placeholder="输入参数后自动生成" autocomplete="off" maxlength="1024" required></textarea>
     </div>
     <div style="margin: 5px; text-align: center;">
-        <button type="button" onclick="post_exec(this)">提交执行</button>
+        <button type="button" onclick="post_exec(this)">执行</button>
     </div>
     <div class="describe">
         <ol>

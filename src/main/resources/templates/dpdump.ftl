@@ -1,8 +1,15 @@
 <#include "layout.ftl">
     <@head>
-    </@head>
-    <@head>
         <script>
+            //选择文件
+            function select_dump_file(a) {
+                let ulf = document.getElementById("up-load-file");
+                ulf.click();
+            }
+            //执行上传
+            function upload_dump_file(i) {
+                i.parentElement.submit();
+            }
             //导入预览
             function impdp_preview(a) {
                 //a-td-tr
@@ -46,7 +53,7 @@
                                 document.getElementById('impdp-dialog').close();
                             }
                         },
-                        complete:function(){
+                        complete: function() {
                             b.removeAttribute("disabled");
                         }
                     });
@@ -56,7 +63,13 @@
     </@head>
 
     <@body>
-        <div class="describe">目录${directory}下的所有文件，可通过dba_directories查询。禁止同时导入，会导致DBMS_STATS_ID_MAP_TAB表死锁。</div>
+        <div class="describe">目录${directory}下的所有文件，可通过DBA_DIRECTORIES查询。禁止同时导入，会导致DBMS_STATS_ID_MAP_TAB表死锁。
+            <div class="function"><a href="#上传" onclick="select_dump_file()">上传</a>
+                <form method="post" enctype="multipart/form-data" action="/dpdump/upload" style="display: none;">
+                    <input id="up-load-file" name="dumpfile" type="file" accept=".dmp" onchange="upload_dump_file(this)" />
+                </form>
+            </div>
+        </div>
         <table style="width: 100%;" class="list">
             <thead id="table_head">
                 <th>#</th>
@@ -92,35 +105,35 @@
                 <table style="width: 100%;">
                     <tr>
                         <th style="width: 15%;">系统账户</th>
-                        <td style="width: 35%;"><input type="text" id="impdp-sys-acc" value="${username}"/></td>
+                        <td style="width: 35%;"><input type="text" id="impdp-sys-acc" value="${username}" /></td>
                         <th style="width: 15%;">系统密码</th>
-                        <td style="width: 35%;"><input type="text" id="impdp-sys-pwd" value="${password}"/></td>
+                        <td style="width: 35%;"><input type="text" id="impdp-sys-pwd" value="${password}" /></td>
                     </tr>
                     <tr>
                         <th>服务实例</th>
-                        <td><input type="text" id="impdp-instance" value="orcl"/></td>
+                        <td><input type="text" id="impdp-instance" value="orcl" /></td>
                         <th>转储目录</th>
-                        <td><input type="text" id="impdp-directory" value="data_pump_dir"/></td>
+                        <td><input type="text" id="impdp-directory" value="data_pump_dir" /></td>
                     </tr>
                     <tr>
                         <th>数据文件</th>
-                        <td colspan="3"><input type="text" id="impdp-dumpfile"/></td>
+                        <td colspan="3"><input type="text" id="impdp-dumpfile" /></td>
                     </tr>
                     <tr>
                         <th>原表空间</th>
-                        <td><input type="text" id="impdp-old-ts"/></td>
+                        <td><input type="text" id="impdp-old-ts" /></td>
                         <th>原架构名</th>
-                        <td><input type="text" id="impdp-old-sc"/></td>
+                        <td><input type="text" id="impdp-old-sc" /></td>
                     </tr>
                     <tr>
                         <th>新表空间</th>
-                        <td><input type="text" id="impdp-new-ts"/></td>
+                        <td><input type="text" id="impdp-new-ts" /></td>
                         <th>新架构名</th>
-                        <td><input type="text" id="impdp-new-sc"/></td>
+                        <td><input type="text" id="impdp-new-sc" /></td>
                     </tr>
                     <tr>
                         <th>数据过滤</th>
-                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤"/></td>
+                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤" /></td>
                     </tr>
                 </table>
             </div>

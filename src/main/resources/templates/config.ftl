@@ -1,45 +1,70 @@
 <#include "layout.ftl">
-    <@head></@head>
+    <@head>
+    </@head>
     <@body>
-        <div class="describe">从application配置的内容</div>
+        <div class="describe">环境配置、运行时参数、数据库配置</div>
         <div>
             <table style="width: 100%;">
-                <tr>
-                    <th style="width: 200px;">ITEM</th>
-                    <th>VALUE</th>
-                </tr>
-                <tr>
-                    <th>url</th>
-                    <td>${url}</td>
-                </tr>
-                <tr>
-                    <th>driver</th>
-                    <td>${driver}</td>
-                </tr>
-                <tr>
-                    <th>username</th>
-                    <td>${username}</td>
-                </tr>
-                <tr>
-                    <th>password</th>
-                    <td>${password}</td>
-                </tr>
-                <tr>
-                    <th>backup</th>
-                    <td>${backup}</td>
-                </tr>
-                <tr>
-                    <th>table-page-row-size</th>
-                    <td>${paging_row_size}<label style="color: #CCCCCC; margin-left: 5px;">列表默认分页行数</label></td>
-                </tr>
-                <tr>
-                    <th>${auth_name}</th>
-                    <td>
-                        <button type="button" onclick="dbms.test(this)">测试连接</button>
-                        &nbsp;
-                        <button type="button" onclick="dbms.refresh_config(this)">刷新配置</button>
-                    </td>
-                </tr>
+                <thead>
+                    <tr>
+                        <th style="width: 200px;">ITEM</th>
+                        <th>VALUE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>arch</th>
+                        <td>${os_arch}</td>
+                    </tr>
+                    <tr>
+                        <th>os</th>
+                        <td>${os_name}</td>
+                    </tr>
+                    <tr>
+                        <th>PID</th>
+                        <td>${rt_PID}</td>
+                    </tr>
+                    <tr>
+                        <th>user.dir</th>
+                        <td>${rt_user_dir}</td>
+                    </tr>
+                    <tr>
+                        <th>table-page-row-size</th>
+                        <td>${rt_paging_row_size}<label style="color: #CCCCCC; margin-left: 5px;">列表默认分页行数</label></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">数据库连接配置</td>
+                    </tr>
+                    <tr>
+                        <th>url</th>
+                        <td>${db_url}</td>
+                    </tr>
+                    <tr>
+                        <th>driver</th>
+                        <td>${db_driver}</td>
+                    </tr>
+                    <tr>
+                        <th>username</th>
+                        <td>${db_username}</td>
+                    </tr>
+                    <tr>
+                        <th>password</th>
+                        <td>${db_password}</td>
+                    </tr>
+                    <tr>
+                        <th>backup</th>
+                        <td>${db_backup}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th style="color:red;">${rt_auth_name}</th>
+                        <td>
+                            <button type="button" onclick="dbms.test(this)">测试连接</button>
+                            <button type="button" onclick="dbms.refresh_config(this)">刷新配置</button>
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
         <div style="color:#AAAAAA;font-style: italic;">

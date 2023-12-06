@@ -8,6 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.naming.AuthenticationException;
 import javax.servlet.http.HttpServletRequest;
+import java.util.Properties;
 
 /**
  * 运行配置，映射application文件
@@ -35,13 +36,24 @@ public class ConfigController {
         String authName = LoginController.getAuthName(request, true);
         //首页只是确认数据库连接信息的
         ModelAndView modelAndView = new ModelAndView("config");
-        modelAndView.addObject("url", url);
-        modelAndView.addObject("driver", driver);
-        modelAndView.addObject("username", username);
-        modelAndView.addObject("password", password);
-        modelAndView.addObject("backup", backup);
-        modelAndView.addObject("paging_row_size", PAGING_ROW_SIZE);
-        modelAndView.addObject("auth_name", authName);
+
+        //os环境
+        modelAndView.addObject("os_arch", System.getProperty("os.arch"));
+        modelAndView.addObject("os_name", System.getProperty("os.name"));
+
+        //运行时
+        modelAndView.addObject("rt_PID", System.getProperty("PID"));
+        modelAndView.addObject("rt_user_dir", System.getProperty("user.dir"));
+        modelAndView.addObject("rt_paging_row_size", PAGING_ROW_SIZE);
+        modelAndView.addObject("rt_auth_name", authName);
+
+        //数据库
+        modelAndView.addObject("db_url", url);
+        modelAndView.addObject("db_driver", driver);
+        modelAndView.addObject("db_username", username);
+        modelAndView.addObject("db_password", password);
+        modelAndView.addObject("db_backup", backup);
+
         return modelAndView;
     }
 }

@@ -4,9 +4,11 @@ import com.bigcat.dbms.utils.DataPumpUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.naming.AuthenticationException;
+import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.File;
@@ -27,13 +29,13 @@ public class DpdumpController {
     @Value("${spring.datasource.druid.password}")
     private String password;
     @Value("${backup.directory}")
-    private String backup;
+    private String backupDirectory;
 
     @GetMapping({"/", "directory"})
     @ResponseBody
     public ModelAndView directory() {
         ModelAndView modelAndView = new ModelAndView("dpdump");
-        File dir = new File(backup + File.separator);
+        File dir = new File(backupDirectory + File.separator);
         File[] files = dir.listFiles(pathname -> pathname.getName().toUpperCase(Locale.ROOT).endsWith(".DMP"));
         List<HashMap<String, Object>> fileList = new ArrayList<>();
 
@@ -49,10 +51,26 @@ public class DpdumpController {
             }
         }
         modelAndView.addObject("fileList", fileList);
-        modelAndView.addObject("directory", backup);
+        modelAndView.addObject("directory", backupDirectory);
         modelAndView.addObject("username", username);
         modelAndView.addObject("password", password);
         return modelAndView;
+    }
+
+    /**
+     * 上传文件
+     *
+     * @return 上传成功跳转到列表页面
+     * @throws IOException 上传文件大小超过1048576bytes会报错，通过修改配置文件允许。
+     */
+    @PostMapping("upload")
+    @ResponseBody
+    public void upload(MultipartFile dumpfile, HttpServletResponse response)
+            throws IOException {
+        //将临时文件转储到指定目录,如果存在同名文件，则会报FileUploadException异常，tomcat:Cannot write uploaded file to disk!
+        dumpfile.transferTo(new File(backupDirectory + File.separator + dumpfile.getOriginalFilename()));
+        //上传成功，刷新列表页面
+        response.sendRedirect("/dpdump/directory");
     }
 
     /**
@@ -64,7 +82,7 @@ public class DpdumpController {
     @ResponseBody
     public void download(@PathVariable("name") String fileName, HttpServletResponse response)
             throws FileNotFoundException {
-        File file = new File(backup + File.separator + fileName);
+        File file = new File(backupDirectory + File.separator + fileName);
         if (file.exists()) {
             System.out.println("请求下载文件：" + file.getPath());
         } else
@@ -79,7 +97,7 @@ public class DpdumpController {
     @GetMapping("delete/{name}")
     public void delete(@PathVariable("name") String fileName, HttpServletResponse response)
             throws IOException {
-        File file = new File(backup + File.separator + fileName);
+        File file = new File(backupDirectory + File.separator + fileName);
         if (file.exists()) {
             if (file.delete())
                 response.sendRedirect("/dpdump/directory");

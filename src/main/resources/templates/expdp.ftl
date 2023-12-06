@@ -165,7 +165,8 @@
 <body onload="body_load()">
     <div style="margin: 5px;">
         <div style="padding: 5px;">官方文档：
-            <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html" target="_blank">https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html</a></div>
+            <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html" target="_blank">
+                https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-data-pump-export-utility.html</a></div>
         <div style="padding: 5px;">
             <table style="width: 100%;" id="expdp-setting-form">
                 <tbody>
@@ -173,7 +174,7 @@
                         <th style="width: 20%;">任务名称/JOB_NAME</th>
                         <td style="width: 30%;"><input type="text" id="V_JOB_NAME" maxlength="30" /></td>
                         <th style="width: 20%;">多线程/PARALLEL</th>
-                        <td style="width: 30%;"><input type="text" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$" /></td>
+                        <td style="width: 30%;"><input type="number" id="V_PARALLEL" placeholder="默认1，最大CPU核心数" pattern="^[1-9]\d{0,1}$" /></td>
                     </tr>
                     <tr>
                         <th>转储模式/ExportModes</th>
@@ -221,7 +222,7 @@
                         <th>目录/DIRECTORY</th>
                         <td><input type="text" id="V_DIRECTORY" value="data_pump_dir" maxlength="30" /></td>
                         <th>文件大小/FILESIZE(MB)</th>
-                        <td><input type="text" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$" />
+                        <td><input type="number" id="V_FILESIZE" placeholder="1~1024" pattern="^[1-9]\d{1,3}}$" />
                         </td>
                     </tr>
                     <tr>
@@ -253,23 +254,19 @@
     </div>
     <div style="color:#AAAAAA;font-style: italic;">
         <ol>
-            <li>所有项的值不能包含空格，多线程和文件大小只能需规范数值。</li>
-            <li>文件和日志只需要输入名称，会自动添加后缀.dbf和.log。</li>
+            <li>所有项的值不能包含空格，多线程和文件大小只能需规范数值。文件和日志只需要输入名称，会自动添加后缀.dbf和.log。</li>
             <li>导出时会使用UNDO表空间，导出的数据较大时需关注。切勿同时执行多个导出任务。</li>
-            <li>转储模式为ESTIMATE_ONLY(仅评估)时不收集转储文件参数（互斥）。</li>
-            <li>该功能只支持架构导出，其他模式仅供参考。了解更多请查阅官方文档。</li>
+            <li>转储模式为ESTIMATE_ONLY(仅评估)时不收集转储文件参数（互斥）。该功能只支持架构导出，其他模式仅供参考。了解更多请查阅官方文档。</li>
             <li>特殊的标识符需要使用双引号包含，双引号和小于号前需要加转义符反斜杠(与命令行区分)，可在预览界面手动添加。</li>
-            <li>排除/EXCLUDE 和 包含/INCLUDE 的参数内容请勿冲突。</li>
-            <li>命令长度不能过长（受限于操作系统8191个字符），因此过滤规则不能配置太多。超过时请使用参数文件PARFILE。</li>
-            <li>db_link有版本限制，一般只在2个版本内可用，比如10G无法连19C，中间隔了12、18。</li>
-            <li>不同版本迁移会有数据丢失，11g中限制表名长度了，高版本的长表就无法导入。</li>
+            <li>排除/EXCLUDE 和 包含/INCLUDE 的参数内容请勿冲突。命令长度不能过长（受限于操作系统8191个字符），因此过滤规则不能配置太多。超过时请使用参数文件PARFILE。</li>
+            <li>db_link有版本限制，一般只在2个版本内可用，比如10G无法连19C，中间隔了12、18。不同版本迁移会有数据丢失，11g中限制表名长度了，高版本的长表就无法导入。</li>
         </ol>
     </div>
     <dialog id="preview_expdp_dialog">
         <div style="padding: 3px;">预览命令</div>
-        <div><textarea id="preview_expdp_cmd" style="width: 500px; height: 200px;resize:none;"></textarea></div>
+        <div><textarea id="preview_expdp_cmd" style="width:500px;" rows="10" autocomplete="off" required></textarea></div>
         <div style="text-align: right;">
-            <button type="button" onclick="exec_expdp(this)">确定</button>
+            <button type="button" onclick="exec_expdp(this)">执行</button>
             <button type="button" onclick="document.getElementById('preview_expdp_dialog').close()">取消</button>
         </div>
     </dialog>
