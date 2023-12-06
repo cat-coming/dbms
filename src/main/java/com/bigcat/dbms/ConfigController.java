@@ -63,9 +63,9 @@ public class ConfigController {
      *
      * @return
      */
-    @GetMapping("getProperty")
+    @GetMapping("allProperty")
     @ResponseBody
-    public String getProperty() {
+    public String allProperty() {
         Properties properties = System.getProperties();
         StringBuffer stringBuffer = new StringBuffer();
         properties.forEach((k, v) -> {

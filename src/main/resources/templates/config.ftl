@@ -26,11 +26,7 @@
                     </tr>
                     <tr>
                         <th>user.dir</th>
-                        <td>${rt_user_dir}</td>
-                    </tr>
-                    <tr>
-                        <th>table-page-row-size</th>
-                        <td>${rt_paging_row_size}<label style="color: #CCCCCC; margin-left: 5px;">列表默认分页行数</label></td>
+                        <td>${rt_user_dir}<a style="color: #CCCCCC; margin-left: 5px;" target="_blank" href="/allProperty">查看更多</a></td>
                     </tr>
                     <tr>
                         <td colspan="2">数据库连接配置</td>
@@ -54,6 +50,10 @@
                     <tr>
                         <th>backup</th>
                         <td>${db_backup}</td>
+                    </tr>
+                    <tr>
+                        <th>table-page-row-size</th>
+                        <td>${rt_paging_row_size}<label style="color: #CCCCCC; margin-left: 5px;">列表默认分页行数</label></td>
                     </tr>
                 </tbody>
                 <tfoot>
