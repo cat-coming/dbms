@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.naming.AuthenticationException;
@@ -55,5 +56,24 @@ public class ConfigController {
         modelAndView.addObject("db_backup", backup);
 
         return modelAndView;
+    }
+
+    /**
+     * 获取系统属性
+     *
+     * @return
+     */
+    @GetMapping("getProperty")
+    @ResponseBody
+    public String getProperty() {
+        Properties properties = System.getProperties();
+        StringBuffer stringBuffer = new StringBuffer();
+        properties.forEach((k, v) -> {
+            stringBuffer.append(k);
+            stringBuffer.append("=");
+            stringBuffer.append(v);
+            stringBuffer.append("<br />");
+        });
+        return stringBuffer.toString();
     }
 }
