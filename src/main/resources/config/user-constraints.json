@@ -24,15 +24,18 @@
     {
       "field": "INDEX_NAME",
       "title": "索引名称"
+    },
+    {
+      "field": "STATUS",
+      "title": "执行状态"
     }
   ],
-  "operations": [],
   "query": {
     "from": "DBA_CONSTRAINTS",
     "where": "OWNER='{OWNER}'",
     "order": "CONSTRAINT_NAME"
   },
-  "describe": "指定用户的约束 DBA_CONSTRAINTS",
+  "describe": "指定用户的约束 DBA_CONSTRAINTS；类型C=CHECK,P=主键，U=唯一，R=引用。",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_CONSTRAINTS.html#约束字典"
   ]

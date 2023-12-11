@@ -47,6 +47,15 @@
     },
     {
       "title": "穿越",
+      "event": "dbms.show_command",
+      "args": " SELECT * FROM {OWNER}.{TABLE_NAME} AS OF TIMESTAMP TO_TIMESTAMP(\\'yyyy-MM-dd HH:mm:ss\\',\\'YYYY-MM-DD hh24:mi:ss\\')",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "恢复",
       "event": "dbms.execute_ddl",
       "args": " FLASHBACK TABLE {OWNER}.{TABLE_NAME} OF TIMESTAMP TO_TIMESTAMP(\\'yyyy-MM-dd HH:mm:ss\\',\\'YYYY-MM-DD hh24:mi:ss\\')",
       "parameters": [
@@ -87,7 +96,7 @@
     "where": "OWNER='{OWNER}'",
     "order": "TABLE_NAME"
   },
-  "describe": "指定用户的数据表 DBA_TABLES,截断表 TRUNCATE TABLE [NAME]；回滚表数据 TO TIMESTAMP；SELECT * FROM TABLE_NAME AS OF TIMESTAMP TO_TIMESTAMP('yyyy-MM-dd HH:mm:ss','YYYY-MM-DD hh24:mi:ss');<br />如果没有表空间属性，则可能是分区表；",
+  "describe": "指定用户的数据表 DBA_TABLES；回滚表数据 TO TIMESTAMP；如果没有表空间属性，则可能是分区表；<br />复制结构：CREATE TABLE NT SELECT * FROM OT WHERE 1=2或CREATE TABLE NT LIKE OT；<br />复制数据到目标表：INSERT INTO NT SELECT * FROM OT WHERE 1=1;COMMIT；<br />复制数据到新表：SELECT * INTO NT FROM OT WHERE 1=1；<br />复制表结构不带索引、约束、触发器。",
   "help": [
     "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"
   ]

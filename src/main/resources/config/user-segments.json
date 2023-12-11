@@ -19,17 +19,30 @@
     },
     {
       "field": "BYTES",
-      "title": "段大小"
+      "title": "段大小(M)"
     },
     {
       "field": "BLOCKS",
       "title": "块大小"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "所属表"
+    },
+    {
+      "field": "COLUMN_NAME",
+      "title": "所属列"
+    },
+    {
+      "field": "INDEX_NAME",
+      "title": "索引名"
     }
   ],
   "query": {
-    "from": "DBA_SEGMENTS",
-    "where": "OWNER='{OWNER}'",
-    "order": "BYTES DESC"
+    "SELECT": "A.OWNER,A.SEGMENT_NAME,A.SEGMENT_TYPE,A.TABLESPACE_NAME,TRUNC(A.BYTES / 1024 / 1024,2) BYTES,A.BLOCKS BLOCKS,B.TABLE_NAME,B.COLUMN_NAME,B.INDEX_NAME",
+    "from": "DBA_SEGMENTS A LEFT JOIN DBA_LOBS B ON A.SEGMENT_NAME = B.SEGMENT_NAME",
+    "where": "A.OWNER='{OWNER}'",
+    "order": "A.BYTES DESC"
   },
   "describe": "表空间段文件（表占用、索引占用、大字段占用）DBA_SEGMENTS",
   "help": [

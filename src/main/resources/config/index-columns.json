@@ -26,7 +26,6 @@
       "title": "数据行"
     }
   ],
-  "operations": [],
   "query": {
     "from": "DBA_INDEXES",
     "where": "OWNER='{OWNER}'",

@@ -12,7 +12,7 @@
             "TABLESPACE {空间名称}",
             "DATAFILE '{数据文件}.dbf'",
             "SIZE {初始大小}M",
-            "AUTOEXTEND ON NEXT 1024M", //自动扩展、每次
+            "AUTOEXTEND ON NEXT 128M", //自动扩展、每次
             //"MAXSIZE 20480M",//数据文件最大值
             "LOGGING", //写日志
             "EXTENT MANAGEMENT LOCAL", //区管理本地化
@@ -23,7 +23,7 @@
             "空间名称": "空间名称",
             "空间类型": "SMALLFILE",
             "数据文件": "数据文件",
-            "初始大小": "1024"
+            "初始大小": "128"
         };
 
         function sync_ddl(i, t) {
@@ -69,12 +69,12 @@
             <tr>
                 <th>数据文件</th>
                 <td><input type="text" onblur="sync_ddl(this.value,'数据文件')" placeholder="数据文件路径" /></td>
-                <td class="describe">创建表空间时会自动创建.DB后缀的文件，如果已存在则会报错</td>
+                <td class="describe">创建表空间时会自动创建.DBF后缀的文件，如果已存在则会报错</td>
             </tr>
             <tr>
                 <th>初始大小</th>
-                <td><input type="number" onblur="sync_ddl(this.value,'初始大小')" value="100" /></td>
-                <td class="describe">初始数据文件大小，默认100M</td>
+                <td><input type="number" onblur="sync_ddl(this.value,'初始大小')" value="128" /></td>
+                <td class="describe">初始数据文件大小，默认128M</td>
             </tr>
         </table>
 

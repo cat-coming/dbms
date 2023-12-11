@@ -39,9 +39,10 @@
     "where": "OWNER='{OWNER}'",
     "order": "DROPTIME DESC"
   },
-  "describe": "用户回收站（删除的表、索引）DBA_RECYCLEBIN,清除所有用户回收站【purge dba_recyclebin】;<br />恢复表：FLASHBACK TABLE 回收站名称 TO BEFORE DROP;<br />恢复表为指定名称：FLASHBACK TABLE 回收站名称 TO BEFORE DROP RENAME TO 要恢复的名称;",
+  "describe": "回收站 DBA_RECYCLEBIN，表，分区表，索引，大字段;<br />恢复表：FLASHBACK TABLE 回收后名称 TO BEFORE DROP;<br />恢复表为指定名称：FLASHBACK TABLE 回收后名称 TO BEFORE DROP RENAME TO 要恢复的名称;",
   "help": [
-    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_RECYCLEBIN.html#回收站字典"
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_RECYCLEBIN.html#[官方]回收站字典",
+    "https://www.cnblogs.com/suinlove/p/3985912.html#[博客园]清理回收站"
   ],
   "functions": [{
     "name": "purge",

@@ -22,7 +22,7 @@
                     </tr>
                     <tr>
                         <th>PID</th>
-                        <td>${rt_PID}</td>
+                        <td>${rt_PID}<label style="color: #CCCCCC; margin-left: 5px;">TSKILL PID、KILL PID</label></td>
                     </tr>
                     <tr>
                         <th>user.dir</th>
@@ -69,14 +69,15 @@
         </div>
         <div style="color:#AAAAAA;font-style: italic;">
             <ol>
-                <li>修改sys、system密码需要从sqlplus进入后使用password [sys|system];命令</li>
+                <li>修改sys、system密码需要从sqlplus进入后使用password [sys|system]命令;</li>
                 <li>修改一般用户密码：alter user ^system identified by abc123;</li>
-                <li>创建或修改用户目录：create or replace directory dum_date_dir as '物理路径';(用单引号)</li>
+                <li>创建或修改用户目录：create or replace directory dum_date_dir as '物理路径'(用单引号);</li>
                 <li>目录授权给用户：grant read,write on [directory] dumpdir to [user];</li>
                 <li>删除directory目录：drop directory [name];</li>
                 <li>添加日志文件：ALTER DATABASE ADD LOGFILE GROUP 4 ('C:\Oracle\app\oradata\ORCL\REDO04.LOG') SIZE 200M;</li>
-                <li>客户端允许连接的服务端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_SERVER=8|9|10|11|12</li>
-                <li>服务端允许连接的客户端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_CLIENT=8|9|10|11|12</li>
+                <li>客户端允许连接的服务端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_SERVER=8|9|10|11|12;</li>
+                <li>服务端允许连接的客户端版本，修改sqlnet.ora，SQLNET.ALLOWED_LOGON_VERSION_CLIENT=8|9|10|11|12;</li>
+                <li>模糊匹配特殊字符加转义符：LIKE '?\?%' ESCAPE '\'，查询限制返回行(v>12c):FETCH NEXT ? ROWS ONLY。</li>
             </ol>
         </div>
     </@body>

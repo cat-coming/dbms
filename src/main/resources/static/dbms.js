@@ -6,7 +6,7 @@ var dbms = {
         //添加帮助
         menuData.push({ label: "帮助", url: "https://hvcvhgc1n0.feishu.cn/docs/doccnpgLAhwqAgZxvzNirlHehOf", popup: true });
         //添加注销
-        menuData.push({ label: "注销", url: "/login?logout=1", confirm: "确认退出？" });
+        menuData.push({ label: "注销", url: "/logout", confirm: "确认退出？" });
         //todo:超过10个，要使用[更多]
         for (let index = 0; index < menuData.length; index++) {
             const element = menuData[index];
@@ -278,7 +278,7 @@ var dbms = {
     },
     //弹出url（边距120/240）
     popup_url: function(a, url, args) {
-        let title = a.innerText + table_title;
+        let title = table_title + a.innerText;
         for (const key in args) {
             let value = args[key] || "";
             url = url.replaceAll("\{" + key + "\}", value);

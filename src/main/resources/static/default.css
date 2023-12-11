@@ -198,6 +198,7 @@ input[type="number"]:focus {
 
 textarea {
     border: 1px solid #CCCCCC;
+    border-radius: 3px;
     margin: 0px;
     padding: 10px;
     resize: none;

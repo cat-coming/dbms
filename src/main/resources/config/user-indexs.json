@@ -35,8 +35,12 @@
     "where": "OWNER='{OWNER}'",
     "order": "INDEX_NAME"
   },
-  "describe": "指定用户的索引 DBA_INDEXES",
+  "describe": "指定用户的索引 DBA_INDEXES，唯一索引，主键（聚集）索引，非聚集索引，位图索引；Mysql全文索引，稀疏索引",
   "help": [
-    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_INDEXES.html#索引字典"
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_INDEXES.html#索引字典",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-INDEX.html#[官方]创建索引",
+    "https://www.oracle.com/technical-resources/articles/sharma-indexes.html#位图索引",
+    "https://qurosity.com/oracle-function-based-index/#函数索引",
+    "https://blog.csdn.net/wulex/article/details/79394072#[CSDN]索引类型"
   ]
 }

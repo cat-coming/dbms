@@ -15,7 +15,7 @@
     },
     {
       "field": "BYTES",
-      "title": "文件大小"
+      "title": "文件大小(M)"
     },
     {
       "field": "BLOCKS",
@@ -27,11 +27,15 @@
     },
     {
       "field": "USER_BYTES",
-      "title": "使用大小"
+      "title": "使用大小(M)"
     },
     {
       "field": "USER_BLOCKS",
       "title": "使用块数"
+    },
+    {
+      "field": "USAGE_RATE",
+      "title": "使用率(%)"
     }
   ],
   "operations": [
@@ -47,6 +51,7 @@
     }
   ],
   "query": {
+    "select": "FILE_ID,FILE_NAME,TABLESPACE_NAME,BYTES/1024/1024 AS BYTES,BLOCKS,STATUS,USER_BYTES/1024/1024 AS USER_BYTES,USER_BLOCKS,ROUND(USER_BYTES / BYTES * 100, 2) AS USAGE_RATE",
     "from": "DBA_DATA_FILES",
     "order": "FILE_ID"
   },
