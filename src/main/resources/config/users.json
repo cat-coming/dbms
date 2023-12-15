@@ -145,7 +145,7 @@
   ],
   "query": {
     "from": "DBA_USERS",
-    "where": "USER_ID BETWEEN 99 AND 9999",
+    "where": "DEFAULT_TABLESPACE NOT IN ('SYSAUX','SYSTEM','USERS')",
     "order": "USERNAME"
   },
   "describe": "OPEN的用户清单 DBA_USERS,设置用户密码永不过期：ALTER PROFILE DEFAULT LIMIT PASSWORD_LIFE_TIME UNLIMITED;（默认180天）",
