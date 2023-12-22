@@ -22,6 +22,8 @@ public class ExpdpController {
     private String password;
     @Value("${backup.directory}")
     private String backup;
+    @Value("${default-export-version:}")
+    private String DEFAULT_EXPORT_VERSION;
 
     @GetMapping("{tablespace}/{username}")
     @ResponseBody
@@ -35,6 +37,8 @@ public class ExpdpController {
         //导出时使用的系统账户
         modelAndView.addObject("expdp_account", username);
         modelAndView.addObject("expdp_password", password);
+        //默认导出版本
+        modelAndView.addObject("expdp_version", DEFAULT_EXPORT_VERSION);
         return modelAndView;
     }
 

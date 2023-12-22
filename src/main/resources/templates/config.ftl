@@ -55,6 +55,10 @@
                         <th>table-page-row-size</th>
                         <td>${rt_paging_row_size}<label style="color: #CCCCCC; margin-left: 5px;">列表默认分页行数</label></td>
                     </tr>
+                    <tr>
+                        <th>default-export-version</th>
+                        <td>${rt_default_export_version}<label style="color: #CCCCCC; margin-left: 5px;">默认导出版本</label></td>
+                    </tr>
                 </tbody>
                 <tfoot>
                     <tr>

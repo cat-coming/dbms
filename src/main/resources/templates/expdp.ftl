@@ -215,7 +215,7 @@
                             <input type="radio" id="V_ESTIMATE_STATISTICS" name="ESTIMATE" value="STATISTICS" />STATISTICS(统计)
                         </td>
                         <th>版本/VERSION</th>
-                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$" />
+                        <td><input type="text" id="V_VERSION" placeholder="11.2|12.2|18.x|19.x" pattern="^[12]\d\.\d+$" value="${expdp_version}"/>
                         </td>
                     </tr>
                     <tr>

@@ -30,6 +30,8 @@ public class ConfigController {
     private String backup;
     @Value("${table-page-row-size:20}")
     private int PAGING_ROW_SIZE = 20;
+    @Value("${default-export-version:}")
+    private String DEFAULT_EXPORT_VERSION;
 
     @GetMapping({"", "config"})
     public ModelAndView config(HttpServletRequest request)
@@ -46,6 +48,7 @@ public class ConfigController {
         modelAndView.addObject("rt_PID", System.getProperty("PID"));
         modelAndView.addObject("rt_user_dir", System.getProperty("user.dir"));
         modelAndView.addObject("rt_paging_row_size", PAGING_ROW_SIZE);
+        modelAndView.addObject("rt_default_export_version", DEFAULT_EXPORT_VERSION);
         modelAndView.addObject("rt_auth_name", authName);
 
         //数据库
