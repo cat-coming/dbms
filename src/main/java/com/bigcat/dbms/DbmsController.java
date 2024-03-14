@@ -2,6 +2,7 @@ package com.bigcat.dbms;
 
 import com.bigcat.dbms.model.Column;
 import com.bigcat.dbms.model.Config;
+import com.bigcat.dbms.model.RestResult;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
 import org.slf4j.Logger;
@@ -17,7 +18,10 @@ import javax.sql.DataSource;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
 
 /**
  * DBMS 公共类，专门展示列表的，加载Config目录中的配置文件
@@ -39,12 +43,14 @@ public class DbmsController {
      */
     @GetMapping("test")
     @ResponseBody
-    public String test()
+    public RestResult test()
             throws SQLException {
         Connection connection = dataSource.getConnection();
         try {
             DatabaseMetaData metaData = connection.getMetaData();
-            return metaData.getUserName() + "连接成功";
+            return RestResult.success(metaData.getUserName(), "连接成功");
+        } catch (SQLException e) {
+            return RestResult.fail(e.getMessage());
         } finally {
             if (connection != null) connection.close();
         }
@@ -89,12 +95,29 @@ public class DbmsController {
         List<HashMap<String, Object>> data = getData(sql, 1, columns);
         boolean more_data = data.size() > PAGING_ROW_SIZE;
         modelAndView.addObject("table_body", more_data ? data.subList(0, PAGING_ROW_SIZE) : data);
+        modelAndView.addObject("rows_total", getRowsTotal(sql));
         modelAndView.addObject("dbms_type_function", config.getFunctions());
         modelAndView.addObject("table_body_operation", config.getOperations());
         modelAndView.addObject("table_body_more", more_data);
         modelAndView.addObject("dbms_type", type);
         modelAndView.addObject("dbms_type_help", config.getHelp());
         return modelAndView;
+    }
+
+    //获取汇总数据
+    private long getRowsTotal(String sql)
+            throws SQLException {
+        Connection connection = dataSource.getConnection();
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(String.format("SELECT COUNT(*) RT FROM (%s) ST", sql));
+            if (resultSet.next()) {
+                return resultSet.getLong("RT");
+            }
+            return 0;
+        } finally {
+            connection.close();
+        }
     }
 
     private String replaceParameter(String sql, HttpServletRequest request) {

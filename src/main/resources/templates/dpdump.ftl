@@ -99,6 +99,9 @@
                 </#list>
             </tbody>
         </table>
+        <div style="text-align:center; margin: 5px;">
+            <label>共 ${rows_total} 行</label>
+        </div>
         <dialog id="impdp-dialog" style="padding: 0px; border: 1px solid #BBBBBB; border-radius: 3px;">
             <div style="padding: 10px; background-color: #CCCCCC;">导入配置</div>
             <div style="margin: 3px;">

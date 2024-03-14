@@ -51,6 +51,7 @@ public class DpdumpController {
             }
         }
         modelAndView.addObject("fileList", fileList);
+        modelAndView.addObject("rows_total", fileList.size());
         modelAndView.addObject("directory", backupDirectory);
         modelAndView.addObject("username", username);
         modelAndView.addObject("password", password);

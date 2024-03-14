@@ -225,7 +225,7 @@ var dbms = {
                     if (result.more) {
                         me.pageIndex++;
                     } else {
-                        a.parentElement.remove();
+                        a.remove();
                     }
                 } else {
                     console.log("请求返回数据异常");

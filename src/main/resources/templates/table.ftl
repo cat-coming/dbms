@@ -41,9 +41,12 @@
                 </#list>
             </tbody>
         </table>
-        <#if table_body_more>
-            <div style="text-align:center"><a href="javascript:;" onclick="dbms.more(this,'${dbms_type}')">加载更多</a></div>
-        </#if>
+        <div style="text-align:center; margin: 5px;">
+            <label>共 ${rows_total} 行</label>
+            <#if table_body_more>
+                <a href="javascript:;" onclick="dbms.more(this,'${dbms_type}')">加载更多</a>
+            </#if>
+        </div>
     </div>
 </body>
 
