@@ -136,7 +136,7 @@
                     </tr>
                     <tr>
                         <th>数据过滤</th>
-                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤" /></td>
+                        <td colspan="3"><input type="text" id="impdp-query" placeholder='过滤数据表名称(字母数字下划线)，多个使用英文逗号分隔' title="如果表包含大文本或二进制，还是会有问题，建议导出时就做好过滤" /></td>
                     </tr>
                 </table>
             </div>

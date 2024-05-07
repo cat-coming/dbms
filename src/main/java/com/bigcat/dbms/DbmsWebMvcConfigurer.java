@@ -35,6 +35,12 @@ public class DbmsWebMvcConfigurer implements WebMvcConfigurer {
                 if (handler instanceof HandlerMethod) {
                     String qs = request.getQueryString();
                     logger.info("{}->{}:{}{}", request.getRemoteHost(), request.getMethod(), request.getRequestURI(), qs == null ? "" : "?" + qs);
+                    String token = request.getHeader("token");
+                    if (token != null && token.length() > 0 && token.indexOf(".") > 0) {
+                        String[] split = token.split("\\.");
+                        if (split[0].length() > 0 && split[1].length() > 0)
+                            return true;
+                    }
                     Cookie[] cookies = request.getCookies();
                     if (cookies != null) {
                         for (Cookie cookie : cookies) {
@@ -51,7 +57,7 @@ public class DbmsWebMvcConfigurer implements WebMvcConfigurer {
                 return true;
             }
         });
-        interceptorRegistration.excludePathPatterns("/static/**", "/login", "/**.js", "/**.css");
+        interceptorRegistration.excludePathPatterns("/static/**", "/login", "/token/*", "/**.js", "/**.css");
     }
 
     @Value("${server.additionalPorts}")
