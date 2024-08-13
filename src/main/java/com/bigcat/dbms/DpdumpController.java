@@ -8,10 +8,11 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.naming.AuthenticationException;
-import javax.servlet.ServletException;
+import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -82,10 +83,20 @@ public class DpdumpController {
     @GetMapping("download/{name}")
     @ResponseBody
     public void download(@PathVariable("name") String fileName, HttpServletResponse response)
-            throws FileNotFoundException {
+            throws IOException {
         File file = new File(backupDirectory + File.separator + fileName);
         if (file.exists()) {
-            System.out.println("请求下载文件：" + file.getPath());
+            FileInputStream fileInputStream = new FileInputStream(file);
+            ServletOutputStream outputStream = response.getOutputStream();
+            byte[] rb = new byte[1024];
+            int size = fileInputStream.read(rb);
+            while (size > 0) {
+                outputStream.write(rb, 0, size);
+                outputStream.flush();
+                size = fileInputStream.read(rb);
+            }
+            fileInputStream.close();
+            outputStream.close();
         } else
             throw new FileNotFoundException(fileName);
     }
@@ -108,7 +119,22 @@ public class DpdumpController {
             throw new FileNotFoundException(fileName);
     }
 
-    //导入
+    /**
+     * 导入
+     *
+     * @param sysAcc    账号
+     * @param sysPwd    密码
+     * @param instance  实例
+     * @param directory 目录
+     * @param dumpfile  转储文件
+     * @param old_ts    原表空间
+     * @param old_sc    原架构名（用户名）
+     * @param new_ts    新表空间
+     * @param new_sc    新架构名（用户名）
+     * @param query     过滤
+     * @param request
+     * @throws AuthenticationException
+     */
     @PostMapping("impdp")
     @ResponseBody
     public void impdp(@RequestParam("acc") String sysAcc,
