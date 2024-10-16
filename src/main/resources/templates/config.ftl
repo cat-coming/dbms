@@ -5,7 +5,7 @@
         <div class="describe">环境配置、运行时参数、数据库配置</div>
         <div>
             <table style="width: 100%;">
-                <thead>
+                <thead style="background-color:#eeeeee;">
                     <tr>
                         <th style="width: 200px;">ITEM</th>
                         <th>VALUE</th>
