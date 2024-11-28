@@ -1,5 +1,8 @@
 package com.bigcat.dbms.model;
 
+/**
+ * 查询配置
+ */
 public class Query {
     String select = "*";
     String from;

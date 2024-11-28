@@ -28,7 +28,7 @@
                     <tr>
                         <td class="ln">${row?index+1}</td>
                         <#list table_columns as column>
-                            <td class="${column.field}">${row[column.field]}</td>
+                        <td class="${column.field}"<#if column.highlight != null && row[column.field] == column.highlight>style="color:red"</#if>>${row[column.field]}</td>
                         </#list>
                         <td class="operation">
                             <#list table_body_operation as op>
@@ -63,6 +63,11 @@
                     dbms.popup("创建 ${dbms_type}", this.href);
                     return false;
                 };
+            }
+            //配置了页面刷新的才刷，低于10秒不刷
+            let page_refresh = ${page_refresh};
+            if(page_refresh > 10){
+                setTimeout(function(){location.reload()},page_refresh*1000);
             }
         </script>
     </@body>

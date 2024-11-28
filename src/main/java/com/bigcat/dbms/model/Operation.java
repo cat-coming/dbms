@@ -1,5 +1,8 @@
 package com.bigcat.dbms.model;
 
+/**
+ * 操作配置
+ */
 public class Operation {
     String name;
     String title;

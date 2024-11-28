@@ -7,8 +7,8 @@
             <table style="width: 100%;">
                 <thead style="background-color:#eeeeee;">
                     <tr>
-                        <th style="width: 200px;">ITEM</th>
-                        <th>VALUE</th>
+                        <th style="width: 200px;">配置项</th>
+                        <th>配置值</th>
                     </tr>
                 </thead>
                 <tbody>

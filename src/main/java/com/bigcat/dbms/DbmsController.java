@@ -85,6 +85,7 @@ public class DbmsController {
         Config config = getConfig(type);
         ModelAndView modelAndView = new ModelAndView(display);
         modelAndView.addObject("table_title", config.getTitle());
+        modelAndView.addObject("page_refresh", config.getRefresh());
         modelAndView.addObject("table_describe", config.getDescribe());
         Column[] columns = config.getColumns();
         if (columns == null)

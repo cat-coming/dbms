@@ -11,7 +11,8 @@
     },
     {
       "field": "ACCOUNT_STATUS",
-      "title": "状态"
+      "title": "状态",
+      "highlight": "LOCKED"
     },
     {
       "field": "DEFAULT_TABLESPACE",

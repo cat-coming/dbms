@@ -38,11 +38,13 @@
         },
         {
             "field": "STATUS",
-            "title": "状态"
+            "title": "状态",
+            "highlight": "OFFLINE"
         },
         {
             "field": "LOGGING",
-            "title": "日志记录属性"
+            "title": "日志记录属性",
+            "highlight": "NOLOGGING"
         }
     ],
     "operations": [{

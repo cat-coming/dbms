@@ -23,7 +23,6 @@
         </div>
         <script>
             dbms.init();
-
         </script>
         <div style="padding: 5px;">
             <#nested>

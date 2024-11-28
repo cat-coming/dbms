@@ -23,7 +23,8 @@
     },
     {
       "field": "STATUS",
-      "title": "状态"
+      "title": "状态",
+      "highlight": "INVALID"
     },
     {
       "field": "USER_BYTES",

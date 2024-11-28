@@ -11,7 +11,8 @@
     },
     {
       "field": "STATUS",
-      "title": "状态"
+      "title": "状态",
+      "highlight": "ACTIVE"
     },
     {
       "field": "PROCESS",

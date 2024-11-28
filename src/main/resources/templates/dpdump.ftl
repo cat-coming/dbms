@@ -63,7 +63,7 @@
     </@head>
 
     <@body>
-        <div class="describe">目录${directory}下的所有文件，可通过DBA_DIRECTORIES查询。禁止同时导入，会导致DBMS_STATS_ID_MAP_TAB表死锁。
+        <div class="describe">目录${directory}下的所有DMP文件，可通过DBA_DIRECTORIES查询。禁止同时导入，会导致DBMS_STATS_ID_MAP_TAB表死锁。
             <div class="function"><a href="#上传" onclick="select_dump_file()">上传</a>
                 <form method="post" enctype="multipart/form-data" action="/dpdump/upload" style="display: none;">
                     <input id="up-load-file" name="dumpfile" type="file" accept=".dmp" onchange="upload_dump_file(this)" />

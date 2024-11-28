@@ -6,6 +6,8 @@ package com.bigcat.dbms.model;
 public class Config {
     //标题
     private String title;
+    //自动刷新
+    private final int refresh = 0;
     //帮助文档
     private String[] help;
     //列配置
@@ -21,6 +23,10 @@ public class Config {
 
     public String getTitle() {
         return title;
+    }
+
+    public int getRefresh() {
+        return refresh;
     }
 
     public String[] getHelp() {
