@@ -64,10 +64,10 @@
                     return false;
                 };
             }
-            //配置了页面刷新的才刷，低于10秒不刷
+            //配置了页面刷新的才刷，低于5秒不刷
             let page_refresh = ${page_refresh};
-            if(page_refresh > 10){
-                setTimeout(function(){location.reload()},page_refresh*1000);
+            if(page_refresh >= 5){
+                setTimeout(function(){ location.reload() }, page_refresh * 1000);
             }
         </script>
     </@body>

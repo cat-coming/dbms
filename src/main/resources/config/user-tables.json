@@ -94,7 +94,7 @@
   "query": {
     "from": "DBA_TABLES",
     "where": "OWNER='{OWNER}'",
-    "order": "TABLE_NAME"
+    "order": "NUM_ROWS DESC"
   },
   "describe": "指定用户的数据表 DBA_TABLES；回滚表数据 TO TIMESTAMP；如果没有表空间属性，则可能是分区表；<br />复制结构：CREATE TABLE NT SELECT * FROM OT WHERE 1=2或CREATE TABLE NT LIKE OT；<br />复制数据到目标表：INSERT INTO NT SELECT * FROM OT WHERE 1=1;COMMIT；<br />复制数据到新表：SELECT * INTO NT FROM OT WHERE 1=1；<br />复制表结构不带索引、约束、触发器。",
   "help": [

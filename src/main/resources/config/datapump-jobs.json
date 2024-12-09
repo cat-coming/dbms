@@ -1,6 +1,6 @@
 {
   "title": "数据泵任务",
-  "refresh": 30,
+  "refresh": 10,
   "columns": [
     {
       "field": "OWNER_NAME",
