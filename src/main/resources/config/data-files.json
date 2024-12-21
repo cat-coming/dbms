@@ -49,6 +49,15 @@
         "TABLESPACE_NAME",
         "FILE_NAME"
       ]
+    },
+    {
+      "name": "resize",
+      "title": "收缩(在SQL-PLUS执行)",
+      "event": "dbms.execute_ddl",
+      "args": "ALTER DATABASE DATAFILE \\'{FILE_NAME}\\' RESIZE 1024M",
+      "parameters": [
+        "FILE_NAME"
+      ]
     }
   ],
   "query": {

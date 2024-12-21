@@ -66,6 +66,15 @@
             ]
         },
         {
+            "name": "rename",
+            "title": "重命名",
+            "event": "dbms.execute_ddl",
+            "args": "ALTER TABLESPACE {TABLESPACE_NAME} RENAME TO NEW_{TABLESPACE_NAME}",
+            "parameters": [
+                "TABLESPACE_NAME"
+            ]
+        },
+        {
             "name": "delete",
             "title": "删除",
             "event": "dbms.execute_ddl",
