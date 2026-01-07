@@ -1,0 +1,38 @@
+{
+  "title": "用户索引列",
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "INDEX_NAME",
+      "title": "索引名称"
+    },
+    {
+      "field": "INDEX_TYPE",
+      "title": "索引类型"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "UNIQUENESS",
+      "title": "唯一性"
+    },
+    {
+      "field": "NUM_ROWS",
+      "title": "数据行"
+    }
+  ],
+  "query": {
+    "from": "DBA_INDEXES",
+    "where": "OWNER='{OWNER}'",
+    "order": "INDEX_NAME"
+  },
+  "describe": "指定用户的索引 DBA_INDEXES",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_INDEXES.html#索引字典"
+  ]
+}

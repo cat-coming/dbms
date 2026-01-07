@@ -1,0 +1,51 @@
+{
+  "title": "用户段",
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "SEGMENT_NAME",
+      "title": "段名称"
+    },
+    {
+      "field": "SEGMENT_TYPE",
+      "title": "段类型"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "BYTES",
+      "title": "段大小(M)"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "块大小"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "所属表"
+    },
+    {
+      "field": "COLUMN_NAME",
+      "title": "所属列"
+    },
+    {
+      "field": "INDEX_NAME",
+      "title": "索引名"
+    }
+  ],
+  "query": {
+    "select": "A.OWNER,A.SEGMENT_NAME,A.SEGMENT_TYPE,A.TABLESPACE_NAME,TRUNC(A.BYTES / 1024 / 1024,2) BYTES,A.BLOCKS BLOCKS,B.TABLE_NAME,B.COLUMN_NAME,B.INDEX_NAME",
+    "from": "DBA_SEGMENTS A LEFT JOIN DBA_LOBS B ON A.SEGMENT_NAME = B.SEGMENT_NAME",
+    "where": "A.OWNER='{OWNER}'",
+    "order": "A.BYTES DESC"
+  },
+  "describe": "表空间段文件（表占用、索引占用、大字段占用）DBA_SEGMENTS",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_SEGMENTS.html#数据段（块）字典"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "用户表分区",
+  "columns": [
+    {
+      "field": "TABLE_OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "COMPOSITE",
+      "title": "复合分区"
+    },
+    {
+      "field": "PARTITION_NAME",
+      "title": "分区名称"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "分区表空间"
+    },
+    {
+      "field": "NUM_ROWS",
+      "title": "数据行"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "数据块"
+    },
+    {
+      "field": "LAST_ANALYZED",
+      "title": "上次分析"
+    }
+  ],
+  "query": {
+    "from": "DBA_TAB_PARTITIONS",
+    "where": "TABLE_OWNER='{OWNER}'",
+    "order": "TABLE_NAME,PARTITION_NAME"
+  },
+  "describe": "指定用户的表分区 DBA_TAB_PARTITIONS、USER_TAB_PARTITIONS->ALL_TAB_PARTITIONS；分区还有子分区，合并分区使用merge。",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_PARTITIONS.html#分区字典"
+  ]
+}

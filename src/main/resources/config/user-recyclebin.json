@@ -1,0 +1,54 @@
+{
+  "title": "回收站",
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "OBJECT_NAME",
+      "title": "对象名称"
+    },
+    {
+      "field": "ORIGINAL_NAME",
+      "title": "原始名称"
+    },
+    {
+      "field": "OPERATION",
+      "title": "操作类型"
+    },
+    {
+      "field": "TYPE",
+      "title": "对象类型"
+    },
+    {
+      "field": "TS_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "CREATETIME",
+      "title": "创建时间"
+    },
+    {
+      "field": "DROPTIME",
+      "title": "DROP时间"
+    }
+  ],
+  "query": {
+    "from": "DBA_RECYCLEBIN",
+    "where": "OWNER='{OWNER}'",
+    "order": "DROPTIME DESC"
+  },
+  "describe": "回收站 DBA_RECYCLEBIN，表，分区表，索引，大字段;<br />恢复表：FLASHBACK TABLE 回收后名称 TO BEFORE DROP;<br />恢复表为指定名称：FLASHBACK TABLE 回收后名称 TO BEFORE DROP RENAME TO 要恢复的名称;",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_RECYCLEBIN.html#[官方]回收站字典",
+    "https://www.cnblogs.com/suinlove/p/3985912.html#[博客园]清理回收站"
+  ],
+  "functions": [{
+    "name": "purge",
+    "title": "清空",
+    "event": "dbms.execute_ddl",
+    "args": "PURGE TABLESPACE {TABLESPACE} USER {OWNER}",
+    "parameters": ["TABLESPACE","OWNER"]
+  }]
+}

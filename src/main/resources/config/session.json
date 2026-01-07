@@ -1,0 +1,85 @@
+{
+  "title": "连接会话",
+  "columns": [
+    {
+      "field": "SID",
+      "title": "会话标识"
+    },
+    {
+      "field": "USERNAME",
+      "title": "用户名"
+    },
+    {
+      "field": "STATUS",
+      "title": "状态",
+      "highlight": "ACTIVE"
+    },
+    {
+      "field": "PROCESS",
+      "title": "进程"
+    },
+    {
+      "field": "MACHINE",
+      "title": "机器"
+    },
+    {
+      "field": "PORT",
+      "title": "端口"
+    },
+    {
+      "field": "PROGRAM",
+      "title": "程序"
+    },
+    {
+      "field": "LOGON_TIME",
+      "title": "登录时间"
+    },
+    {
+      "field": "SERVICE_NAME",
+      "title": "服务名"
+    }
+  ],
+  "operations": [
+    {
+      "title": "标记终止",
+      "event": "dbms.show_command",
+      "args": "ALTER SYSTEM KILL SESSION \\'{SID}\\'",
+      "parameters": [
+        "SID"
+      ]
+    },
+    {
+      "title": "POST_TRANSACTION",
+      "event": "dbms.show_command",
+      "args": "ALTER SYSTEM DISCONNECT SESSION \\'{SID}\\' POST_TRANSACTION",
+      "parameters": [
+        "SID"
+      ]
+    },
+    {
+      "title": "IMMEDIATE",
+      "event": "dbms.show_command",
+      "args": "ALTER SYSTEM DISCONNECT SESSION \\'{SID}\\' IMMEDIATE",
+      "parameters": [
+        "SID"
+      ]
+    },
+    {
+      "title": "结束进程",
+      "event": "dbms.show_command",
+      "args": "KILL -9 {PROCESS}",
+      "parameters": [
+        "PROCESS"
+      ]
+    }
+  ],
+  "query": {
+    "from": "v$SESSION",
+    "where": "USERNAME IS NOT NULL",
+    "order": "USERNAME"
+  },
+  "describe": "连接到当前服务器的所有会话 v$SESSION，关闭会话3种方式：<br />1=终止：ALTER SYSTEM KILL SESSION [SID]；<br />2=等价杀进程ALTER SYSTEM DISCONNECT SESSION [SID] [POST_TRANSACTION=等待事务完成|IMMEDIATE=中断回滚]；<br />3=操作系统结束进程 KILL -9 SPID；",
+  "help": [
+    "https://www.cnblogs.com/kerrycode/p/4034231.html#关闭会话"
+  ]
+}

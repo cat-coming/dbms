@@ -1,0 +1,103 @@
+{
+  "title": "用户表",
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "TABLE_NAME",
+      "title": "表名称"
+    },
+    {
+      "field": "TABLESPACE_NAME",
+      "title": "表空间"
+    },
+    {
+      "field": "BLOCKS",
+      "title": "块"
+    },
+    {
+      "field": "NUM_ROWS",
+      "title": "统计行"
+    },
+    {
+      "field": "LAST_ANALYZED",
+      "title": "上次分析"
+    }
+  ],
+  "operations": [
+    {
+      "title": "截断",
+      "event": "dbms.execute_ddl",
+      "args": "TRUNCATE TABLE {OWNER}.{TABLE_NAME}",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "删除",
+      "event": "dbms.execute_ddl",
+      "args": "DROP TABLE {OWNER}.{TABLE_NAME}",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "穿越",
+      "event": "dbms.show_command",
+      "args": " SELECT * FROM {OWNER}.{TABLE_NAME} AS OF TIMESTAMP TO_TIMESTAMP(\\'yyyy-MM-dd HH:mm:ss\\',\\'YYYY-MM-DD hh24:mi:ss\\')",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "恢复",
+      "event": "dbms.execute_ddl",
+      "args": " FLASHBACK TABLE {OWNER}.{TABLE_NAME} OF TIMESTAMP TO_TIMESTAMP(\\'yyyy-MM-dd HH:mm:ss\\',\\'YYYY-MM-DD hh24:mi:ss\\')",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "列",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-columns?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "索引",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-indexs?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    },
+    {
+      "title": "约束",
+      "event": "dbms.popup_url",
+      "args": "/dbms/table-constraints?display=table&OWNER={OWNER}&TABLE_NAME={TABLE_NAME}",
+      "parameters": [
+        "OWNER",
+        "TABLE_NAME"
+      ]
+    }
+  ],
+  "query": {
+    "from": "DBA_TABLES",
+    "where": "OWNER='{OWNER}'",
+    "order": "NUM_ROWS DESC"
+  },
+  "describe": "指定用户的数据表 DBA_TABLES；回滚表数据 TO TIMESTAMP；如果没有表空间属性，则可能是分区表；<br />复制结构：CREATE TABLE NT SELECT * FROM OT WHERE 1=2或CREATE TABLE NT LIKE OT；<br />复制数据到目标表：INSERT INTO NT SELECT * FROM OT WHERE 1=1;COMMIT；<br />复制数据到新表：SELECT * INTO NT FROM OT WHERE 1=1；<br />复制表结构不带索引、约束、触发器。",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html#表格字典"
+  ]
+}

@@ -1,0 +1,207 @@
+/*新增查询*/
+
+#add-query {
+    cursor: pointer;
+    color: #0069C2;
+    user-select: none;
+}
+
+
+/*弹窗背景*/
+
+#masking {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 1000px;
+    overflow: hidden;
+    background-color: darkgray;
+    opacity: 0.2;
+    z-index: 9;
+}
+
+
+/*弹出新页面窗体容器*/
+
+#popup {
+    position: fixed;
+    z-index: 10;
+}
+
+#popup-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    cursor: pointer;
+    color: #0069C2;
+    user-select: none;
+}
+
+#popup-title {
+    background-color: #AAAAAA;
+    border-radius: 5px 5px 0px 0px;
+    border: 1px solid #787878;
+    border-bottom: none;
+    padding-left: 10px;
+    user-select: none;
+    line-height: 45px;
+}
+
+#popup-body {
+    background-color: #FFFFFF;
+    border: none;
+    display: block;
+}
+
+
+/*列表表头*/
+
+#table_head {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    background: #EEEEEE;
+}
+
+
+/*页面注释说明*/
+
+.describe {
+    color: #777777;
+    padding: 5px;
+}
+
+.describe a {
+    margin-left: 1em;
+    white-space: nowrap;
+}
+
+.describe .function {
+    float: right;
+    display: block;
+}
+
+
+/*列表隔行变色，鼠标高亮*/
+
+.list tr:hover {
+    background-color: #EFEFEF;
+}
+
+.list tr:nth-child(even) {
+    background-color: #FAFAFA;
+}
+
+
+/*公共页头部菜单*/
+
+.menu {
+    /*列等宽*/
+    table-layout: fixed;
+    list-style: none;
+    margin: 0px;
+    padding: 0px 5px;
+    user-select: none;
+    width: 100%;
+}
+
+.menu tr td {
+    background-color: #BBBBBB;
+    color: #0069c2;
+    margin: 0px 2px;
+    padding: 5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.menu tr td:hover {
+    color: #FFFFFF;
+    background-color: #999999;
+    cursor: pointer;
+}
+
+
+/*列表操作td*/
+
+td.operation {
+    text-align: center;
+    white-space: nowrap;
+}
+
+td.operation a:hover {
+    color: #ff00ff;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #FFFFFF;
+    color: #121212;
+}
+
+button,
+input[type="button"] {
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+
+/*列表标头 浮动顶部显示*/
+
+.top {
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    margin: 0px;
+    padding: 0px;
+    background-color: #EEEEEE;
+}
+
+th {
+    white-space: nowrap;
+}
+
+th,
+td {
+    border: 1px solid #AAAAAA;
+    padding: 5px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    border: none;
+    margin: 0px;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:invalid,
+input[type="number"]:invalid {
+    background-color: lightpink;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border: none;
+    background-color: #EEEEEE;
+}
+
+textarea {
+    border: 1px solid #CCCCCC;
+    border-radius: 3px;
+    margin: 0px;
+    padding: 10px;
+    resize: none;
+    box-sizing: border-box;
+    width: 100%;
+}

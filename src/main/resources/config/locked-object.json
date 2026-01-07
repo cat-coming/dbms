@@ -1,0 +1,59 @@
+{
+  "title": "对象锁",
+  "columns": [
+    {
+      "field": "XIDUSN",
+      "title": "撤消段号"
+    },
+    {
+      "field": "XIDSLOT",
+      "title": "插槽编号"
+    },
+    {
+      "field": "XIDSQN",
+      "title": "序列号"
+    },
+    {
+      "field": "OBJECT_ID",
+      "title": "OBJECT_ID"
+    },
+    {
+      "field": "SESSION_ID",
+      "title": "会话标识"
+    },
+    {
+      "field": "ORACLE_USERNAME",
+      "title": "Oracle用户"
+    },
+    {
+      "field": "OS_USER_NAME",
+      "title": "系统用户"
+    },
+    {
+      "field": "PROCESS",
+      "title": "系统进程 ID"
+    },
+    {
+      "field": "LOCKED_MODE",
+      "title": "锁定模式"
+    }
+  ],
+  "operations": [
+    {
+      "name": "close-session",
+      "title": "结束会话",
+      "event": "dbms.close_session",
+      "parameters": [
+        "SESSION_ID"
+      ]
+    }
+  ],
+  "query": {
+    "from": "V$LOCKED_OBJECT",
+    "order": "SESSION_ID"
+  },
+  "describe": "对象锁 V$LOCKED_OBJECT,锁定模式：0 - NONE,1 - NULL,2 - ROWS_S (SS),3 - ROW_X (SX),4 - SHARE (S),5 - S/ROW-X (SSX),6 - Exclusive (X);",
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-LOCKED_OBJECT.html#锁定模式"
+  ]
+}

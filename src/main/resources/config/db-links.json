@@ -1,0 +1,45 @@
+{
+  "title": "数据库链接",
+  "operations": [
+    {
+      "title": "删除",
+      "event": "dbms.execute_ddl",
+      "args": "DROP PUBLIC DATABASE LINK {DB_LINK}",
+      "parameters": [
+        "DB_LINK"
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "field": "OWNER",
+      "title": "所属于"
+    },
+    {
+      "field": "DB_LINK",
+      "title": "DB连接"
+    },
+    {
+      "field": "USERNAME",
+      "title": "目标用户"
+    },
+    {
+      "field": "HOST",
+      "title": "远程主机"
+    },
+    {
+      "field": "CREATED",
+      "title": "创建时间"
+    }
+  ],
+  "help": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_DB_LINKS.html#数据字典",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-DATABASE-LINK.html#创建语法",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ALTER-DATABASE-LINK.html#修改语法"
+  ],
+  "query": {
+    "from": "DBA_DB_LINKS",
+    "order": "DB_LINK"
+  },
+  "describe": "连接到其他数据库实例的的连接 DBA_DB_LINKS、USER_DB_LINKS-&gt;ALL_DB_LINKS；<br />CREATE PUBLIC DATABASE LINK [LINK_NAME] CONNECT TO [REMOTE_USER] IDENTIFIED BY [REMOTE_USER_PWD] USING '127.0.0.1:1521/orcl';<br />注意使用连接查询无法访问lob字段。"
+}
